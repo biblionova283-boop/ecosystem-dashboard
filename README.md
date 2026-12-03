@@ -1,8 +1,10 @@
+**English** · [Español](README.es.md)
+
 <p align="center"><img src="assets/banner.svg" alt="Dashboard of the 14 initiatives. What was seen, what is declared and what is left to check" width="100%"></p>
 
 # Dashboard of the 14 initiatives
 
-**[Open the dashboard](https://biblionova283-boop.github.io/ecosystem-dashboard/)**
+**[Open the dashboard](https://biblionova283-boop.github.io/ecosystem-dashboard/)** · [Abrir el tablero en español](https://biblionova283-boop.github.io/ecosystem-dashboard/es.html)
 
 A single, self-contained page (`index.html`): it uses no fonts, images, scripts or services from outside. It opens directly in the browser. Only the “Full sheet” buttons lead, in a new tab, to each initiative's sheet in its repository.
 

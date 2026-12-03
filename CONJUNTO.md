@@ -1,3 +1,5 @@
+**English** · [Español](CONJUNTO.es.md)
+
 <p align="center"><img src="assets/ficha.svg" alt="" width="100%"></p>
 
 # What this set is
