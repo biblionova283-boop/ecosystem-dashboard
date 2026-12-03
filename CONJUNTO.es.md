@@ -22,24 +22,24 @@ Según su propio registro, se desarrollaron con recursos tecnológicos ya dispon
 
 | N.º | Iniciativa | Frente | Estado |
 | --- | --- | --- | --- |
-| 01 | Curso de uso responsable de la IA | P1 | ● En operación |
-| 02 | Portal de recursos por facultad | P1 | ● En operación |
-| 03 | Suite de asistentes de IA | P1 | ● En operación |
-| 04 | Chatbot de servicios | P1 | ◇ En proyección |
-| 05 | Tablero de retorno social | P2 | ● En operación |
+| 01 | ApropIA | P1 | ● En operación |
+| 02 | BiblioClick | P1 | ● En operación |
+| 03 | Intellectus | P1 | ● En operación |
+| 04 | Librín | P1 | ◇ En proyección |
+| 05 | Tablero SROI | P2 | ● En operación |
 | 06 | Tablero estadístico | P2 | ◐ En desarrollo |
 | 07 | Tablero de adquisiciones | P2 | ◇ En proyección |
-| 08 | Asistente de catalogación con IA | P2 | ◐ En desarrollo |
+| 08 | Catalog-IA | P2 | ◐ En desarrollo |
 | 09 | Solicitudes de reserva de espacios | P2 | ● En operación |
 | 10 | Solicitudes de marketing | P2 | ○ Por verificar |
 | 11 | Solicitudes de acreditación | P2 | ◇ En proyección |
 | 12 | Solicitudes de formación de usuarios | P2 | ◇ En proyección |
-| 13 | Catálogo temático de colecciones | P3 | ○ Por verificar |
-| 14 | Servicio de apoyo a la investigación | P3 | ● En operación |
+| 13 | Colecciones con Sentido | P3 | ○ Por verificar |
+| 14 | CINAR | P3 | ● En operación |
 
 ## Cómo se documenta cada una
 
 1. **El antes:** línea base (cómo se prestaba el servicio y a cuántas personas atendía). Donde no existe, se dice «Antes por documentar».
-2. **Lo que se hizo:** qué existe.
+2. **Lo que existe hoy:** lo que ya funciona o se puede abrir.
 3. **El después:** indicadores de uso y comparación antes y después.
 4. **La evidencia:** si cualquiera puede abrirla (abierta, restringida o sin enlace).
