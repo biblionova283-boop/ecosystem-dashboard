@@ -144,7 +144,24 @@ main[data-lente="vs"] .fr:not(.vs),main[data-lente="dc"] .fr:not(.dc),main[data-
 @media (min-width:50rem){.portada .ojo,.portada h1,.portada .sub,.pills{max-width:60%}}
 .eco3d{display:none;position:absolute;right:1.2rem;top:.2rem;width:min(22rem,38%);aspect-ratio:320/300}
 html.c3d .eco3d{display:block}html.c3d .eco{display:none}
-@media (max-width:50rem){.eco{position:static;display:block;width:15rem;margin:1.2rem 0 0}.eco3d{position:static;width:min(19rem,100%);margin:1.2rem 0 0}}
+@media (max-width:50rem){.eco{position:static;display:block;width:15rem;margin:1.2rem 0 0}.eco3d{position:static;width:min(19rem,100%);margin:.8rem 0 1.5rem}}
+.resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.6rem 0 .8rem}
+.pc{display:flex;flex-direction:column;gap:.35rem;padding:1.1rem 1.1rem 1rem;border:1px solid var(--linea);border-top:5px solid var(--verde);border-radius:18px;background:#fff;color:var(--tinta);text-decoration:none;transition:transform .25s,box-shadow .25s,border-color .25s}
+.pc-p1{border-top-color:#7FB536}.pc-p2{border-top-color:#4D7A17}.pc-p3{border-top-color:#9ccc5a}
+.pc:hover,.pc.on{transform:translateY(-4px);box-shadow:0 14px 30px rgba(77,122,23,.18)}
+.pc h2{margin:.5rem 0 0;font-size:1.15rem;line-height:1.2}
+.pc p{margin:0;font-size:.88rem;color:var(--suave)}
+.pc-n{margin-top:auto;padding-top:.6rem;font-size:.82rem;color:var(--suave)}.pc-n b{font-size:1.9rem;color:var(--verde-t);line-height:1;margin-right:.2rem}
+.pc-v{font-weight:600;font-size:.82rem;color:var(--verde-t)}
+html.anim .resumen .pc{animation:subir .6s ease backwards}html.anim .resumen .pc:nth-child(2){animation-delay:.12s}html.anim .resumen .pc:nth-child(3){animation-delay:.24s}
+.barra-s{position:sticky}.barra-s .prog{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--verde);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.barra-s a[aria-current=true]{border-color:var(--verde)}
+.tarjeta.flash{outline:3px solid var(--verde);outline-offset:5px;border-radius:18px}
+.portada #guia-i{margin:1.1rem 0 0}.portada .leer{margin-top:1.4rem}
+@media (max-width:50rem){.resumen{grid-template-columns:1fr}}
+@media print{.resumen,.prog{display:none}}
+.leer-b{margin:1.8rem 0 2.4rem}.leer-b .pills{max-width:none}.leer-b .k.leer{margin-top:0}
+@media (min-width:50rem){.portada .cont{min-height:21.5rem}}
 @keyframes subir{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 @keyframes traza{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -293,6 +310,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
     <a href="#p1">Experiencia al usuario</a>
     <a href="#p2">Gestión institucional</a>
     <a href="#p3">Academia</a>
+    <a href="#evidencia">Evidencia</a>
     <a class="lang" href="index.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
   </div>
 </nav>
@@ -314,47 +332,15 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
     <p class="ojo">14 iniciativas · 3 pilares</p>
     <h1>Biblio<em>Nova</em></h1>
     <p class="sub"><b>Las bibliotecas se niegan a morir: se reinventan.</b> Catorce iniciativas digitales con las que una biblioteca universitaria se adapta a las tecnologías emergentes.</p>
-    <p class="k leer">Cómo leer los datos de cada iniciativa</p>
-    <ul class="pills" aria-label="Cómo leer los datos de cada iniciativa">
-      <li><b>●</b> Visto: leído directamente</li>
-      <li><b>◐</b> Declarado: dicho por un registro, sin comprobar</li>
-      <li><b>◌</b> Por validar: falta verlo</li>
-    </ul>
     <div id="guia-i"></div>
-    <div class="intro" id="conjunto">
-      <div>
-        <p class="k">Qué es BiblioNova</p>
-        <h2>Una biblioteca que se adapta</h2>
-        <p>Catorce iniciativas digitales que responden a una necesidad de usuarios, de gestión o de academia.</p>
-      </div>
-      <div>
-        <p class="k">Qué integra</p>
-        <h2>Tres pilares</h2>
-        <ul>
-          <li><b>1</b> Experiencia al usuario: 4</li>
-          <li><b>2</b> Gestión institucional: 8</li>
-          <li><b>3</b> Academia: 2</li>
-        </ul>
-      </div>
-      <div>
-        <p class="k">Por qué se crearon</p>
-        <h2>Se niegan a desaparecer</h2>
-        <p>Las bibliotecas resisten y se reinventan con cada tecnología nueva. Según su registro; aquí no se mide si lo lograron.</p>
-      </div>
-    </div>
-    <details class="intro-ext">
-      <summary>Cómo se documenta cada iniciativa</summary>
-      <ol class="metodo" aria-label="Ruta con la que se documenta cada iniciativa">
-        <li><span class="k">1 · El antes</span><b>Línea base</b><span>Cómo se prestaba el servicio.</span></li>
-        <li><span class="k">2 · Lo que existe hoy</span><b>La solución</b><span>Lo que ya funciona o se puede abrir.</span></li>
-        <li><span class="k">3 · El después</span><b>Comparación</b><span>Uso antes y después.</span></li>
-        <li><span class="k">4 · La evidencia</span><b>Acceso</b><span>Abierta, restringida o sin enlace.</span></li>
-      </ol>
-    </details>
   </div>
 </header>
 <main id="contenido" class="cont">
-  <section class="mix" aria-labelledby="mix-t"><h2 id="mix-t" class="mix-t">La evidencia de un vistazo</h2><p class="mix-s">Cada iniciativa se documenta en cuatro pasos (antes, lo que existe hoy, después, evidencia): 56 pasos en total. Cada barra muestra cuántos se vieron, se declaran o faltan por validar.</p><div class="mixr"><p class="mixn"><b>Las 14 iniciativas</b><span>19 vistos · 6 declarados · 31 por validar</span></p><div class="mixb" role="img" aria-label="Las 14 iniciativas: 19 vistos, 6 declarados, 31 por validar de 56 pasos"><span class="seg vs" style="--w:33.9%" title="19 visto"></span><span class="seg dc" style="--w:10.7%" title="6 declarado"></span><span class="seg pv" style="--w:55.4%" title="31 por validar"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p1" aria-hidden="true">1</span><span class="mixpt">Experiencia al usuario<small>Servicios digitales que acercan los recursos y el aprendizaje a cada estudiante y docente.</small></span></b><span>7 vistos · 2 declarados · 7 por validar</span></p><div class="mixb" role="img" aria-label="1 · Experiencia al usuario: 7 vistos, 2 declarados, 7 por validar de 16 pasos"><span class="seg vs" style="--w:43.8%" title="7 visto"></span><span class="seg dc" style="--w:12.5%" title="2 declarado"></span><span class="seg pv" style="--w:43.8%" title="7 por validar"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p2" aria-hidden="true">2</span><span class="mixpt">Gestión institucional<small>Procesos y datos de la biblioteca resueltos con herramientas propias.</small></span></b><span>8 vistos · 4 declarados · 20 por validar</span></p><div class="mixb" role="img" aria-label="2 · Gestión institucional: 8 vistos, 4 declarados, 20 por validar de 32 pasos"><span class="seg vs" style="--w:25.0%" title="8 visto"></span><span class="seg dc" style="--w:12.5%" title="4 declarado"></span><span class="seg pv" style="--w:62.5%" title="20 por validar"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p3" aria-hidden="true">3</span><span class="mixpt">Academia<small>Apoyo a la investigación y a la construcción de colecciones con criterio.</small></span></b><span>4 vistos · 0 declarados · 4 por validar</span></p><div class="mixb" role="img" aria-label="3 · Academia: 4 vistos, 0 declarados, 4 por validar de 8 pasos"><span class="seg vs" style="--w:50.0%" title="4 visto"></span><span class="seg pv" style="--w:50.0%" title="4 por validar"></span></div></div><div class="mixl-w"><button type="button" class="mixl" data-l="vs"><span class="sw vs"></span>Visto</button><button type="button" class="mixl" data-l="dc"><span class="sw dc"></span>Declarado</button><button type="button" class="mixl" data-l="pv"><span class="sw pv"></span>Por validar</button></div></section>
+  <section class="resumen" id="resumen" aria-label="Los tres pilares">
+    <a class="pc pc-p1" href="#p1"><span class="pn" aria-hidden="true">1</span><h2>Experiencia al usuario</h2><p>Servicios digitales que acercan los recursos y el aprendizaje a cada estudiante y docente.</p><span class="pc-n"><b>4</b> iniciativas</span><span class="pc-v">Ver iniciativas ↓</span></a>
+    <a class="pc pc-p2" href="#p2"><span class="pn" aria-hidden="true">2</span><h2>Gestión institucional</h2><p>Procesos y datos de la biblioteca resueltos con herramientas propias.</p><span class="pc-n"><b>8</b> iniciativas</span><span class="pc-v">Ver iniciativas ↓</span></a>
+    <a class="pc pc-p3" href="#p3"><span class="pn" aria-hidden="true">3</span><h2>Academia</h2><p>Apoyo a la investigación y a la construcción de colecciones con criterio.</p><span class="pc-n"><b>2</b> iniciativas</span><span class="pc-v">Ver iniciativas ↓</span></a>
+  </section>
   <p class="conteo-est" aria-label="Estados registrados"><span><span aria-hidden="true">●</span> <b>6</b> en operación</span><span><span aria-hidden="true">◐</span> <b>2</b> en desarrollo</span><span><span aria-hidden="true">◇</span> <b>4</b> en proyección</span><span><span aria-hidden="true">○</span> <b>2</b> por verificar</span></p>
   <div class="ctl" id="ctl"></div>
   <p class="cuenta" id="cuenta" aria-live="polite"></p>
@@ -664,6 +650,45 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
       </ul>
     </section>
   </div>
+  <section class="mix" id="evidencia" aria-labelledby="mix-t"><h2 id="mix-t" class="mix-t">La evidencia de un vistazo</h2><p class="mix-s">Cada iniciativa se documenta en cuatro pasos (antes, lo que existe hoy, después, evidencia): 56 pasos en total. Cada barra muestra cuántos se vieron, se declaran o faltan por validar.</p><div class="mixr"><p class="mixn"><b>Las 14 iniciativas</b><span>19 vistos · 6 declarados · 31 por validar</span></p><div class="mixb" role="img" aria-label="Las 14 iniciativas: 19 vistos, 6 declarados, 31 por validar de 56 pasos"><span class="seg vs" style="--w:33.9%" title="19 visto"></span><span class="seg dc" style="--w:10.7%" title="6 declarado"></span><span class="seg pv" style="--w:55.4%" title="31 por validar"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p1" aria-hidden="true">1</span><span class="mixpt">Experiencia al usuario<small>Servicios digitales que acercan los recursos y el aprendizaje a cada estudiante y docente.</small></span></b><span>7 vistos · 2 declarados · 7 por validar</span></p><div class="mixb" role="img" aria-label="1 · Experiencia al usuario: 7 vistos, 2 declarados, 7 por validar de 16 pasos"><span class="seg vs" style="--w:43.8%" title="7 visto"></span><span class="seg dc" style="--w:12.5%" title="2 declarado"></span><span class="seg pv" style="--w:43.8%" title="7 por validar"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p2" aria-hidden="true">2</span><span class="mixpt">Gestión institucional<small>Procesos y datos de la biblioteca resueltos con herramientas propias.</small></span></b><span>8 vistos · 4 declarados · 20 por validar</span></p><div class="mixb" role="img" aria-label="2 · Gestión institucional: 8 vistos, 4 declarados, 20 por validar de 32 pasos"><span class="seg vs" style="--w:25.0%" title="8 visto"></span><span class="seg dc" style="--w:12.5%" title="4 declarado"></span><span class="seg pv" style="--w:62.5%" title="20 por validar"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p3" aria-hidden="true">3</span><span class="mixpt">Academia<small>Apoyo a la investigación y a la construcción de colecciones con criterio.</small></span></b><span>4 vistos · 0 declarados · 4 por validar</span></p><div class="mixb" role="img" aria-label="3 · Academia: 4 vistos, 0 declarados, 4 por validar de 8 pasos"><span class="seg vs" style="--w:50.0%" title="4 visto"></span><span class="seg pv" style="--w:50.0%" title="4 por validar"></span></div></div><div class="mixl-w"><button type="button" class="mixl" data-l="vs"><span class="sw vs"></span>Visto</button><button type="button" class="mixl" data-l="dc"><span class="sw dc"></span>Declarado</button><button type="button" class="mixl" data-l="pv"><span class="sw pv"></span>Por validar</button></div></section>
+  <div class="leer-b" id="como-leer">
+    <p class="k leer">Cómo leer los datos de cada iniciativa</p>
+    <ul class="pills" aria-label="Cómo leer los datos de cada iniciativa">
+      <li><b>●</b> Visto: leído directamente</li>
+      <li><b>◐</b> Declarado: dicho por un registro, sin comprobar</li>
+      <li><b>◌</b> Por validar: falta verlo</li>
+    </ul>
+    <div class="intro" id="conjunto">
+      <div>
+        <p class="k">Qué es BiblioNova</p>
+        <h2>Una biblioteca que se adapta</h2>
+        <p>Catorce iniciativas digitales que responden a una necesidad de usuarios, de gestión o de academia.</p>
+      </div>
+      <div>
+        <p class="k">Qué integra</p>
+        <h2>Tres pilares</h2>
+        <ul>
+          <li><b>1</b> Experiencia al usuario: 4</li>
+          <li><b>2</b> Gestión institucional: 8</li>
+          <li><b>3</b> Academia: 2</li>
+        </ul>
+      </div>
+      <div>
+        <p class="k">Por qué se crearon</p>
+        <h2>Se niegan a desaparecer</h2>
+        <p>Las bibliotecas resisten y se reinventan con cada tecnología nueva. Según su registro; aquí no se mide si lo lograron.</p>
+      </div>
+    </div>
+    <details class="intro-ext">
+      <summary>Cómo se documenta cada iniciativa</summary>
+      <ol class="metodo" aria-label="Ruta con la que se documenta cada iniciativa">
+        <li><span class="k">1 · El antes</span><b>Línea base</b><span>Cómo se prestaba el servicio.</span></li>
+        <li><span class="k">2 · Lo que existe hoy</span><b>La solución</b><span>Lo que ya funciona o se puede abrir.</span></li>
+        <li><span class="k">3 · El después</span><b>Comparación</b><span>Uso antes y después.</span></li>
+        <li><span class="k">4 · La evidencia</span><b>Acceso</b><span>Abierta, restringida o sin enlace.</span></li>
+      </ol>
+    </details>
+  </div>
 </main>
 <footer>
   <div class="cont">
@@ -745,7 +770,8 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
   var NAR = [{"n":"01","t":"ApropIA","s":"Curso introductorio y práctico sobre el uso responsable de la inteligencia artificial en la vida universitaria. Redirige a la plataforma donde las personas pueden certificarse en los cursos disponibles allí. Se vio: Estructura inspeccionada con acceso autorizado, 3 dic 2026. Falta: Inscritos, finalización y resultado de aprendizaje.","u":"https://github.com/biblionova283-boop/user-experience/blob/main/apropia/README.es.md","r":"https://biblionova283-boop.github.io/user-experience/apropia/demo/?lang=es"},{"n":"02","t":"BiblioClick","s":"Portada que organiza los recursos digitales de la biblioteca por facultad, programa y área de conocimiento. Se vio: Portada pública y guía de búsqueda revisadas. Falta: Prueba de pertinencia: éxito de tarea, tiempo, valoración docente.","u":"https://github.com/biblionova283-boop/user-experience/blob/main/biblioclick/README.es.md","r":"https://biblionova283-boop.github.io/user-experience/biblioclick/demo/?lang=es"},{"n":"03","t":"Intellectus","s":"Conjunto de asistentes de IA entrenados con una metodología propia. Se vio: Página propia con 8 asistentes (auditoría previa, no releída). Falta: Cifra vigente con fecha y métricas de uso.","u":"https://github.com/biblionova283-boop/user-experience/blob/main/intellectus/README.es.md","r":"https://biblionova283-boop.github.io/user-experience/intellectus/demo/?lang=es"},{"n":"04","t":"Librín","s":"Asistente conversacional de servicios de la biblioteca digital, con interfaz web y servidor. Se vio: README leído; código revisado el 13 nov 2026. Falta: Despliegue, autenticación y CORS; prueba con datos ficticios.","u":"https://github.com/biblionova283-boop/user-experience/blob/main/librin/README.es.md","r":""},{"n":"05","t":"Tablero SROI","s":"Tablero de costos por recurso y año, pensado para estimar el retorno social de la inversión. Se vio: Costos por recurso y año, en dos monedas. Falta: Cálculo del retorno: método, periodo y supuestos.","u":"https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-sroi/README.es.md","r":""},{"n":"06","t":"Tablero estadístico","s":"Tablero de indicadores de gestión de la biblioteca, en desarrollo. Se vio: Se llegó al selector de cuentas; sin cuenta elegida ni datos vistos. Falta: Acceso autorizado y definición de usuario activo.","u":"https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-estadistico/README.es.md","r":""},{"n":"07","t":"Tablero de adquisiciones","s":"Tablero para seguir el presupuesto de adquisición de recursos. Se declara: Registrado en desarrollo en el corte consultado. Falta: Informe, fuentes de datos, responsable y fecha prevista.","u":"https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-de-adquisiciones/README.es.md","r":""},{"n":"08","t":"Catalog-IA","s":"Modelo de lenguaje que propone metadatos, materias y clasificación para los registros. Se declara: Registrado en desarrollo; validación humana prevista. Falta: Muestra piloto, acuerdo con catalogación experta y tiempo por registro.","u":"https://github.com/biblionova283-boop/institutional-management/blob/main/catalog-ia/README.es.md","r":""},{"n":"09","t":"Solicitudes de reserva de espacios","s":"Servicio para reservar salas, computadores y espacios colaborativos. Se vio: Página pública del servicio. Falta: Flujo de extremo a extremo; solicitudes atendidas y tiempos con periodo.","u":"https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-reserva-de-espacios/README.es.md","r":""},{"n":"10","t":"Solicitudes de marketing","s":"Ruta para pedir apoyo de comunicación a la biblioteca. Se vio: Mención entre las solicitudes autogestionables. Falta: Alcance, responsables y formulario.","u":"https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-marketing/README.es.md","r":""},{"n":"11","t":"Solicitudes de acreditación","s":"Ruta para solicitar apoyo en procesos de acreditación. Se vio: La ruta figura en la oferta de servicios. Falta: Automatización, responsable y volumen atendido.","u":"https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-acreditacion/README.es.md","r":""},{"n":"12","t":"Solicitudes de formación de usuarios","s":"Flujo para solicitar capacitaciones de la biblioteca. Se declara: Registrado en desarrollo. Falta: Formulario, responsable y fecha de puesta en operación.","u":"https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-formacion-de-usuarios/README.es.md","r":""},{"n":"13","t":"Colecciones con Sentido","s":"Informe consultable de colecciones, con filtros por título y por asignatura. Se vio: Filtros por título y por asignatura. Falta: Una búsqueda que devuelva un resultado.","u":"https://github.com/biblionova283-boop/academia/blob/main/colecciones-con-sentido/README.es.md","r":""},{"n":"14","t":"CINAR","s":"Servicio de apoyo a la investigación, con un hub de acceso abierto y métricas. Se vio: Página del servicio y hub releídos el 3 dic 2026: accesos rápidos, plataformas de acceso abierto, alternativas suscritas y plataformas de métricas. Falta: Alcance, usuarios y métricas con periodo y definición.","u":"https://github.com/biblionova283-boop/academia/blob/main/cinar/README.es.md","r":""}];
   var synth = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null;
   var pasos = [
-    { k: "Presentación", t: "Qué es BiblioNova", s: "Catorce iniciativas digitales con las que una biblioteca universitaria se adapta a las tecnologías emergentes, en tres pilares: Experiencia al usuario, Gestión institucional y Academia.", sel: "#conjunto" },
+    { k: "Presentación", t: "Qué es BiblioNova", s: "Catorce iniciativas digitales con las que una biblioteca universitaria se adapta a las tecnologías emergentes, en tres pilares: Experiencia al usuario, Gestión institucional y Academia.", sel: "#inicio" },
+    { k: "Presentación", t: "Los tres pilares", s: "Experiencia al usuario (4), Gestión institucional (8) y Academia (2). Toca un pilar, o un libro de la animación, para ver sus iniciativas.", sel: "#resumen" },
     { k: "Cómo leer", t: "Visto, declarado o por validar", s: "Visto: se leyó directamente. Declarado: lo dice un registro. Por validar: falta verlo.", sel: ".pills" }
   ];
   NAR.forEach(function (n, i) { pasos.push({ k: "Iniciativa " + n.n + " de " + NAR.length, t: n.t, s: n.s, card: i, u: n.u, r: n.r }); });
@@ -908,25 +934,52 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
 
 (function () {
   "use strict";
-  var cv = document.getElementById("eco3d");
-  if (!cv || !cv.getContext) return;
-  var ctx = cv.getContext("2d"), root = document.documentElement;
+  var doc = document, root = doc.documentElement;
   var red = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var txt = [].filter.call(document.querySelectorAll(".eco text"), function (t) { return !t.getAttribute("class"); }).map(function (t) { return t.textContent; });
-  var ev = document.querySelector(".eco .ev");
+  var smooth = red ? "auto" : "smooth";
+
+  /* ---- navigation: reading progress and current section ---- */
+  var bar = doc.querySelector(".barra-s");
+  if (bar) {
+    var pr = doc.createElement("div"); pr.className = "prog"; pr.setAttribute("aria-hidden", "true"); bar.appendChild(pr);
+    var tk = 0;
+    var sc = function () { var h = root.scrollHeight - window.innerHeight; pr.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ")"; };
+    window.addEventListener("scroll", function () { if (!tk) { tk = 1; requestAnimationFrame(function () { tk = 0; sc(); }); } }, { passive: true });
+    sc();
+    if ("IntersectionObserver" in window) {
+      var links = {};
+      [].forEach.call(bar.querySelectorAll("a[href^='#']"), function (a) { links[a.getAttribute("href").slice(1)] = a; });
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          Object.keys(links).forEach(function (k) { links[k].removeAttribute("aria-current"); });
+          var a = links[en.target.id]; if (a) a.setAttribute("aria-current", "true");
+        });
+      }, { rootMargin: "-35% 0px -60% 0px" });
+      Object.keys(links).forEach(function (k) { var s = doc.getElementById(k); if (s) io.observe(s); });
+    }
+  }
+
+  /* ---- hero: 3D stacks, one book per initiative ---- */
+  var cv = doc.getElementById("eco3d");
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext("2d");
+  var txt = [].filter.call(doc.querySelectorAll(".eco text"), function (t) { return !t.getAttribute("class"); }).map(function (t) { return t.textContent; });
+  var ev = doc.querySelector(".eco .ev");
   var LAB = [txt[1] + " " + txt[2], txt[0], txt[3]];
   var EVL = ev ? ev.textContent : "";
-  /* one book per initiative: 4 + 8 + 2 */
   var PIL = [
     { n: 4, x: -1.45, z: 0.85, c: [127, 181, 54] },
     { n: 8, x: 0, z: -1.25, c: [77, 122, 23] },
     { n: 2, x: 1.45, z: 0.85, c: [156, 204, 90] }
   ];
+  var CARDS = [0, 1, 2].map(function (i) { return [].slice.call(doc.querySelectorAll("#p" + (i + 1) + " .tarjeta")); });
   function rng(s) { return function () { s |= 0; s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   var R = rng(14), books = [];
   PIL.forEach(function (p, pi) {
     for (var i = 0; i < p.n; i++) {
-      books.push({ p: pi, i: i, x: p.x + (R() - 0.5) * 0.14, z: p.z + (R() - 0.5) * 0.14, y: i * 0.2, w: 1 + R() * 0.2, d: 0.7 + R() * 0.14, h: 0.17, r: (R() - 0.5) * 0.55, tone: 0.9 + (i % 2) * 0.12, dl: pi * 0.25 + i * 0.07 });
+      var card = CARDS[pi][i], h3 = card && card.querySelector("h3");
+      books.push({ p: pi, i: i, x: p.x + (R() - 0.5) * 0.14, z: p.z + (R() - 0.5) * 0.14, y: i * 0.2, w: 1 + R() * 0.2, d: 0.7 + R() * 0.14, h: 0.17, r: (R() - 0.5) * 0.55, tone: 0.9 + (i % 2) * 0.12, dl: pi * 0.25 + i * 0.07, lift: 0, card: card, name: h3 ? h3.textContent : "" });
     }
   });
   var W = 0, H = 0, dpr = 1;
@@ -935,7 +988,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
     W = cv.clientWidth || 320; H = Math.round(W * 300 / 320);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   }
-  var yaw = 0, pitch = 0.5, ty = 0, tp = 0.5, hov = -1, t0 = null, vis = true, raf = 0;
+  var yaw = 0, pitch = 0.5, ty = 0, tp = 0.5, hov = -1, hb = -1, t0 = null, vis = true, raf = 0, hit = [], bhit = [];
   function spring(t) { return t <= 0 ? 0 : 1 - Math.exp(-6 * t) * (Math.cos(10 * t) + 0.6 * Math.sin(10 * t)); }
   function view(x, y, z) {
     var ca = Math.cos(yaw), sa = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
@@ -945,26 +998,37 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
   function proj(v) { var k = 8 / (8 + v.z), S = W / 6.4; return { x: W / 2 + v.x * k * S, y: (H - 54) * 0.6 - v.y * k * S, k: k }; }
   function rgb(c, b) { return "rgb(" + Math.min(255, Math.round(c[0] * b)) + "," + Math.min(255, Math.round(c[1] * b)) + "," + Math.min(255, Math.round(c[2] * b)) + ")"; }
   var FACES = [[0, 0, 1, [4, 5, 6, 7]], [0, 0, -1, [0, 3, 2, 1]], [1, 0, 0, [1, 2, 6, 5]], [-1, 0, 0, [0, 4, 7, 3]], [0, 1, 0, [3, 7, 6, 2]]];
+  var pcs = [].slice.call(doc.querySelectorAll(".pc"));
+  function setHov(i) {
+    if (i === hov) return; hov = i;
+    pcs.forEach(function (c, k) { c.classList.toggle("on", k === i); });
+  }
   function draw(now) {
     if (t0 === null) t0 = now;
     var t = red ? 99 : (now - t0) / 1000;
     var auto = red ? 0.18 : Math.sin(t * 0.25) * 0.4;
-    var yt = auto + ty; yaw += (yt - yaw) * 0.08; pitch += (tp - pitch) * 0.08;
+    yaw += (auto + ty - yaw) * 0.08; pitch += (tp - pitch) * 0.08;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    var cy0 = -0.9;
-    /* ground ring */
+    var cy0 = -0.9, a;
+    /* ground ring and the data motes travelling on it */
     ctx.setLineDash([3, 6]); ctx.strokeStyle = "rgba(127,181,54,.7)"; ctx.lineWidth = 1.4; ctx.beginPath();
-    for (var a = 0; a <= 64; a++) { var q = proj(view(Math.cos(a / 64 * 6.2832) * 2.7, cy0, Math.sin(a / 64 * 6.2832) * 2.7)); a ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }
+    for (a = 0; a <= 64; a++) { var q = proj(view(Math.cos(a / 64 * 6.2832) * 2.7, cy0, Math.sin(a / 64 * 6.2832) * 2.7)); a ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }
     ctx.stroke(); ctx.setLineDash([]);
-    /* ground shadows */
-    PIL.forEach(function (p) { var q = proj(view(p.x, cy0, p.z)); ctx.fillStyle = "rgba(29,43,11,.10)"; ctx.beginPath(); ctx.ellipse(q.x, q.y, W * 0.085 * q.k, W * 0.034 * q.k, 0, 0, 6.2832); ctx.fill(); });
+    for (a = 0; a < 9; a++) {
+      for (var tr = 0; tr < 4; tr++) {
+        var ang = (red ? a * 0.7 : a * 0.7 + t * 0.35) - tr * 0.07, m = proj(view(Math.cos(ang) * 2.7, cy0, Math.sin(ang) * 2.7));
+        ctx.fillStyle = "rgba(77,122,23," + (0.55 - tr * 0.13) + ")"; ctx.beginPath(); ctx.arc(m.x, m.y, 2.6 - tr * 0.5, 0, 6.2832); ctx.fill();
+      }
+    }
+    PIL.forEach(function (p) { var s = proj(view(p.x, cy0, p.z)); ctx.fillStyle = "rgba(29,43,11,.10)"; ctx.beginPath(); ctx.ellipse(s.x, s.y, W * 0.085 * s.k, W * 0.034 * s.k, 0, 0, 6.2832); ctx.fill(); });
     /* books, far to near */
-    var list = books.map(function (b) {
+    var list = books.map(function (b, idx) {
       var u = Math.max(0, Math.min(1, (t - 0.15 - b.dl) * 2.2)), e = spring(t - 0.15 - b.dl);
-      var yy = cy0 + 0.1 + b.y + (1 - e) * 3.2 + (red ? 0 : Math.sin(t * 1.4 + b.p * 2 + b.i * 0.5) * 0.015);
-      return { b: b, y: yy, a: u, z: view(b.x, yy, b.z).z };
+      b.lift += (((hb === idx) ? 0.16 : 0) - b.lift) * 0.2;
+      var yy = cy0 + 0.1 + b.y + b.lift + (1 - e) * 3.2 + (red ? 0 : Math.sin(t * 1.4 + b.p * 2 + b.i * 0.5) * 0.015);
+      return { b: b, idx: idx, y: yy, a: u, z: view(b.x, yy, b.z).z };
     }).sort(function (m, n) { return n.z - m.z; });
-    var tops = [null, null, null];
+    var tops = [null, null, null]; bhit = [];
     list.forEach(function (o) {
       var b = o.b; if (o.a <= 0) return;
       var cr = Math.cos(b.r), sr = Math.sin(b.r), V = [];
@@ -973,16 +1037,17 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
         V.push(proj(view(b.x + c[0] * cr + c[2] * sr, o.y + c[1], b.z - c[0] * sr + c[2] * cr)));
       });
       var ca = Math.cos(yaw), sa = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-      var hi = hov === b.p ? 1.14 : 1;
+      var hi = hb === o.idx ? 1.28 : (hov === b.p && hb < 0 ? 1.12 : 1);
       FACES.forEach(function (f) {
         var nx = f[0] * cr + f[2] * sr, nz = -f[0] * sr + f[2] * cr, ny = f[1];
         var x1 = nx * ca + nz * sa, z1 = -nx * sa + nz * ca, y1 = ny * cp + z1 * sp, z2 = -ny * sp + z1 * cp;
         if (z2 >= 0) return;
         var br = (0.58 + 0.42 * Math.max(0, x1 * -0.35 + y1 * 0.8 + z2 * -0.5)) * b.tone * hi;
-        ctx.globalAlpha = o.a; ctx.fillStyle = rgb(PIL[b.p].c, br); ctx.strokeStyle = "rgba(29,43,11,.28)"; ctx.lineWidth = 1;
+        ctx.globalAlpha = o.a; ctx.fillStyle = rgb(PIL[b.p].c, br); ctx.strokeStyle = hb === o.idx ? "rgba(29,43,11,.7)" : "rgba(29,43,11,.28)"; ctx.lineWidth = hb === o.idx ? 1.6 : 1;
         ctx.beginPath(); f[3].forEach(function (k, j) { j ? ctx.lineTo(V[k].x, V[k].y) : ctx.moveTo(V[k].x, V[k].y); }); ctx.closePath(); ctx.fill(); ctx.stroke();
         ctx.globalAlpha = 1;
       });
+      var cc = proj(view(b.x, o.y + h / 2, b.z)); bhit.push({ x: cc.x, y: cc.y, i: o.idx, z: o.z });
       if (b.i === PIL[b.p].n - 1) tops[b.p] = proj(view(b.x, o.y + h, b.z));
     });
     /* evidence orb and links */
@@ -996,32 +1061,56 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
       ctx.fillStyle = "#1d2b0b"; ctx.font = "600 " + Math.round(W * 0.03) + "px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(EVL, ov.x, ov.y);
       ctx.globalAlpha = 1;
     }
-    /* number badges on top of each pillar and a fixed legend */
+    /* number badges and fixed legend */
     var fa = Math.max(0, Math.min(1, (t - 0.9) * 2));
     ctx.globalAlpha = fa; ctx.textBaseline = "middle"; ctx.textAlign = "center";
     tops.forEach(function (q, i) { if (!q) return; var on = hov === i; ctx.fillStyle = on ? "#1d2b0b" : "#fff"; ctx.strokeStyle = on ? "#1d2b0b" : "#4D7A17"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q.x, q.y - 15, 10, 0, 6.2832); ctx.fill(); ctx.stroke(); ctx.fillStyle = on ? "#fff" : "#4D7A17"; ctx.font = "700 12px system-ui,sans-serif"; ctx.fillText(String(i + 1), q.x, q.y - 14.5); });
     ctx.textAlign = "left"; ctx.font = "600 " + Math.max(11, Math.round(W * 0.037)) + "px system-ui,sans-serif";
     LAB.forEach(function (l, i) { var yy = H - 44 + i * 17, on = hov === i; ctx.fillStyle = rgb(PIL[i].c, on ? 0.8 : 1); ctx.beginPath(); ctx.arc(W * 0.1, yy, 5, 0, 6.2832); ctx.fill(); ctx.fillStyle = on ? "#1d2b0b" : "#4D7A17"; ctx.fillText((i + 1) + "  " + l + " · " + PIL[i].n, W * 0.1 + 12, yy + 0.5); });
-    ctx.globalAlpha = 1; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-    hit = tops.map(function (q, i) { var b = proj(view(PIL[i].x, cy0, PIL[i].z)); return { x: q ? q.x : b.x, y: q ? (q.y + b.y) / 2 : b.y }; });
+    ctx.globalAlpha = 1;
+    /* tooltip with the initiative name */
+    if (hb >= 0 && books[hb].name) {
+      var bh = null; bhit.forEach(function (h) { if (h.i === hb) bh = h; });
+      if (bh) {
+        ctx.font = "600 12px system-ui,sans-serif"; var tw = ctx.measureText(books[hb].name).width + 18, tx = Math.max(4, Math.min(W - tw - 4, bh.x - tw / 2)), tyy = Math.max(4, bh.y - 40);
+        ctx.fillStyle = "#1d2b0b"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(tx, tyy, tw, 24, 12); else ctx.rect(tx, tyy, tw, 24); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(books[hb].name, tx + tw / 2, tyy + 12.5);
+      }
+    }
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    hit = tops.map(function (q, i) { var s = proj(view(PIL[i].x, cy0, PIL[i].z)); return { x: q ? q.x : s.x, y: q ? (q.y - 15 + s.y) / 2 : s.y }; });
   }
-  var hit = [];
   function loop(now) { draw(now); raf = (vis && !red) ? requestAnimationFrame(loop) : 0; }
   function start() { if (!raf && vis) raf = requestAnimationFrame(loop); }
-  function mv(e) {
+  function aim(e) {
     var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     ty = (x - 0.5) * 0.9; tp = 0.5 + (y - 0.5) * 0.3;
-    var px = x * W, py = y * H, best = -1, bd = W * 0.16;
-    hit.forEach(function (h, i) { var d = Math.hypot(h.x - px, h.y - py); if (d < bd) { bd = d; best = i; } });
-    hov = best; cv.style.cursor = best >= 0 ? "pointer" : "default";
+    var px = x * W, py = y * H, best = -1, bd = W * 0.06;
+    bhit.forEach(function (h) { var d = Math.hypot(h.x - px, h.y - py); if (d < bd || (d < bd + 2 && best >= 0 && h.z < 0)) { bd = d; best = h.i; } });
+    hb = best;
+    var pi = -1;
+    if (best >= 0) pi = books[best].p; else { var pd = W * 0.14; hit.forEach(function (h, i) { var d = Math.hypot(h.x - px, h.y - py); if (d < pd) { pd = d; pi = i; } }); }
+    setHov(pi);
+    cv.style.cursor = (best >= 0 || pi >= 0) ? "pointer" : "default";
     if (red) draw(0);
   }
-  function lv() { ty = 0; tp = 0.5; hov = -1; if (red) draw(0); }
+  function leave() { ty = 0; tp = 0.5; hb = -1; setHov(-1); if (red) draw(0); }
+  function go(el) {
+    if (!el) return;
+    var li = el.closest ? el.closest("li") : null; if (li && li.hidden) return;
+    el.scrollIntoView({ behavior: smooth, block: "center" });
+    el.classList.add("flash"); setTimeout(function () { el.classList.remove("flash"); }, 2200);
+  }
+  function click() {
+    if (hb >= 0) go(books[hb].card);
+    else if (hov >= 0) { var s = doc.getElementById("p" + (hov + 1)); if (s) s.scrollIntoView({ behavior: smooth, block: "start" }); }
+  }
   size(); root.classList.add("c3d");
-  cv.addEventListener("pointermove", mv); cv.addEventListener("pointerleave", lv);
+  cv.addEventListener("pointermove", aim); cv.addEventListener("pointerleave", leave); cv.addEventListener("click", click);
+  pcs.forEach(function (c, i) { c.addEventListener("mouseenter", function () { hb = -1; setHov(i); if (red) draw(0); }); c.addEventListener("mouseleave", function () { setHov(-1); if (red) draw(0); }); });
   window.addEventListener("resize", function () { size(); if (red) draw(0); });
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) start(); }, { threshold: 0 }).observe(cv);
-  document.addEventListener("visibilitychange", function () { vis = !document.hidden; if (vis) start(); });
+  doc.addEventListener("visibilitychange", function () { vis = !doc.hidden; if (vis) start(); });
   if (red) draw(0); else start();
 })();
 </script>
