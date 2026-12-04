@@ -254,10 +254,10 @@ html.guia-abierta body{padding-bottom:11rem}
 .ficha{align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;font:600 .8rem/1 var(--sans);color:#1d2b0b;background:var(--verde);padding:.5rem .95rem;border-radius:999px;text-decoration:none;transition:transform .2s ease,background .2s ease}
 .ficha:hover{background:var(--verde-m);transform:translateY(-1px)}
 .agl{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;counter-reset:ag}.agl li{counter-increment:ag;display:grid;grid-template-columns:1.4rem 1fr;column-gap:.5rem;font-size:.84rem;line-height:1.35}.agl li::before{content:counter(ag);grid-row:1/3;align-self:start;display:grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--verde);color:#1d2b0b;font-weight:700;font-size:.72rem}.agl li span{color:var(--suave)}
-.bts{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.2rem}
-.bts .bt{display:inline-flex;align-items:center;gap:.35rem;font:600 .78rem/1 var(--sans);padding:.5rem .85rem;border-radius:999px;text-decoration:none;border:2px solid var(--verde);color:#1d2b0b;background:#fff;transition:transform .2s ease,background .2s ease}
+.bts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.45rem;margin-top:.3rem;padding-top:.7rem;border-top:1px dashed var(--linea)}
+.bts .bt{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;font:600 .82rem/1 var(--sans);padding:.6rem .5rem;border-radius:999px;text-decoration:none;border:2px solid var(--verde);color:#1d2b0b;background:#fff;transition:transform .2s ease,background .2s ease}
 .bts .bt:hover{transform:translateY(-1px);background:var(--verde-f)}
-.bts .bt.ficha{background:var(--verde);align-self:auto}
+.bts .bt.fi{background:var(--verde)}
 .bts .bt.rep{background:#444;border-color:#444;color:#fff}.bts .bt.rep:hover{background:#2f2f2f}
 .bts .bt:focus-visible{outline:3px solid #0b4fa8;outline-offset:3px}
 .ficha:focus-visible{outline:3px solid #0b4fa8;outline-offset:3px}
@@ -400,9 +400,9 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr vs"><span class="tg">Visto</span>Estructura inspeccionada con acceso autorizado, 3 dic 2026</li><li class="fr vs"><span class="tg">Visto</span>La plataforma lista 10 entradas: una es registro de asistencia, no un módulo</li><li class="fr dc"><span class="tg">Declarado</span>Certificado de 5 h anunciado</li><li class="fr pv"><span class="tg">Por validar</span>Inscritos, finalización y resultado de aprendizaje</li></ul>
               </div>
             </details>
-            <details class="mas expc" id="experiencias"><summary>ApropIA y las otras 12 experiencias de formación</summary><div class="mas-c"><p class="expc-h">ApropIA: 818 inscritos, 2.ª de 13 (23 %)</p><ul class="expc-l"><li class="" style="--w:100.0%"><span>Nivel 3. Normas APA</span><b>1.536</b></li><li class="ap" style="--w:53.3%"><span>Nivel 3. ApropIA</span><b>818</b></li><li class="" style="--w:47.1%"><span>Nivel 1. Orientación general</span><b>723</b></li><li class="" style="--w:7.2%"><span>Bibliotecas y ODS</span><b>110</b></li><li class="" style="--w:5.7%"><span>Google Scholar + APA 7</span><b>88</b></li><li class="" style="--w:4.5%"><span>Cuentos de Eva Luna</span><b>69</b></li><li class="" style="--w:4.2%"><span>Aprovechando recursos digitales</span><b>65</b></li><li class="" style="--w:4.0%"><span>¿Mide tu felicidad?</span><b>62</b></li><li class="" style="--w:2.8%"><span>Amigos de la biblioteca</span><b>43</b></li><li class="" style="--w:2.5%"><span>La gramática básica de la imagen</span><b>38</b></li><li class="" style="--w:2.0%"><span>Experimentación textil</span><b>10</b></li><li class="" style="--w:2.0%"><span>Optometría</span><b>8</b></li><li class="" style="--w:2.0%"><span>Colección LEXIA</span><b>1</b></li></ul><p class="expc-z"><b>Sin inscritos:</b> Seguridad y salud, Lexia Humanidades, Psicología (0 cada una)</p><p class="expc-n">◐ Declarado: recuento aportado por el equipo, sin verificar en la plataforma. Es una suma de inscripciones, no de personas distintas.</p></div></details>
+            <details class="mas expc" id="experiencias"><summary>Todas las experiencias de formación (13)</summary><div class="mas-c"><p class="expc-h">ApropIA: 818 inscritos, 2.ª de 13 (23 %)</p><ul class="expc-l"><li class="" style="--w:100.0%"><span>Nivel 3. Normas APA</span><b>1.536</b></li><li class="ap" style="--w:53.3%"><span>Nivel 3. ApropIA</span><b>818</b></li><li class="" style="--w:47.1%"><span>Nivel 1. Orientación general</span><b>723</b></li><li class="" style="--w:7.2%"><span>Bibliotecas y ODS</span><b>110</b></li><li class="" style="--w:5.7%"><span>Google Scholar + APA 7</span><b>88</b></li><li class="" style="--w:4.5%"><span>Cuentos de Eva Luna</span><b>69</b></li><li class="" style="--w:4.2%"><span>Aprovechando recursos digitales</span><b>65</b></li><li class="" style="--w:4.0%"><span>¿Mide tu felicidad?</span><b>62</b></li><li class="" style="--w:2.8%"><span>Amigos de la biblioteca</span><b>43</b></li><li class="" style="--w:2.5%"><span>La gramática básica de la imagen</span><b>38</b></li><li class="" style="--w:2.0%"><span>Experimentación textil</span><b>10</b></li><li class="" style="--w:2.0%"><span>Optometría</span><b>8</b></li><li class="" style="--w:2.0%"><span>Colección LEXIA</span><b>1</b></li></ul><p class="expc-z"><b>Sin inscritos:</b> Seguridad y salud, Lexia Humanidades, Psicología (0 cada una)</p><p class="expc-n">◐ Declarado: recuento aportado por el equipo, sin verificar en la plataforma. Es una suma de inscripciones, no de personas distintas.</p></div></details>
             
-            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/user-experience/blob/main/apropia/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: ApropIA (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/user-experience/tree/main/apropia" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: ApropIA (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a><a class="bt rep" href="https://biblionova283-boop.github.io/user-experience/apropia/demo/?lang=es" target="_blank" rel="noopener noreferrer" aria-label="Ver réplica: ApropIA (se abre en otra pestaña)">Ver réplica <span aria-hidden="true">&#8599;</span></a></div>
+            <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/user-experience/blob/main/apropia/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: ApropIA (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/user-experience/tree/main/apropia" target="_blank" rel="noopener noreferrer" aria-label="GitHub: ApropIA (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a><a class="bt rep" href="https://biblionova283-boop.github.io/user-experience/apropia/demo/?lang=es" target="_blank" rel="noopener noreferrer" aria-label="Réplica: ApropIA (se abre en otra pestaña)">Réplica <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
@@ -424,7 +424,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             </details>
             
             
-            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/user-experience/blob/main/biblioclick/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: BiblioClick (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/user-experience/tree/main/biblioclick" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: BiblioClick (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a><a class="bt rep" href="https://biblionova283-boop.github.io/user-experience/biblioclick/demo/?lang=es" target="_blank" rel="noopener noreferrer" aria-label="Ver réplica: BiblioClick (se abre en otra pestaña)">Ver réplica <span aria-hidden="true">&#8599;</span></a></div>
+            <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/user-experience/blob/main/biblioclick/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: BiblioClick (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/user-experience/tree/main/biblioclick" target="_blank" rel="noopener noreferrer" aria-label="GitHub: BiblioClick (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a><a class="bt rep" href="https://biblionova283-boop.github.io/user-experience/biblioclick/demo/?lang=es" target="_blank" rel="noopener noreferrer" aria-label="Réplica: BiblioClick (se abre en otra pestaña)">Réplica <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
@@ -446,7 +446,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             </details>
             
             <details class="mas agl-d"><summary>Los 8 agentes: Gems de Gemini y su enfoque</summary><div class="mas-c"><ol class="agl"><li><b>Astra Biblio</b><span>Ecuaciones de búsqueda y citación</span></li><li><b>MentorMind</b><span>Guía para proyectos de investigación</span></li><li><b>ATLAS</b><span>Publicar en acceso abierto sin pagar APC</span></li><li><b>Eccar</b><span>Asesor de ciencia abierta</span></li><li><b>LexBot Constitucional</b><span>Estudio del derecho constitucional</span></li><li><b>El Piloso</b><span>Matemáticas paso a paso</span></li><li><b>ProCoach Fútbol</b><span>Planificación del entrenamiento de fútbol</span></li><li><b>Asesor de Git</b><span>Ruta de seis niveles para aprender Git</span></li></ol></div></details>
-            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/user-experience/blob/main/intellectus/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Intellectus (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/user-experience/tree/main/intellectus" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Intellectus (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a><a class="bt rep" href="https://biblionova283-boop.github.io/user-experience/intellectus/demo/?lang=es" target="_blank" rel="noopener noreferrer" aria-label="Ver réplica: Intellectus (se abre en otra pestaña)">Ver réplica <span aria-hidden="true">&#8599;</span></a></div>
+            <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/user-experience/blob/main/intellectus/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Intellectus (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/user-experience/tree/main/intellectus" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Intellectus (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a><a class="bt rep" href="https://biblionova283-boop.github.io/user-experience/intellectus/demo/?lang=es" target="_blank" rel="noopener noreferrer" aria-label="Réplica: Intellectus (se abre en otra pestaña)">Réplica <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
@@ -468,7 +468,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             </details>
             
             
-            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/user-experience/blob/main/librin/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Librín (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/user-experience/tree/main/librin" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Librín (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
+            <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/user-experience/blob/main/librin/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Librín (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/user-experience/tree/main/librin" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Librín (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
       </ul>
@@ -498,7 +498,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             </details>
             
             
-            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-sroi/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Tablero SROI (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-sroi" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Tablero SROI (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
+            <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-sroi/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Tablero SROI (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-sroi" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Tablero SROI (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
@@ -520,7 +520,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             </details>
             
             
-            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-estadistico/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Tablero estadístico (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-estadistico" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Tablero estadístico (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
+            <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-estadistico/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Tablero estadístico (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-estadistico" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Tablero estadístico (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
@@ -542,7 +542,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             </details>
             
             
-            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-de-adquisiciones/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Tablero de adquisiciones (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-de-adquisiciones" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Tablero de adquisiciones (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
+            <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-de-adquisiciones/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Tablero de adquisiciones (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-de-adquisiciones" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Tablero de adquisiciones (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
@@ -564,7 +564,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             </details>
             
             
-            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/catalog-ia/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Catalog-IA (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/catalog-ia" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Catalog-IA (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
+            <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/institutional-management/blob/main/catalog-ia/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Catalog-IA (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/catalog-ia" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Catalog-IA (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
@@ -586,7 +586,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             </details>
             
             
-            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-reserva-de-espacios/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Solicitudes de reserva de espacios (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-reserva-de-espacios" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Solicitudes de reserva de espacios (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
+            <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-reserva-de-espacios/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Solicitudes de reserva de espacios (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-reserva-de-espacios" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Solicitudes de reserva de espacios (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
@@ -608,7 +608,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             </details>
             
             
-            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-marketing/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Solicitudes de marketing (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-marketing" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Solicitudes de marketing (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
+            <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-marketing/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Solicitudes de marketing (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-marketing" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Solicitudes de marketing (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
@@ -630,7 +630,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             </details>
             
             
-            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-acreditacion/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Solicitudes de acreditación (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-acreditacion" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Solicitudes de acreditación (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
+            <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-acreditacion/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Solicitudes de acreditación (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-acreditacion" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Solicitudes de acreditación (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
@@ -652,7 +652,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             </details>
             
             
-            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-formacion-de-usuarios/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Solicitudes de formación de usuarios (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-formacion-de-usuarios" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Solicitudes de formación de usuarios (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
+            <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-formacion-de-usuarios/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Solicitudes de formación de usuarios (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-formacion-de-usuarios" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Solicitudes de formación de usuarios (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
       </ul>
@@ -682,7 +682,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             </details>
             
             
-            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/academia/blob/main/colecciones-con-sentido/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Colecciones con Sentido (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/academia/tree/main/colecciones-con-sentido" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Colecciones con Sentido (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
+            <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/academia/blob/main/colecciones-con-sentido/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Colecciones con Sentido (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/academia/tree/main/colecciones-con-sentido" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Colecciones con Sentido (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
@@ -704,7 +704,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             </details>
             
             
-            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/academia/blob/main/cinar/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: CINAR (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/academia/tree/main/cinar" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: CINAR (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
+            <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/academia/blob/main/cinar/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: CINAR (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/academia/tree/main/cinar" target="_blank" rel="noopener noreferrer" aria-label="GitHub: CINAR (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
       </ul>
