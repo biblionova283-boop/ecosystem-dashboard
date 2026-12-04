@@ -9,7 +9,7 @@
 :root{
   --verde:#7FB536;--verde-t:#4D7A17;--verde-f:#F0F9E8;--verde-m:#DCEFC6;
   --carbon:#444;--tinta:#333;--suave:#5F6672;--linea:#E8ECF0;--fondo:#F7F8FA;--papel:#fff;
-  --sans:Poppins,"Avenir Next","Century Gothic","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4rem}
@@ -253,6 +253,10 @@ html.anim .guia:not([hidden]){animation:guiaIn .35s ease both}
 html.guia-abierta body{padding-bottom:11rem}
 .ficha{align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;font:600 .8rem/1 var(--sans);color:#1d2b0b;background:var(--verde);padding:.5rem .95rem;border-radius:999px;text-decoration:none;transition:transform .2s ease,background .2s ease}
 .ficha:hover{background:var(--verde-m);transform:translateY(-1px)}
+.rejilla>li.dest-li{grid-column:1/-1}
+.tarjeta.dest{border:2px solid var(--verde);box-shadow:0 10px 28px rgba(77,122,23,.12)}
+.tarjeta.dest .expc-l{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.35rem .8rem}
+@media (min-width:56rem){.tarjeta.dest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.4rem;row-gap:.6rem;align-content:start}.tarjeta.dest>.apf{grid-column:2;grid-row:1/span 5}.tarjeta.dest>.fila,.tarjeta.dest>h3,.tarjeta.dest>.que,.tarjeta.dest>.cifras,.tarjeta.dest>.decl{grid-column:1}.tarjeta.dest>details,.tarjeta.dest>.bts{grid-column:1/-1}.tarjeta.dest .que{font-size:1rem}}
 .decl{margin:.1rem 0 .2rem;font-size:.74rem;color:var(--suave)}
 .apf{border:2px solid var(--verde);border-radius:14px;padding:.8rem .9rem;background:linear-gradient(180deg,var(--verde-f),#fff 70%);display:grid;gap:.4rem}
 .apf-k{justify-self:start;font:700 .64rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;background:var(--verde);color:#1d2b0b;padding:.28rem .6rem;border-radius:999px}
@@ -388,14 +392,13 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
         <div><h2 id="p1-t">Experiencia al usuario</h2><p>Servicios digitales que acercan los recursos y el aprendizaje a cada estudiante y docente.</p></div>
       </div>
       <ul class="rejilla">
-        <li>
-          <article class="tarjeta rv" id="ini-01" aria-labelledby="ini-01-t" data-estado="operacion">
+        <li class="dest-li">
+          <article class="tarjeta dest rv" id="ini-01" aria-labelledby="ini-01-t" data-estado="operacion">
             <div class="fila"><span class="id">Experiencia al usuario · Nº 01</span><span class="estado operacion">En operación</span></div>
             <h3 id="ini-01-t">Experiencias de aprendizaje</h3>
-            <p class="que">La plataforma de formación de la biblioteca reúne 16 experiencias de aprendizaje; 13 tienen inscritos. ApropIA, el curso sobre inteligencia artificial, es la que se destaca aquí.</p>
-            <dl class="cifras"><div><dd>3.571</dd><dt>inscripciones sumadas</dt></div><div><dd>13</dd><dt>con inscritos</dt></div><div><dd>16</dd><dt>experiencias</dt></div></dl><p class="decl">◐ Declarado por el equipo, sin verificar en la plataforma. Son inscripciones, no personas distintas.</p>
-            <div class="apf"><span class="apf-k">Destacada</span><h4>ApropIA</h4><p class="apf-n"><b>818</b> inscritos · 2.ª de 13 · 23 %</p><p>Curso introductorio y práctico sobre el uso responsable de la inteligencia artificial en la vida universitaria. Redirige a la plataforma donde las personas pueden certificarse en los cursos disponibles allí.</p><dl class="cifras apf-c"><div><dd>5</dd><dt>lecciones</dt></div><div><dd>9</dd><dt>misiones</dt></div><div><dd>5 h</dd><dt>anunciadas</dt></div></dl></div><details class="mas expc" id="experiencias"><summary>Ver las otras 12 experiencias</summary><div class="mas-c"><ul class="expc-l"><li style="--w:100.0%"><span>Nivel 3. Normas APA</span><b>1.536</b></li><li style="--w:47.1%"><span>Nivel 1. Orientación general</span><b>723</b></li><li style="--w:7.2%"><span>Bibliotecas y ODS</span><b>110</b></li><li style="--w:5.7%"><span>Google Scholar + APA 7</span><b>88</b></li><li style="--w:4.5%"><span>Cuentos de Eva Luna</span><b>69</b></li><li style="--w:4.2%"><span>Aprovechando recursos digitales</span><b>65</b></li><li style="--w:4.0%"><span>¿Mide tu felicidad?</span><b>62</b></li><li style="--w:2.8%"><span>Amigos de la biblioteca</span><b>43</b></li><li style="--w:2.5%"><span>La gramática básica de la imagen</span><b>38</b></li><li style="--w:2.0%"><span>Experimentación textil</span><b>10</b></li><li style="--w:2.0%"><span>Optometría</span><b>8</b></li><li style="--w:2.0%"><span>Colección LEXIA</span><b>1</b></li></ul><p class="expc-z"><b>Sin inscritos:</b> Seguridad y salud, Lexia Humanidades, Psicología (0 cada una)</p></div></details>
-            <ul class="mini" aria-label="Estado de la ruta de documentación"><li class="pv"><span class="mp" aria-hidden="true"></span>Antes<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Hoy<span class="sr"> (visto)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Después<span class="sr"> (por validar)</span></li><li class="dc"><span class="mp" aria-hidden="true"></span>Evidencia<span class="sr"> (declarado)</span></li></ul>
+            <p class="que">Cursos y talleres de la plataforma de formación de la biblioteca. Aquí ves cuántas personas se han inscrito en cada uno; ApropIA, el curso sobre inteligencia artificial, es el que más se destaca.</p>
+            <dl class="cifras"><div><dd>3.571</dd><dt>inscripciones en total</dt></div><div><dd>13</dd><dt>experiencias con inscritos</dt></div></dl><p class="decl">◐ Declarado por el equipo, sin verificar en la plataforma. Son inscripciones, no personas distintas.</p>
+            <div class="apf"><span class="apf-k">Destacada</span><h4>ApropIA</h4><p class="apf-n"><b>818</b> inscritos · la 2.ª con más inscritos · 23 % del total</p><p>Curso introductorio y práctico sobre el uso responsable de la inteligencia artificial en la vida universitaria. Redirige a la plataforma donde las personas pueden certificarse en los cursos disponibles allí.</p><dl class="cifras apf-c"><div><dd>5</dd><dt>lecciones</dt></div><div><dd>9</dd><dt>misiones</dt></div><div><dd>5 h</dd><dt>anunciadas</dt></div></dl></div><details class="mas expc" id="experiencias"><summary>Ver las otras 12 experiencias</summary><div class="mas-c"><ul class="expc-l"><li style="--w:100.0%"><span>Nivel 3. Normas APA</span><b>1.536</b></li><li style="--w:47.1%"><span>Nivel 1. Orientación general</span><b>723</b></li><li style="--w:7.2%"><span>Bibliotecas y ODS</span><b>110</b></li><li style="--w:5.7%"><span>Google Scholar + APA 7</span><b>88</b></li><li style="--w:4.5%"><span>Cuentos de Eva Luna</span><b>69</b></li><li style="--w:4.2%"><span>Aprovechando recursos digitales</span><b>65</b></li><li style="--w:4.0%"><span>¿Mide tu felicidad?</span><b>62</b></li><li style="--w:2.8%"><span>Amigos de la biblioteca</span><b>43</b></li><li style="--w:2.5%"><span>La gramática básica de la imagen</span><b>38</b></li><li style="--w:2.0%"><span>Experimentación textil</span><b>10</b></li><li style="--w:2.0%"><span>Optometría</span><b>8</b></li><li style="--w:2.0%"><span>Colección LEXIA</span><b>1</b></li></ul><p class="expc-z"><b>Sin inscritos:</b> Seguridad y salud, Lexia Humanidades, Psicología (0 cada una)</p></div></details>
             <details class="mas">
               <summary>Ver detalle</summary>
               <div class="mas-c">
@@ -417,7 +420,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Portada que organiza los recursos digitales de la biblioteca por facultad, programa y área de conocimiento.</p>
             <dl class="cifras"><div class=""><dd>8</dd><dt>facultades</dt></div><div class=""><dd>2</dd><dt>entradas complementarias</dt></div><div class=""><dd>3</dd><dt>operadores de búsqueda</dt></div></dl>
             
-            <ul class="mini" aria-label="Estado de la ruta de documentación"><li class="pv"><span class="mp" aria-hidden="true"></span>Antes<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Hoy<span class="sr"> (visto)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Después<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidencia<span class="sr"> (visto)</span></li></ul>
             <details class="mas">
               <summary>Ver detalle</summary>
               <div class="mas-c">
@@ -439,7 +441,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Conjunto de asistentes de IA entrenados con una metodología propia.</p>
             <dl class="cifras"><div class=""><dd>5</dd><dt>en el registro histórico</dt></div><div class=""><dd>8</dd><dt>en la página actual</dt></div></dl>
             
-            <ul class="mini" aria-label="Estado de la ruta de documentación"><li class="dc"><span class="mp" aria-hidden="true"></span>Antes<span class="sr"> (declarado)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Hoy<span class="sr"> (visto)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Después<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidencia<span class="sr"> (visto)</span></li></ul>
             <details class="mas">
               <summary>Ver detalle</summary>
               <div class="mas-c">
@@ -461,7 +462,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Asistente conversacional de servicios de la biblioteca digital, con interfaz web y servidor.</p>
             <dl class="cifras"><div class=""><dd>6</dd><dt>rutas de servicio</dt></div><div class=""><dd>3</dd><dt>flujos externos nombrados</dt></div><div class="cero"><dd>0</dd><dt>pruebas registradas</dt></div></dl>
             
-            <ul class="mini" aria-label="Estado de la ruta de documentación"><li class="pv"><span class="mp" aria-hidden="true"></span>Antes<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Hoy<span class="sr"> (visto)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Después<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidencia<span class="sr"> (visto)</span></li></ul>
             <details class="mas">
               <summary>Ver detalle</summary>
               <div class="mas-c">
@@ -491,7 +491,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Tablero de costos por recurso y año, pensado para estimar el retorno social de la inversión.</p>
             <dl class="cifras"><div class=""><dd>7</dd><dt>años (2020–2026)</dt></div><div class=""><dd>97</dd><dt>filas en la tabla en pesos</dt></div><div class="cero"><dd>0</dd><dt>cálculos de retorno vistos</dt></div></dl>
             
-            <ul class="mini" aria-label="Estado de la ruta de documentación"><li class="pv"><span class="mp" aria-hidden="true"></span>Antes<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Hoy<span class="sr"> (visto)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Después<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidencia<span class="sr"> (visto)</span></li></ul>
             <details class="mas">
               <summary>Ver detalle</summary>
               <div class="mas-c">
@@ -513,7 +512,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Tablero de indicadores de gestión de la biblioteca, en desarrollo.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>datos vistos</dt></div></dl>
             
-            <ul class="mini" aria-label="Estado de la ruta de documentación"><li class="pv"><span class="mp" aria-hidden="true"></span>Antes<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Hoy<span class="sr"> (visto)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Después<span class="sr"> (por validar)</span></li><li class="dc"><span class="mp" aria-hidden="true"></span>Evidencia<span class="sr"> (declarado)</span></li></ul>
             <details class="mas">
               <summary>Ver detalle</summary>
               <div class="mas-c">
@@ -535,7 +533,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Tablero para seguir el presupuesto de adquisición de recursos.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>informes enlazados</dt></div></dl>
             
-            <ul class="mini" aria-label="Estado de la ruta de documentación"><li class="pv"><span class="mp" aria-hidden="true"></span>Antes<span class="sr"> (por validar)</span></li><li class="dc"><span class="mp" aria-hidden="true"></span>Hoy<span class="sr"> (declarado)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Después<span class="sr"> (por validar)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Evidencia<span class="sr"> (por validar)</span></li></ul>
             <details class="mas">
               <summary>Ver detalle</summary>
               <div class="mas-c">
@@ -557,7 +554,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Modelo de lenguaje que propone metadatos, materias y clasificación para los registros.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>pruebas piloto registradas</dt></div></dl>
             
-            <ul class="mini" aria-label="Estado de la ruta de documentación"><li class="pv"><span class="mp" aria-hidden="true"></span>Antes<span class="sr"> (por validar)</span></li><li class="dc"><span class="mp" aria-hidden="true"></span>Hoy<span class="sr"> (declarado)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Después<span class="sr"> (por validar)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Evidencia<span class="sr"> (por validar)</span></li></ul>
             <details class="mas">
               <summary>Ver detalle</summary>
               <div class="mas-c">
@@ -579,7 +575,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Servicio para reservar salas, computadores y espacios colaborativos.</p>
             <dl class="cifras"><div class=""><dd>4</dd><dt>componentes declarados</dt></div><div class="cero"><dd>0</dd><dt>probados</dt></div></dl>
             
-            <ul class="mini" aria-label="Estado de la ruta de documentación"><li class="pv"><span class="mp" aria-hidden="true"></span>Antes<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Hoy<span class="sr"> (visto)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Después<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidencia<span class="sr"> (visto)</span></li></ul>
             <details class="mas">
               <summary>Ver detalle</summary>
               <div class="mas-c">
@@ -601,7 +596,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Ruta para pedir apoyo de comunicación a la biblioteca.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>formularios confirmados</dt></div></dl>
             
-            <ul class="mini" aria-label="Estado de la ruta de documentación"><li class="pv"><span class="mp" aria-hidden="true"></span>Antes<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Hoy<span class="sr"> (visto)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Después<span class="sr"> (por validar)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Evidencia<span class="sr"> (por validar)</span></li></ul>
             <details class="mas">
               <summary>Ver detalle</summary>
               <div class="mas-c">
@@ -623,7 +617,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Ruta para solicitar apoyo en procesos de acreditación.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>flujos automatizados confirmados</dt></div></dl>
             
-            <ul class="mini" aria-label="Estado de la ruta de documentación"><li class="pv"><span class="mp" aria-hidden="true"></span>Antes<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Hoy<span class="sr"> (visto)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Después<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidencia<span class="sr"> (visto)</span></li></ul>
             <details class="mas">
               <summary>Ver detalle</summary>
               <div class="mas-c">
@@ -645,7 +638,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Flujo para solicitar capacitaciones de la biblioteca.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>formularios confirmados</dt></div></dl>
             
-            <ul class="mini" aria-label="Estado de la ruta de documentación"><li class="pv"><span class="mp" aria-hidden="true"></span>Antes<span class="sr"> (por validar)</span></li><li class="dc"><span class="mp" aria-hidden="true"></span>Hoy<span class="sr"> (declarado)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Después<span class="sr"> (por validar)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Evidencia<span class="sr"> (por validar)</span></li></ul>
             <details class="mas">
               <summary>Ver detalle</summary>
               <div class="mas-c">
@@ -675,7 +667,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Informe consultable de colecciones, con filtros por título y por asignatura.</p>
             <dl class="cifras"><div class=""><dd>2</dd><dt>páginas</dt></div><div class=""><dd>2</dd><dt>filtros</dt></div><div class=""><dd>2</dd><dt>tablas</dt></div></dl>
             
-            <ul class="mini" aria-label="Estado de la ruta de documentación"><li class="pv"><span class="mp" aria-hidden="true"></span>Antes<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Hoy<span class="sr"> (visto)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Después<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidencia<span class="sr"> (visto)</span></li></ul>
             <details class="mas">
               <summary>Ver detalle</summary>
               <div class="mas-c">
@@ -697,7 +688,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Servicio de apoyo a la investigación, con un hub de acceso abierto y métricas.</p>
             <dl class="cifras"><div class=""><dd>8</dd><dt>plataformas de acceso abierto listadas</dt></div><div class=""><dd>7</dd><dt>alternativas suscritas</dt></div><div class="cero"><dd>0</dd><dt>métricas con periodo</dt></div></dl>
             
-            <ul class="mini" aria-label="Estado de la ruta de documentación"><li class="pv"><span class="mp" aria-hidden="true"></span>Antes<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Hoy<span class="sr"> (visto)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Después<span class="sr"> (por validar)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidencia<span class="sr"> (visto)</span></li></ul>
             <details class="mas">
               <summary>Ver detalle</summary>
               <div class="mas-c">

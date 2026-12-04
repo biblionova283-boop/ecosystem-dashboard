@@ -9,7 +9,7 @@
 :root{
   --verde:#7FB536;--verde-t:#4D7A17;--verde-f:#F0F9E8;--verde-m:#DCEFC6;
   --carbon:#444;--tinta:#333;--suave:#5F6672;--linea:#E8ECF0;--fondo:#F7F8FA;--papel:#fff;
-  --sans:Poppins,"Avenir Next","Century Gothic","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4rem}
@@ -253,6 +253,10 @@ html.anim .guia:not([hidden]){animation:guiaIn .35s ease both}
 html.guia-abierta body{padding-bottom:11rem}
 .ficha{align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;font:600 .8rem/1 var(--sans);color:#1d2b0b;background:var(--verde);padding:.5rem .95rem;border-radius:999px;text-decoration:none;transition:transform .2s ease,background .2s ease}
 .ficha:hover{background:var(--verde-m);transform:translateY(-1px)}
+.rejilla>li.dest-li{grid-column:1/-1}
+.tarjeta.dest{border:2px solid var(--verde);box-shadow:0 10px 28px rgba(77,122,23,.12)}
+.tarjeta.dest .expc-l{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.35rem .8rem}
+@media (min-width:56rem){.tarjeta.dest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.4rem;row-gap:.6rem;align-content:start}.tarjeta.dest>.apf{grid-column:2;grid-row:1/span 5}.tarjeta.dest>.fila,.tarjeta.dest>h3,.tarjeta.dest>.que,.tarjeta.dest>.cifras,.tarjeta.dest>.decl{grid-column:1}.tarjeta.dest>details,.tarjeta.dest>.bts{grid-column:1/-1}.tarjeta.dest .que{font-size:1rem}}
 .decl{margin:.1rem 0 .2rem;font-size:.74rem;color:var(--suave)}
 .apf{border:2px solid var(--verde);border-radius:14px;padding:.8rem .9rem;background:linear-gradient(180deg,var(--verde-f),#fff 70%);display:grid;gap:.4rem}
 .apf-k{justify-self:start;font:700 .64rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;background:var(--verde);color:#1d2b0b;padding:.28rem .6rem;border-radius:999px}
@@ -388,14 +392,13 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
         <div><h2 id="p1-t">User experience</h2><p>Digital services that bring resources and learning closer to every student and teacher.</p></div>
       </div>
       <ul class="rejilla">
-        <li>
-          <article class="tarjeta rv" id="ini-01" aria-labelledby="ini-01-t" data-estado="operacion">
+        <li class="dest-li">
+          <article class="tarjeta dest rv" id="ini-01" aria-labelledby="ini-01-t" data-estado="operacion">
             <div class="fila"><span class="id">User experience · Nº 01</span><span class="estado operacion">In operation</span></div>
             <h3 id="ini-01-t">Learning experiences</h3>
-            <p class="que">The library's training platform brings together 16 learning experiences; 13 have enrolments. ApropIA, the course on artificial intelligence, is the one highlighted here.</p>
-            <dl class="cifras"><div><dd>3,571</dd><dt>enrolments added up</dt></div><div><dd>13</dd><dt>with enrolments</dt></div><div><dd>16</dd><dt>experiences</dt></div></dl><p class="decl">◐ Declared by the team, not checked on the platform. Enrolments, not distinct people.</p>
-            <div class="apf"><span class="apf-k">Highlighted</span><h4>ApropIA</h4><p class="apf-n"><b>818</b> enrolled · 2nd of 13 · 23%</p><p>Introductory, hands-on course on the responsible use of artificial intelligence in university life. It links to the platform where participants can get certified in the courses available there.</p><dl class="cifras apf-c"><div><dd>5</dd><dt>lessons</dt></div><div><dd>9</dd><dt>missions</dt></div><div><dd>5 h</dd><dt>announced</dt></div></dl></div><details class="mas expc" id="experiencias"><summary>See the other 12 experiences</summary><div class="mas-c"><ul class="expc-l"><li style="--w:100.0%"><span>Level 3. APA style</span><b>1,536</b></li><li style="--w:47.1%"><span>Level 1. General orientation</span><b>723</b></li><li style="--w:7.2%"><span>Libraries and SDGs</span><b>110</b></li><li style="--w:5.7%"><span>Google Scholar + APA 7</span><b>88</b></li><li style="--w:4.5%"><span>Eva Luna Stories</span><b>69</b></li><li style="--w:4.2%"><span>Making the most of digital resources</span><b>65</b></li><li style="--w:4.0%"><span>Do you measure your happiness?</span><b>62</b></li><li style="--w:2.8%"><span>Friends of the library</span><b>43</b></li><li style="--w:2.5%"><span>The basic grammar of the image</span><b>38</b></li><li style="--w:2.0%"><span>Textile experimentation</span><b>10</b></li><li style="--w:2.0%"><span>Optometry</span><b>8</b></li><li style="--w:2.0%"><span>LEXIA collection</span><b>1</b></li></ul><p class="expc-z"><b>No enrolments:</b> Safety and health, Lexia Humanities, Psychology (0 each)</p></div></details>
-            <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="dc"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (declared)</span></li></ul>
+            <p class="que">Courses and workshops of the library's training platform. Here you can see how many people have enrolled in each one; ApropIA, the course on artificial intelligence, is the one that stands out.</p>
+            <dl class="cifras"><div><dd>3,571</dd><dt>enrolments in total</dt></div><div><dd>13</dd><dt>experiences with enrolments</dt></div></dl><p class="decl">◐ Declared by the team, not checked on the platform. Enrolments, not distinct people.</p>
+            <div class="apf"><span class="apf-k">Highlighted</span><h4>ApropIA</h4><p class="apf-n"><b>818</b> enrolments · 2nd most enrolled · 23% of the total</p><p>Introductory, hands-on course on the responsible use of artificial intelligence in university life. It links to the platform where participants can get certified in the courses available there.</p><dl class="cifras apf-c"><div><dd>5</dd><dt>lessons</dt></div><div><dd>9</dd><dt>missions</dt></div><div><dd>5 h</dd><dt>announced</dt></div></dl></div><details class="mas expc" id="experiencias"><summary>See the other 12 experiences</summary><div class="mas-c"><ul class="expc-l"><li style="--w:100.0%"><span>Level 3. APA style</span><b>1,536</b></li><li style="--w:47.1%"><span>Level 1. General orientation</span><b>723</b></li><li style="--w:7.2%"><span>Libraries and SDGs</span><b>110</b></li><li style="--w:5.7%"><span>Google Scholar + APA 7</span><b>88</b></li><li style="--w:4.5%"><span>Eva Luna Stories</span><b>69</b></li><li style="--w:4.2%"><span>Making the most of digital resources</span><b>65</b></li><li style="--w:4.0%"><span>Do you measure your happiness?</span><b>62</b></li><li style="--w:2.8%"><span>Friends of the library</span><b>43</b></li><li style="--w:2.5%"><span>The basic grammar of the image</span><b>38</b></li><li style="--w:2.0%"><span>Textile experimentation</span><b>10</b></li><li style="--w:2.0%"><span>Optometry</span><b>8</b></li><li style="--w:2.0%"><span>LEXIA collection</span><b>1</b></li></ul><p class="expc-z"><b>No enrolments:</b> Safety and health, Lexia Humanities, Psychology (0 each)</p></div></details>
             <details class="mas">
               <summary>Show details</summary>
               <div class="mas-c">
@@ -417,7 +420,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Landing page that organises the library's digital resources by faculty, programme and field of knowledge.</p>
             <dl class="cifras"><div class=""><dd>8</dd><dt>faculties</dt></div><div class=""><dd>2</dd><dt>complementary entries</dt></div><div class=""><dd>3</dd><dt>search operators</dt></div></dl>
             
-            <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (seen)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
               <div class="mas-c">
@@ -439,7 +441,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Set of AI assistants trained with an in-house methodology.</p>
             <dl class="cifras"><div class=""><dd>5</dd><dt>in the historical record</dt></div><div class=""><dd>8</dd><dt>on the current page</dt></div></dl>
             
-            <ul class="mini" aria-label="State of the documentation route"><li class="dc"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (declared)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (seen)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
               <div class="mas-c">
@@ -461,7 +462,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Conversational assistant for the digital library's services, with a web interface and a server.</p>
             <dl class="cifras"><div class=""><dd>6</dd><dt>service routes</dt></div><div class=""><dd>3</dd><dt>external flows named</dt></div><div class="cero"><dd>0</dd><dt>tests recorded</dt></div></dl>
             
-            <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (seen)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
               <div class="mas-c">
@@ -491,7 +491,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Dashboard of costs by resource and year, meant to estimate the social return on investment.</p>
             <dl class="cifras"><div class=""><dd>7</dd><dt>years (2020–2026)</dt></div><div class=""><dd>97</dd><dt>rows in the peso table</dt></div><div class="cero"><dd>0</dd><dt>return calculations seen</dt></div></dl>
             
-            <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (seen)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
               <div class="mas-c">
@@ -513,7 +512,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Dashboard of library management indicators, in development.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>data seen</dt></div></dl>
             
-            <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="dc"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (declared)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
               <div class="mas-c">
@@ -535,7 +533,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Dashboard to follow the budget for acquiring resources.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>linked reports</dt></div></dl>
             
-            <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="dc"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (declared)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (to validate)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
               <div class="mas-c">
@@ -557,7 +554,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Language model that proposes metadata, subjects and classification for records.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>pilot tests recorded</dt></div></dl>
             
-            <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="dc"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (declared)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (to validate)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
               <div class="mas-c">
@@ -579,7 +575,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Service to book rooms, computers and collaborative spaces.</p>
             <dl class="cifras"><div class=""><dd>4</dd><dt>components declared</dt></div><div class="cero"><dd>0</dd><dt>tested</dt></div></dl>
             
-            <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (seen)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
               <div class="mas-c">
@@ -601,7 +596,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Route to ask the library for communication support.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>forms confirmed</dt></div></dl>
             
-            <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (to validate)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
               <div class="mas-c">
@@ -623,7 +617,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Route to request support in accreditation processes.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>automated flows confirmed</dt></div></dl>
             
-            <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (seen)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
               <div class="mas-c">
@@ -645,7 +638,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Flow to request library training sessions.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>forms confirmed</dt></div></dl>
             
-            <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="dc"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (declared)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (to validate)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
               <div class="mas-c">
@@ -675,7 +667,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Searchable report of collections, with filters by title and by subject.</p>
             <dl class="cifras"><div class=""><dd>2</dd><dt>pages</dt></div><div class=""><dd>2</dd><dt>filters</dt></div><div class=""><dd>2</dd><dt>tables</dt></div></dl>
             
-            <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (seen)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
               <div class="mas-c">
@@ -697,7 +688,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <p class="que">Research support service, with an open-access and metrics hub.</p>
             <dl class="cifras"><div class=""><dd>8</dd><dt>open-access platforms listed</dt></div><div class=""><dd>7</dd><dt>subscribed alternatives</dt></div><div class="cero"><dd>0</dd><dt>metrics with period</dt></div></dl>
             
-            <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (seen)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
               <div class="mas-c">
