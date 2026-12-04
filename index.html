@@ -355,6 +355,35 @@ footer p{margin:0 0 .35rem;max-width:64em}
 html.anim .rv{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
 html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
 @media (max-width:36rem){.rejilla{grid-template-columns:1fr}.portada{padding-top:1.6rem}.barra-s .cont{gap:.2rem 1rem}}
+/* ajustes generales de tamaño y uso */
+body{font-size:1rem;line-height:1.6}
+.cont{padding-left:clamp(1rem,4vw,1.6rem);padding-right:clamp(1rem,4vw,1.6rem)}
+.guia{bottom:max(.75rem,env(safe-area-inset-bottom))}
+.guia .gk{font-size:.75rem}
+.guia .gx{max-height:7.5rem}
+.barra-s a[href^="#p"]{padding:.4rem 0}
+@media (max-width:50rem){
+  html{scroll-padding-top:7rem}
+  .tarjeta,.intro,.pills,.ctl{scroll-margin-top:7rem}
+  .barra-s .cont{gap:.35rem .5rem;padding-top:.5rem;padding-bottom:.5rem}
+  .barra-s .cont>a[href^="#p"]{display:flex!important;order:9;flex:1 1 6.5rem;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:.25rem .4rem;font-size:.76rem;line-height:1.15;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:rgba(255,255,255,.06)}
+  .barra-s .cont>a[href^="#p"][aria-current=true]{background:var(--verde);color:#1d2b0b;border-color:var(--verde)}
+  .barra-s .lang,.barra-s .guia-n{min-height:40px;display:inline-flex;align-items:center}
+  .bt{min-height:46px;display:inline-flex;align-items:center;justify-content:center}
+  summary{padding-block:.6rem}
+  .guia button{min-height:44px;font-size:.88rem}
+  .guia .gb{gap:.45rem}
+  .guia .gx{max-height:9rem}
+}
+.pc-n{display:none}
+.pc-l{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}
+.pc-l span{font-size:.8rem;line-height:1.2;padding:.28rem .65rem;border-radius:999px;background:var(--verde-f);border:1px solid var(--verde-m);color:var(--verde-t)}
+.pc-v{margin-top:.8rem}
+@media (min-width:50rem){
+  .portada .ojo,.pills,#guia-i{max-width:calc(100% - min(22rem,38%) - 1.5rem)}
+  .portada h1{max-width:min(17em,calc(100% - min(22rem,38%) - 1.5rem))}
+  .portada p.sub{max-width:min(40em,calc(100% - min(22rem,38%) - 1.5rem))}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}html.anim .rv{opacity:1;transform:none}}
 @media print{
   body{font-size:10pt}
@@ -405,9 +434,9 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
 </header>
 <main id="contenido" class="cont">
   <section class="resumen" id="resumen" aria-label="The three pillars">
-    <a class="pc pc-p1" href="#p1"><span class="pn" aria-hidden="true">1</span><h2>User experience</h2><p>The classic library service of guiding, teaching how to search and bringing resources closer, now digital and available at any hour.</p><span class="pc-n"><b>4</b> initiatives</span><span class="pc-v">See initiatives ↓</span></a>
-    <a class="pc pc-p2" href="#p2"><span class="pn" aria-hidden="true">2</span><h2>Institutional management</h2><p>Library processes and data solved with in-house tools.</p><span class="pc-n"><b>8</b> initiatives</span><span class="pc-v">See initiatives ↓</span></a>
-    <a class="pc pc-p3" href="#p3"><span class="pn" aria-hidden="true">3</span><h2>Academia</h2><p>Support for research and for building collections with care.</p><span class="pc-n"><b>2</b> initiatives</span><span class="pc-v">See initiatives ↓</span></a>
+    <a class="pc pc-p1" href="#p1"><span class="pn" aria-hidden="true">1</span><h2>User experience</h2><p>The classic library service of guiding, teaching how to search and bringing resources closer, now digital and available at any hour.</p><span class="pc-l"><span>Learning experiences</span><span>BiblioClick</span><span>Intellectus</span><span>Librín</span></span><span class="pc-n"><b>4</b> initiatives</span><span class="pc-v">See initiatives ↓</span></a>
+    <a class="pc pc-p2" href="#p2"><span class="pn" aria-hidden="true">2</span><h2>Institutional management</h2><p>Library processes and data solved with in-house tools.</p><span class="pc-l"><span>Tablero SROI</span><span>Tablero estadístico</span><span>Tablero de adquisiciones</span><span>Catalog-IA</span><span>Solicitudes de reserva de espacios</span><span>Solicitudes de marketing</span><span>Solicitudes de acreditación</span><span>Solicitudes de formación de usuarios</span></span><span class="pc-n"><b>8</b> initiatives</span><span class="pc-v">See initiatives ↓</span></a>
+    <a class="pc pc-p3" href="#p3"><span class="pn" aria-hidden="true">3</span><h2>Academia</h2><p>Support for research and for building collections with care.</p><span class="pc-l"><span>Colecciones con Sentido</span><span>CINAR</span></span><span class="pc-n"><b>2</b> initiatives</span><span class="pc-v">See initiatives ↓</span></a>
   </section>
   <p class="conteo-est" aria-label="Registered states"><span><span aria-hidden="true">●</span> <b>6</b> in operation</span><span><span aria-hidden="true">◐</span> <b>2</b> in development</span><span><span aria-hidden="true">◇</span> <b>4</b> planned</span><span><span aria-hidden="true">○</span> <b>2</b> to verify</span></p>
   <div class="ctl" id="ctl"></div>
@@ -421,7 +450,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
 <div class="aa rv" id="aa" aria-labelledby="aa-t"><p class="aa-k">A classic task, now digital</p><h3 id="aa-t">What a library has always done, and how these four initiatives do it today</h3><p class="aa-lead">A library has always looked after whoever walks in: it teaches how to search and cite, points to the resource that fits each degree and answers questions at the desk. The task is the same; what changes is that today it is also offered digitally, at any hour.</p><ol class="aa-g"><li style="--k:0"><a class="aa-c" href="#ini-01"><span class="aa-nom"><i>1</i>Learning experiences</span><span class="aa-r aa-b"><b>Before</b>Information-literacy workshops at fixed times.</span><svg class="aa-fl" viewBox="0 0 24 34" aria-hidden="true" focusable="false"><path d="M12 2v26M5 21l7 8 7-8" pathLength="1"/></svg><span class="aa-r aa-n"><b>Now</b>Online courses that complement that service, with ApropIA highlighted. <em class="aa-live"><i aria-hidden="true"></i>Any hour</em></span></a></li><li style="--k:1"><a class="aa-c" href="#ini-02"><span class="aa-nom"><i>2</i>BiblioClick</span><span class="aa-r aa-b"><b>Before</b>Asking at the desk which database suits your degree.</span><svg class="aa-fl" viewBox="0 0 24 34" aria-hidden="true" focusable="false"><path d="M12 2v26M5 21l7 8 7-8" pathLength="1"/></svg><span class="aa-r aa-n"><b>Now</b>A front page that organises the resources by faculty, programme and area. <em class="aa-live"><i aria-hidden="true"></i>Any hour</em></span></a></li><li style="--k:2"><a class="aa-c" href="#ini-03"><span class="aa-nom"><i>3</i>Intellectus</span><span class="aa-r aa-b"><b>Before</b>Personal help to learn how to search and research.</span><svg class="aa-fl" viewBox="0 0 24 34" aria-hidden="true" focusable="false"><path d="M12 2v26M5 21l7 8 7-8" pathLength="1"/></svg><span class="aa-r aa-n"><b>Now</b>Eight AI assistants (Gemini Gems) that teach how to search, cite and frame a research project. <em class="aa-live"><i aria-hidden="true"></i>Any hour</em></span></a></li><li style="--k:3"><a class="aa-c" href="#ini-04"><span class="aa-nom"><i>4</i>Librín</span><span class="aa-r aa-b"><b>Before</b>Asking about services and opening hours at the desk or by phone.</span><svg class="aa-fl" viewBox="0 0 24 34" aria-hidden="true" focusable="false"><path d="M12 2v26M5 21l7 8 7-8" pathLength="1"/></svg><span class="aa-r aa-n"><b>Now</b>A conversational assistant that answers about the digital library services. <em class="aa-soon">In planning</em></span></a></li></ol><p class="aa-note">Framing by the team to explain the pillar; it is not a measurement of the past.</p></div>      <ul class="rejilla">
         <li class="dest-li">
           <article class="tarjeta dest rv" id="ini-01" aria-labelledby="ini-01-t" data-estado="operacion">
-            <div class="fila"><span class="id">User experience · Nº 01</span><span class="estado operacion">In operation</span></div>
+            <div class="fila"><span class="id">User experience</span><span class="estado operacion">In operation</span></div>
             <h3 id="ini-01-t">Learning experiences</h3>
             <p class="que">Courses and workshops of the library's training platform. Here you can see how many people have enrolled in each one; ApropIA, the course on artificial intelligence, is the one that stands out.</p>
             <dl class="cifras"><div><dd>3,571</dd><dt>enrolments in total</dt></div><div><dd>13</dd><dt>experiences with enrolments</dt></div></dl><p class="decl">Count supplied by the team, not checked on the platform. Enrolments, not distinct people.</p>
@@ -442,7 +471,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
         </li>
         <li>
           <article class="tarjeta rv" id="ini-02" aria-labelledby="ini-02-t" data-estado="operacion">
-            <div class="fila"><span class="id">User experience · Nº 02</span><span class="estado operacion">In operation</span></div>
+            <div class="fila"><span class="id">User experience</span><span class="estado operacion">In operation</span></div>
             <h3 id="ini-02-t">BiblioClick</h3>
             <p class="que">Landing page that organises the library's digital resources by faculty, programme and field of knowledge.</p>
             <dl class="cifras"><div class=""><dd>8</dd><dt>faculties</dt></div><div class=""><dd>2</dd><dt>complementary entries</dt></div><div class=""><dd>3</dd><dt>search operators</dt></div></dl>
@@ -463,7 +492,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
         </li>
         <li>
           <article class="tarjeta rv" id="ini-03" aria-labelledby="ini-03-t" data-estado="operacion">
-            <div class="fila"><span class="id">User experience · Nº 03</span><span class="estado operacion">In operation</span></div>
+            <div class="fila"><span class="id">User experience</span><span class="estado operacion">In operation</span></div>
             <h3 id="ini-03-t">Intellectus</h3>
             <p class="que">Set of AI assistants trained with an in-house methodology.</p>
             <dl class="cifras"><div class=""><dd>5</dd><dt>in the historical record</dt></div><div class=""><dd>8</dd><dt>on the current page</dt></div></dl>
@@ -484,7 +513,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
         </li>
         <li>
           <article class="tarjeta rv" id="ini-04" aria-labelledby="ini-04-t" data-estado="proyeccion">
-            <div class="fila"><span class="id">User experience · Nº 04</span><span class="estado proyeccion">Planned</span></div>
+            <div class="fila"><span class="id">User experience</span><span class="estado proyeccion">Planned</span></div>
             <h3 id="ini-04-t">Librín</h3>
             <p class="que">The mascot and virtual assistant of the digital library: it chats freely and guides access, space bookings, loans, support and database queries with buttons.</p>
             <dl class="cifras"><div class=""><dd>6</dd><dt>service routes</dt></div><div class=""><dd>3</dd><dt>external flows named</dt></div><div class="cero"><dd>0</dd><dt>tests recorded</dt></div></dl>
@@ -513,7 +542,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
       <ul class="rejilla">
         <li>
           <article class="tarjeta rv" id="ini-05" aria-labelledby="ini-05-t" data-estado="operacion">
-            <div class="fila"><span class="id">Institutional management · Nº 05</span><span class="estado operacion">In operation</span></div>
+            <div class="fila"><span class="id">Institutional management</span><span class="estado operacion">In operation</span></div>
             <h3 id="ini-05-t">Tablero SROI</h3>
             <p class="que">Dashboard of costs by resource and year, meant to estimate the social return on investment.</p>
             <dl class="cifras"><div class=""><dd>7</dd><dt>years (2020–2026)</dt></div><div class=""><dd>97</dd><dt>rows in the peso table</dt></div><div class="cero"><dd>0</dd><dt>return calculations seen</dt></div></dl>
@@ -534,7 +563,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
         </li>
         <li>
           <article class="tarjeta rv" id="ini-06" aria-labelledby="ini-06-t" data-estado="desarrollo">
-            <div class="fila"><span class="id">Institutional management · Nº 06</span><span class="estado desarrollo">In development</span></div>
+            <div class="fila"><span class="id">Institutional management</span><span class="estado desarrollo">In development</span></div>
             <h3 id="ini-06-t">Tablero estadístico</h3>
             <p class="que">Dashboard of library management indicators, in development.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>data seen</dt></div></dl>
@@ -555,7 +584,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
         </li>
         <li>
           <article class="tarjeta rv" id="ini-07" aria-labelledby="ini-07-t" data-estado="proyeccion">
-            <div class="fila"><span class="id">Institutional management · Nº 07</span><span class="estado proyeccion">Planned</span></div>
+            <div class="fila"><span class="id">Institutional management</span><span class="estado proyeccion">Planned</span></div>
             <h3 id="ini-07-t">Tablero de adquisiciones</h3>
             <p class="que">Dashboard to follow the budget for acquiring resources.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>linked reports</dt></div></dl>
@@ -576,7 +605,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
         </li>
         <li>
           <article class="tarjeta rv" id="ini-08" aria-labelledby="ini-08-t" data-estado="desarrollo">
-            <div class="fila"><span class="id">Institutional management · Nº 08</span><span class="estado desarrollo">In development</span></div>
+            <div class="fila"><span class="id">Institutional management</span><span class="estado desarrollo">In development</span></div>
             <h3 id="ini-08-t">Catalog-IA</h3>
             <p class="que">Language model that proposes metadata, subjects and classification for records.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>pilot tests recorded</dt></div></dl>
@@ -597,7 +626,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
         </li>
         <li>
           <article class="tarjeta rv" id="ini-09" aria-labelledby="ini-09-t" data-estado="operacion">
-            <div class="fila"><span class="id">Institutional management · Nº 09</span><span class="estado operacion">In operation</span></div>
+            <div class="fila"><span class="id">Institutional management</span><span class="estado operacion">In operation</span></div>
             <h3 id="ini-09-t">Solicitudes de reserva de espacios</h3>
             <p class="que">Service to book rooms, computers and collaborative spaces.</p>
             <dl class="cifras"><div class=""><dd>4</dd><dt>components declared</dt></div><div class="cero"><dd>0</dd><dt>tested</dt></div></dl>
@@ -618,7 +647,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
         </li>
         <li>
           <article class="tarjeta rv" id="ini-10" aria-labelledby="ini-10-t" data-estado="verificar">
-            <div class="fila"><span class="id">Institutional management · Nº 10</span><span class="estado verificar">To verify</span></div>
+            <div class="fila"><span class="id">Institutional management</span><span class="estado verificar">To verify</span></div>
             <h3 id="ini-10-t">Solicitudes de marketing</h3>
             <p class="que">Route to ask the library for communication support.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>forms confirmed</dt></div></dl>
@@ -639,7 +668,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
         </li>
         <li>
           <article class="tarjeta rv" id="ini-11" aria-labelledby="ini-11-t" data-estado="proyeccion">
-            <div class="fila"><span class="id">Institutional management · Nº 11</span><span class="estado proyeccion">Planned</span></div>
+            <div class="fila"><span class="id">Institutional management</span><span class="estado proyeccion">Planned</span></div>
             <h3 id="ini-11-t">Solicitudes de acreditación</h3>
             <p class="que">Route to request support in accreditation processes.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>automated flows confirmed</dt></div></dl>
@@ -660,7 +689,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
         </li>
         <li>
           <article class="tarjeta rv" id="ini-12" aria-labelledby="ini-12-t" data-estado="proyeccion">
-            <div class="fila"><span class="id">Institutional management · Nº 12</span><span class="estado proyeccion">Planned</span></div>
+            <div class="fila"><span class="id">Institutional management</span><span class="estado proyeccion">Planned</span></div>
             <h3 id="ini-12-t">Solicitudes de formación de usuarios</h3>
             <p class="que">Flow to request library training sessions.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>forms confirmed</dt></div></dl>
@@ -689,7 +718,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
       <ul class="rejilla">
         <li>
           <article class="tarjeta rv" id="ini-13" aria-labelledby="ini-13-t" data-estado="verificar">
-            <div class="fila"><span class="id">Academia · Nº 13</span><span class="estado verificar">To verify</span></div>
+            <div class="fila"><span class="id">Academia</span><span class="estado verificar">To verify</span></div>
             <h3 id="ini-13-t">Colecciones con Sentido</h3>
             <p class="que">Searchable report of collections, with filters by title and by subject.</p>
             <dl class="cifras"><div class=""><dd>2</dd><dt>pages</dt></div><div class=""><dd>2</dd><dt>filters</dt></div><div class=""><dd>2</dd><dt>tables</dt></div></dl>
@@ -710,7 +739,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
         </li>
         <li>
           <article class="tarjeta rv" id="ini-14" aria-labelledby="ini-14-t" data-estado="operacion">
-            <div class="fila"><span class="id">Academia · Nº 14</span><span class="estado operacion">In operation</span></div>
+            <div class="fila"><span class="id">Academia</span><span class="estado operacion">In operation</span></div>
             <h3 id="ini-14-t">CINAR</h3>
             <p class="que">Research support service, with an open-access and metrics hub.</p>
             <dl class="cifras"><div class=""><dd>8</dd><dt>open-access platforms listed</dt></div><div class=""><dd>7</dd><dt>subscribed alternatives</dt></div><div class="cero"><dd>0</dd><dt>metrics with period</dt></div></dl>
@@ -864,6 +893,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
   (function () { var ix = -1; pasos.forEach(function (p, i) { if (p.card === 0) ix = i; }); if (ix < 0) return; var o = pasos[ix]; pasos.splice(ix, 1, { k: o.k, t: "Learning experiences: the complement to information literacy", s: "In a university library, information-literacy processes are carried out: teaching how to search, evaluate and cite information. When doubts remain, or when a student studies online, a complement that is always available is needed. The learning experiences play that role: they are online courses and workshops, and here you can see how many people have enrolled in each one.", card: 0 }, { k: o.k, t: "ApropIA", s: "Among all of them, ApropIA stands out: an introductory, hands-on course on the responsible use of artificial intelligence in university life, with 5 lessons, 9 missions and 5 announced hours. It has 818 enrolments: the 2nd most enrolled experience, 23% of the total.", sel: "#ini-01 .apf", u: o.u, r: o.r }); })();
   pasos = pasos.filter(function (p) { return p.sel !== ".pills" && p.sel !== "#experiencias"; });
   pasos.splice(2, 0, { k: "Pilar 1", t: "User experience: the classic service, now digital", s: "A library has always looked after whoever walks in: teaching how to search and cite, pointing to the right resource and answering questions. The four initiatives of this pillar take that task into the digital world: the learning experiences complement the information-literacy service and are available at any hour; BiblioClick organises the resources by faculty; Intellectus teaches how to search with AI assistants; and Librín, in planning, will answer about the services.", sel: "#aa" });
+  pasos.forEach(function (p) { if (/^(Iniciativa|Initiative) /.test(p.k)) p.k = p.k.split(" ")[0]; });
   var LB_GH = "View on GitHub", LB_REP = "View replica (demo)";
   var panel = null, paso = -1, voz = false, auto = false, tm = null, previo = null, marcado = null;
   function quitarMarca() {
@@ -1055,6 +1085,18 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
       Object.keys(links).forEach(function (k) { var s = doc.getElementById(k); if (s) io.observe(s); });
     }
   }
+
+  /* texto mínimo legible: nada por debajo de 12 px */
+  (function () {
+    var all = doc.body.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (e.closest && e.closest("svg,canvas")) continue;
+      var has = false;
+      for (var c = e.firstChild; c; c = c.nextSibling) { if (c.nodeType === 3 && c.nodeValue.trim()) { has = true; break; } }
+      if (has && parseFloat(getComputedStyle(e).fontSize) < 12) e.style.fontSize = "12px";
+    }
+  })();
 
   /* ---- hero: 3D stacks, one book per initiative ---- */
   var cv = doc.getElementById("eco3d");
