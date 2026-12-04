@@ -907,6 +907,14 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
       tm = setTimeout(siguiente, Math.max(7000, texto.length * 65));
     }
   }
+  function silencio() {
+    if (!voz && !auto) { if (synth) synth.cancel(); return; }
+    parar(); voz = false; auto = false;
+    if (panel) Array.prototype.forEach.call(panel.querySelectorAll("button[aria-pressed]"), function (b) { b.setAttribute("aria-pressed", "false"); });
+  }
+  doc.addEventListener("visibilitychange", function () { if (doc.hidden) silencio(); });
+  window.addEventListener("pagehide", silencio);
+  window.addEventListener("blur", function () { if (synth && synth.speaking && doc.hidden) silencio(); });
   function cerrar() {
     parar(); quitarMarca();
     if (panel) panel.hidden = true;
