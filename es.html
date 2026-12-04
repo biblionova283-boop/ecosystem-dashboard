@@ -66,13 +66,6 @@ section.pilar[hidden]{display:none}
 /* fichas */
 .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(19.5rem,1fr));gap:1rem;align-items:start;margin:1rem 0 0;padding:0;list-style:none}
 .rejilla>li[hidden]{display:none}
-.rejilla>li.dest-li{grid-column:1/-1}
-.tarjeta.dest{border:2px solid var(--verde);box-shadow:0 10px 28px rgba(77,122,23,.14)}
-.dest-g{display:grid;gap:1.1rem}.dest-a{display:flex;flex-direction:column;gap:.6rem;min-width:0}
-.tarjeta.dest .exp{margin:0;padding:1rem 1.05rem;border-radius:14px;align-content:start}
-.tarjeta.dest .exp h4{margin:0;font-size:1.15rem}
-.tarjeta.dest .exp-hero b{font-size:2rem}
-@media (min-width:56rem){.dest-g{grid-template-columns:minmax(17rem,.85fr) minmax(0,1.5fr);align-items:start}.dest-a{position:sticky;top:5.5rem}}
 .tarjeta{display:flex;flex-direction:column;gap:.6rem;background:var(--papel);border:1px solid var(--linea);border-radius:16px;padding:1rem 1.05rem 1.05rem}
 .tarjeta:hover,.tarjeta:focus-within{border-color:var(--verde)}
 .fila{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
@@ -169,6 +162,13 @@ html.anim .resumen .pc{animation:subir .6s ease backwards}html.anim .resumen .pc
 @media print{.resumen,.prog{display:none}}
 .leer-b{margin:1.8rem 0 2.4rem}.leer-b .pills{max-width:none}.leer-b .k.leer{margin-top:0}
 @media (min-width:50rem){.portada .cont{min-height:21.5rem}}
+.expc>summary{border-color:var(--verde,#7FB536)}
+.expc-h{margin:0 0 .5rem;font-weight:700;color:var(--verde-t,#4D7A17);font-size:.88rem}
+.expc-l{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
+.expc-l li{position:relative;display:flex;justify-content:space-between;gap:.6rem;font-size:.82rem;padding:.3rem .5rem;border-radius:8px;background:linear-gradient(90deg,#dcefc6 var(--w),transparent var(--w))}
+.expc-l li.ap{background:linear-gradient(90deg,#7FB536 var(--w),transparent var(--w));font-weight:700;outline:2px solid var(--verde,#7FB536)}
+.expc-l b{color:var(--verde-t,#4D7A17)}
+.expc-z,.expc-n{margin:.5rem 0 0;font-size:.76rem;color:var(--suave,#5F6672)}
 .exp{margin:2rem 0;padding:1.2rem 1.3rem;border:1px solid var(--linea,#e3e8dc);border-radius:18px;background:linear-gradient(180deg,var(--verde-f,#F0F9E8),#fff 60%);display:grid;gap:.7rem;font-family:var(--sans,system-ui,sans-serif);color:var(--tinta,#333)}
 .exp-k{margin:0;font:600 .7rem/1 var(--sans,system-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--verde-t,#4D7A17)}
 .exp h2{margin:0;font-size:1.3rem}.exp-s{margin:0;font-size:.88rem;color:var(--suave,#5F6672)}
@@ -253,6 +253,13 @@ html.anim .guia:not([hidden]){animation:guiaIn .35s ease both}
 html.guia-abierta body{padding-bottom:11rem}
 .ficha{align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;font:600 .8rem/1 var(--sans);color:#1d2b0b;background:var(--verde);padding:.5rem .95rem;border-radius:999px;text-decoration:none;transition:transform .2s ease,background .2s ease}
 .ficha:hover{background:var(--verde-m);transform:translateY(-1px)}
+.agl{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;counter-reset:ag}.agl li{counter-increment:ag;display:grid;grid-template-columns:1.4rem 1fr;column-gap:.5rem;font-size:.84rem;line-height:1.35}.agl li::before{content:counter(ag);grid-row:1/3;align-self:start;display:grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--verde);color:#1d2b0b;font-weight:700;font-size:.72rem}.agl li span{color:var(--suave)}
+.bts{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.2rem}
+.bts .bt{display:inline-flex;align-items:center;gap:.35rem;font:600 .78rem/1 var(--sans);padding:.5rem .85rem;border-radius:999px;text-decoration:none;border:2px solid var(--verde);color:#1d2b0b;background:#fff;transition:transform .2s ease,background .2s ease}
+.bts .bt:hover{transform:translateY(-1px);background:var(--verde-f)}
+.bts .bt.ficha{background:var(--verde);align-self:auto}
+.bts .bt.rep{background:#444;border-color:#444;color:#fff}.bts .bt.rep:hover{background:#2f2f2f}
+.bts .bt:focus-visible{outline:3px solid #0b4fa8;outline-offset:3px}
 .ficha:focus-visible{outline:3px solid #0b4fa8;outline-offset:3px}
 .bar{display:grid;grid-template-columns:minmax(8rem,1.1fr) 2fr auto;gap:.5rem;align-items:center;font-size:.76rem;color:var(--tinta)}
 .bt{display:block;height:.7rem;background:#fff;border:1px solid var(--verde-m);border-radius:99px;overflow:hidden}
@@ -333,12 +340,9 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
 <nav class="barra-s" aria-label="Secciones">
   <div class="cont">
     <span class="marca">Revisión <i>ciega</i></span>
-    <a href="#inicio">Inicio</a>
     <a href="#p1">Experiencia al usuario</a>
     <a href="#p2">Gestión institucional</a>
     <a href="#p3">Academia</a>
-    <a href="#experiencias">Experiencias</a>
-    <a href="#evidencia">Evidencia</a>
     <a class="lang" href="index.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
   </div>
 </nav>
@@ -379,9 +383,8 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
         <div><h2 id="p1-t">Experiencia al usuario</h2><p>Servicios digitales que acercan los recursos y el aprendizaje a cada estudiante y docente.</p></div>
       </div>
       <ul class="rejilla">
-        <li class="dest-li">
-          <article class="tarjeta dest rv" id="ini-01" aria-labelledby="ini-01-t" data-estado="operacion">
-            <div class="dest-g"><div class="dest-a">
+        <li>
+          <article class="tarjeta rv" id="ini-01" aria-labelledby="ini-01-t" data-estado="operacion">
             <div class="fila"><span class="id">Experiencia al usuario · Nº 01</span><span class="estado operacion">En operación</span></div>
             <h3 id="ini-01-t">ApropIA</h3>
             <p class="que">Curso introductorio y práctico sobre el uso responsable de la inteligencia artificial en la vida universitaria. Redirige a la plataforma donde las personas pueden certificarse en los cursos disponibles allí.</p>
@@ -397,21 +400,13 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr vs"><span class="tg">Visto</span>Estructura inspeccionada con acceso autorizado, 3 dic 2026</li><li class="fr vs"><span class="tg">Visto</span>La plataforma lista 10 entradas: una es registro de asistencia, no un módulo</li><li class="fr dc"><span class="tg">Declarado</span>Certificado de 5 h anunciado</li><li class="fr pv"><span class="tg">Por validar</span>Inscritos, finalización y resultado de aprendizaje</li></ul>
               </div>
             </details>
-            <a class="ficha" href="https://github.com/biblionova283-boop/user-experience/blob/main/apropia/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ver la ficha completa de ApropIA en el repositorio (se abre en otra pestaña)">Ficha completa <span aria-hidden="true">&#8599;</span></a>
-            </div><section class="exp exp-in" id="experiencias" aria-labelledby="exp-t">
-    <p class="exp-k">Recuento de inscritos</p>
-    <h4 id="exp-t">Experiencias de formación</h4>
-    <p class="exp-s">La plataforma reúne 16 experiencias de formación; 13 tienen inscritos. ApropIA es la que se destaca aquí.</p>
-    <p class="exp-hero"><b>818</b><span>inscritos en ApropIA: la 2.ª experiencia con más inscritos de 13 y el 23 % de las inscripciones sumadas (3.571).</span></p>
-    <div class="exp-bars"><div class="exp-r"><span class="exp-l">Nivel 3. Normas APA</span><span class="exp-t"><i style="--w:100.0%"></i></span><b class="exp-n">1.536</b></div><div class="exp-r ap"><span class="exp-l">Nivel 3. ApropIA</span><span class="exp-t"><i style="--w:53.3%"></i></span><b class="exp-n">818</b></div><div class="exp-r"><span class="exp-l">Nivel 1. Orientación general</span><span class="exp-t"><i style="--w:47.1%"></i></span><b class="exp-n">723</b></div><div class="exp-r"><span class="exp-l">Bibliotecas y ODS</span><span class="exp-t"><i style="--w:7.2%"></i></span><b class="exp-n">110</b></div><div class="exp-r"><span class="exp-l">Google Scholar + APA 7</span><span class="exp-t"><i style="--w:5.7%"></i></span><b class="exp-n">88</b></div><div class="exp-r"><span class="exp-l">Cuentos de Eva Luna</span><span class="exp-t"><i style="--w:4.5%"></i></span><b class="exp-n">69</b></div><div class="exp-r"><span class="exp-l">Aprovechando recursos digitales</span><span class="exp-t"><i style="--w:4.2%"></i></span><b class="exp-n">65</b></div><div class="exp-r"><span class="exp-l">¿Mide tu felicidad?</span><span class="exp-t"><i style="--w:4.0%"></i></span><b class="exp-n">62</b></div><div class="exp-r"><span class="exp-l">Amigos de la biblioteca</span><span class="exp-t"><i style="--w:2.8%"></i></span><b class="exp-n">43</b></div><div class="exp-r"><span class="exp-l">La gramática básica de la imagen</span><span class="exp-t"><i style="--w:2.5%"></i></span><b class="exp-n">38</b></div><div class="exp-r"><span class="exp-l">Experimentación textil</span><span class="exp-t"><i style="--w:1.2%"></i></span><b class="exp-n">10</b></div><div class="exp-r"><span class="exp-l">Optometría</span><span class="exp-t"><i style="--w:1.2%"></i></span><b class="exp-n">8</b></div><div class="exp-r"><span class="exp-l">Colección LEXIA</span><span class="exp-t"><i style="--w:1.2%"></i></span><b class="exp-n">1</b></div></div>
-    <p class="exp-z"><b>Sin inscritos:</b> Seguridad y salud, Lexia Humanidades, Psicología (0 cada una)</p>
-    <p class="exp-p">◐ Declarado: recuento aportado por el equipo, sin verificar en la plataforma. Es una suma de inscripciones, no de personas distintas.</p>
-  </section></div>
+            <details class="mas expc" id="experiencias"><summary>ApropIA y las otras 12 experiencias de formación</summary><div class="mas-c"><p class="expc-h">ApropIA: 818 inscritos, 2.ª de 13 (23 %)</p><ul class="expc-l"><li class="" style="--w:100.0%"><span>Nivel 3. Normas APA</span><b>1.536</b></li><li class="ap" style="--w:53.3%"><span>Nivel 3. ApropIA</span><b>818</b></li><li class="" style="--w:47.1%"><span>Nivel 1. Orientación general</span><b>723</b></li><li class="" style="--w:7.2%"><span>Bibliotecas y ODS</span><b>110</b></li><li class="" style="--w:5.7%"><span>Google Scholar + APA 7</span><b>88</b></li><li class="" style="--w:4.5%"><span>Cuentos de Eva Luna</span><b>69</b></li><li class="" style="--w:4.2%"><span>Aprovechando recursos digitales</span><b>65</b></li><li class="" style="--w:4.0%"><span>¿Mide tu felicidad?</span><b>62</b></li><li class="" style="--w:2.8%"><span>Amigos de la biblioteca</span><b>43</b></li><li class="" style="--w:2.5%"><span>La gramática básica de la imagen</span><b>38</b></li><li class="" style="--w:2.0%"><span>Experimentación textil</span><b>10</b></li><li class="" style="--w:2.0%"><span>Optometría</span><b>8</b></li><li class="" style="--w:2.0%"><span>Colección LEXIA</span><b>1</b></li></ul><p class="expc-z"><b>Sin inscritos:</b> Seguridad y salud, Lexia Humanidades, Psicología (0 cada una)</p><p class="expc-n">◐ Declarado: recuento aportado por el equipo, sin verificar en la plataforma. Es una suma de inscripciones, no de personas distintas.</p></div></details>
+            
+            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/user-experience/blob/main/apropia/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: ApropIA (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/user-experience/tree/main/apropia" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: ApropIA (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a><a class="bt rep" href="https://biblionova283-boop.github.io/user-experience/apropia/demo/?lang=es" target="_blank" rel="noopener noreferrer" aria-label="Ver réplica: ApropIA (se abre en otra pestaña)">Ver réplica <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
           <article class="tarjeta rv" id="ini-02" aria-labelledby="ini-02-t" data-estado="operacion">
-            
             <div class="fila"><span class="id">Experiencia al usuario · Nº 02</span><span class="estado operacion">En operación</span></div>
             <h3 id="ini-02-t">BiblioClick</h3>
             <p class="que">Portada que organiza los recursos digitales de la biblioteca por facultad, programa y área de conocimiento.</p>
@@ -427,13 +422,13 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr vs"><span class="tg">Visto</span>Portada pública y guía de búsqueda revisadas</li><li class="fr dc"><span class="tg">Declarado</span>Recursos suscritos solo con cuenta institucional</li><li class="fr pv"><span class="tg">Por validar</span>Prueba de pertinencia: éxito de tarea, tiempo, valoración docente</li></ul>
               </div>
             </details>
-            <a class="ficha" href="https://github.com/biblionova283-boop/user-experience/blob/main/biblioclick/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ver la ficha completa de BiblioClick en el repositorio (se abre en otra pestaña)">Ficha completa <span aria-hidden="true">&#8599;</span></a>
             
+            
+            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/user-experience/blob/main/biblioclick/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: BiblioClick (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/user-experience/tree/main/biblioclick" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: BiblioClick (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a><a class="bt rep" href="https://biblionova283-boop.github.io/user-experience/biblioclick/demo/?lang=es" target="_blank" rel="noopener noreferrer" aria-label="Ver réplica: BiblioClick (se abre en otra pestaña)">Ver réplica <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
           <article class="tarjeta rv" id="ini-03" aria-labelledby="ini-03-t" data-estado="operacion">
-            
             <div class="fila"><span class="id">Experiencia al usuario · Nº 03</span><span class="estado operacion">En operación</span></div>
             <h3 id="ini-03-t">Intellectus</h3>
             <p class="que">Conjunto de asistentes de IA entrenados con una metodología propia.</p>
@@ -449,13 +444,13 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr vs"><span class="tg">Visto</span>Página propia con 8 asistentes (auditoría previa, no releída)</li><li class="fr dc"><span class="tg">Declarado</span>Registro histórico con 5 asistentes</li><li class="fr pv"><span class="tg">Por validar</span>Cifra vigente con fecha y métricas de uso</li></ul>
               </div>
             </details>
-            <a class="ficha" href="https://github.com/biblionova283-boop/user-experience/blob/main/intellectus/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ver la ficha completa de Intellectus en el repositorio (se abre en otra pestaña)">Ficha completa <span aria-hidden="true">&#8599;</span></a>
             
+            <details class="mas agl-d"><summary>Los 8 agentes: Gems de Gemini y su enfoque</summary><div class="mas-c"><ol class="agl"><li><b>Astra Biblio</b><span>Ecuaciones de búsqueda y citación</span></li><li><b>MentorMind</b><span>Guía para proyectos de investigación</span></li><li><b>ATLAS</b><span>Publicar en acceso abierto sin pagar APC</span></li><li><b>Eccar</b><span>Asesor de ciencia abierta</span></li><li><b>LexBot Constitucional</b><span>Estudio del derecho constitucional</span></li><li><b>El Piloso</b><span>Matemáticas paso a paso</span></li><li><b>ProCoach Fútbol</b><span>Planificación del entrenamiento de fútbol</span></li><li><b>Asesor de Git</b><span>Ruta de seis niveles para aprender Git</span></li></ol></div></details>
+            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/user-experience/blob/main/intellectus/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Intellectus (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/user-experience/tree/main/intellectus" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Intellectus (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a><a class="bt rep" href="https://biblionova283-boop.github.io/user-experience/intellectus/demo/?lang=es" target="_blank" rel="noopener noreferrer" aria-label="Ver réplica: Intellectus (se abre en otra pestaña)">Ver réplica <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
           <article class="tarjeta rv" id="ini-04" aria-labelledby="ini-04-t" data-estado="proyeccion">
-            
             <div class="fila"><span class="id">Experiencia al usuario · Nº 04</span><span class="estado proyeccion">En proyección</span></div>
             <h3 id="ini-04-t">Librín</h3>
             <p class="que">Asistente conversacional de servicios de la biblioteca digital, con interfaz web y servidor.</p>
@@ -471,8 +466,9 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr vs"><span class="tg">Visto</span>README leído; código revisado el 13 nov 2026</li><li class="fr dc"><span class="tg">Declarado</span>Las operaciones dependen de flujos fuera del repositorio</li><li class="fr pv"><span class="tg">Por validar</span>Despliegue, autenticación y CORS; prueba con datos ficticios</li></ul>
               </div>
             </details>
-            <a class="ficha" href="https://github.com/biblionova283-boop/user-experience/blob/main/librin/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ver la ficha completa de Librín en el repositorio (se abre en otra pestaña)">Ficha completa <span aria-hidden="true">&#8599;</span></a>
             
+            
+            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/user-experience/blob/main/librin/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Librín (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/user-experience/tree/main/librin" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Librín (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
       </ul>
@@ -485,7 +481,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
       <ul class="rejilla">
         <li>
           <article class="tarjeta rv" id="ini-05" aria-labelledby="ini-05-t" data-estado="operacion">
-            
             <div class="fila"><span class="id">Gestión institucional · Nº 05</span><span class="estado operacion">En operación</span></div>
             <h3 id="ini-05-t">Tablero SROI</h3>
             <p class="que">Tablero de costos por recurso y año, pensado para estimar el retorno social de la inversión.</p>
@@ -501,13 +496,13 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr vs"><span class="tg">Visto</span>Costos por recurso y año, en dos monedas</li><li class="fr pv"><span class="tg">Por validar</span>Cálculo del retorno: método, periodo y supuestos</li><li class="fr pv"><span class="tg">Por validar</span>Validar los valores repetidos y el encabezado duplicado</li><li class="fr pv"><span class="tg">Por validar</span>Cuál de dos referencias del informe es la vigente</li></ul>
               </div>
             </details>
-            <a class="ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-sroi/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ver la ficha completa de Tablero SROI en el repositorio (se abre en otra pestaña)">Ficha completa <span aria-hidden="true">&#8599;</span></a>
             
+            
+            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-sroi/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Tablero SROI (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-sroi" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Tablero SROI (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
           <article class="tarjeta rv" id="ini-06" aria-labelledby="ini-06-t" data-estado="desarrollo">
-            
             <div class="fila"><span class="id">Gestión institucional · Nº 06</span><span class="estado desarrollo">En desarrollo</span></div>
             <h3 id="ini-06-t">Tablero estadístico</h3>
             <p class="que">Tablero de indicadores de gestión de la biblioteca, en desarrollo.</p>
@@ -523,13 +518,13 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr vs"><span class="tg">Visto</span>Se llegó al selector de cuentas; sin cuenta elegida ni datos vistos</li><li class="fr dc"><span class="tg">Declarado</span>Previsto por periodo, programa y tipo de usuario</li><li class="fr pv"><span class="tg">Por validar</span>Acceso autorizado y definición de usuario activo</li></ul>
               </div>
             </details>
-            <a class="ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-estadistico/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ver la ficha completa de Tablero estadístico en el repositorio (se abre en otra pestaña)">Ficha completa <span aria-hidden="true">&#8599;</span></a>
             
+            
+            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-estadistico/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Tablero estadístico (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-estadistico" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Tablero estadístico (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
           <article class="tarjeta rv" id="ini-07" aria-labelledby="ini-07-t" data-estado="proyeccion">
-            
             <div class="fila"><span class="id">Gestión institucional · Nº 07</span><span class="estado proyeccion">En proyección</span></div>
             <h3 id="ini-07-t">Tablero de adquisiciones</h3>
             <p class="que">Tablero para seguir el presupuesto de adquisición de recursos.</p>
@@ -545,13 +540,13 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr dc"><span class="tg">Declarado</span>Registrado en desarrollo en el corte consultado</li><li class="fr pv"><span class="tg">Por validar</span>Informe, fuentes de datos, responsable y fecha prevista</li></ul>
               </div>
             </details>
-            <a class="ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-de-adquisiciones/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ver la ficha completa de Tablero de adquisiciones en el repositorio (se abre en otra pestaña)">Ficha completa <span aria-hidden="true">&#8599;</span></a>
             
+            
+            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-de-adquisiciones/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Tablero de adquisiciones (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-de-adquisiciones" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Tablero de adquisiciones (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
           <article class="tarjeta rv" id="ini-08" aria-labelledby="ini-08-t" data-estado="desarrollo">
-            
             <div class="fila"><span class="id">Gestión institucional · Nº 08</span><span class="estado desarrollo">En desarrollo</span></div>
             <h3 id="ini-08-t">Catalog-IA</h3>
             <p class="que">Modelo de lenguaje que propone metadatos, materias y clasificación para los registros.</p>
@@ -567,13 +562,13 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr dc"><span class="tg">Declarado</span>Registrado en desarrollo; validación humana prevista</li><li class="fr pv"><span class="tg">Por validar</span>Muestra piloto, acuerdo con catalogación experta y tiempo por registro</li></ul>
               </div>
             </details>
-            <a class="ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/catalog-ia/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ver la ficha completa de Catalog-IA en el repositorio (se abre en otra pestaña)">Ficha completa <span aria-hidden="true">&#8599;</span></a>
             
+            
+            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/catalog-ia/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Catalog-IA (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/catalog-ia" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Catalog-IA (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
           <article class="tarjeta rv" id="ini-09" aria-labelledby="ini-09-t" data-estado="operacion">
-            
             <div class="fila"><span class="id">Gestión institucional · Nº 09</span><span class="estado operacion">En operación</span></div>
             <h3 id="ini-09-t">Solicitudes de reserva de espacios</h3>
             <p class="que">Servicio para reservar salas, computadores y espacios colaborativos.</p>
@@ -589,13 +584,13 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr vs"><span class="tg">Visto</span>Página pública del servicio</li><li class="fr dc"><span class="tg">Declarado</span>Automatización registrada, sin prueba integral</li><li class="fr pv"><span class="tg">Por validar</span>Flujo de extremo a extremo; solicitudes atendidas y tiempos con periodo</li></ul>
               </div>
             </details>
-            <a class="ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-reserva-de-espacios/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ver la ficha completa de Solicitudes de reserva de espacios en el repositorio (se abre en otra pestaña)">Ficha completa <span aria-hidden="true">&#8599;</span></a>
             
+            
+            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-reserva-de-espacios/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Solicitudes de reserva de espacios (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-reserva-de-espacios" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Solicitudes de reserva de espacios (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
           <article class="tarjeta rv" id="ini-10" aria-labelledby="ini-10-t" data-estado="verificar">
-            
             <div class="fila"><span class="id">Gestión institucional · Nº 10</span><span class="estado verificar">Por verificar</span></div>
             <h3 id="ini-10-t">Solicitudes de marketing</h3>
             <p class="que">Ruta para pedir apoyo de comunicación a la biblioteca.</p>
@@ -611,13 +606,13 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr vs"><span class="tg">Visto</span>Mención entre las solicitudes autogestionables</li><li class="fr pv"><span class="tg">Por validar</span>Alcance, responsables y formulario</li></ul>
               </div>
             </details>
-            <a class="ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-marketing/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ver la ficha completa de Solicitudes de marketing en el repositorio (se abre en otra pestaña)">Ficha completa <span aria-hidden="true">&#8599;</span></a>
             
+            
+            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-marketing/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Solicitudes de marketing (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-marketing" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Solicitudes de marketing (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
           <article class="tarjeta rv" id="ini-11" aria-labelledby="ini-11-t" data-estado="proyeccion">
-            
             <div class="fila"><span class="id">Gestión institucional · Nº 11</span><span class="estado proyeccion">En proyección</span></div>
             <h3 id="ini-11-t">Solicitudes de acreditación</h3>
             <p class="que">Ruta para solicitar apoyo en procesos de acreditación.</p>
@@ -633,13 +628,13 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr vs"><span class="tg">Visto</span>La ruta figura en la oferta de servicios</li><li class="fr pv"><span class="tg">Por validar</span>Automatización, responsable y volumen atendido</li></ul>
               </div>
             </details>
-            <a class="ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-acreditacion/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ver la ficha completa de Solicitudes de acreditación en el repositorio (se abre en otra pestaña)">Ficha completa <span aria-hidden="true">&#8599;</span></a>
             
+            
+            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-acreditacion/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Solicitudes de acreditación (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-acreditacion" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Solicitudes de acreditación (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
           <article class="tarjeta rv" id="ini-12" aria-labelledby="ini-12-t" data-estado="proyeccion">
-            
             <div class="fila"><span class="id">Gestión institucional · Nº 12</span><span class="estado proyeccion">En proyección</span></div>
             <h3 id="ini-12-t">Solicitudes de formación de usuarios</h3>
             <p class="que">Flujo para solicitar capacitaciones de la biblioteca.</p>
@@ -655,8 +650,9 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr dc"><span class="tg">Declarado</span>Registrado en desarrollo</li><li class="fr pv"><span class="tg">Por validar</span>Formulario, responsable y fecha de puesta en operación</li></ul>
               </div>
             </details>
-            <a class="ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-formacion-de-usuarios/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ver la ficha completa de Solicitudes de formación de usuarios en el repositorio (se abre en otra pestaña)">Ficha completa <span aria-hidden="true">&#8599;</span></a>
             
+            
+            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-formacion-de-usuarios/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Solicitudes de formación de usuarios (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-formacion-de-usuarios" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Solicitudes de formación de usuarios (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
       </ul>
@@ -669,7 +665,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
       <ul class="rejilla">
         <li>
           <article class="tarjeta rv" id="ini-13" aria-labelledby="ini-13-t" data-estado="verificar">
-            
             <div class="fila"><span class="id">Academia · Nº 13</span><span class="estado verificar">Por verificar</span></div>
             <h3 id="ini-13-t">Colecciones con Sentido</h3>
             <p class="que">Informe consultable de colecciones, con filtros por título y por asignatura.</p>
@@ -685,13 +680,13 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr vs"><span class="tg">Visto</span>Filtros por título y por asignatura</li><li class="fr vs"><span class="tg">Visto</span>Dos tablas vacías en la vista observada</li><li class="fr pv"><span class="tg">Por validar</span>Una búsqueda que devuelva un resultado</li><li class="fr pv"><span class="tg">Por validar</span>Vigencia de los datos y relación con el catálogo interactivo</li></ul>
               </div>
             </details>
-            <a class="ficha" href="https://github.com/biblionova283-boop/academia/blob/main/colecciones-con-sentido/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ver la ficha completa de Colecciones con Sentido en el repositorio (se abre en otra pestaña)">Ficha completa <span aria-hidden="true">&#8599;</span></a>
             
+            
+            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/academia/blob/main/colecciones-con-sentido/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Colecciones con Sentido (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/academia/tree/main/colecciones-con-sentido" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Colecciones con Sentido (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
         <li>
           <article class="tarjeta rv" id="ini-14" aria-labelledby="ini-14-t" data-estado="operacion">
-            
             <div class="fila"><span class="id">Academia · Nº 14</span><span class="estado operacion">En operación</span></div>
             <h3 id="ini-14-t">CINAR</h3>
             <p class="que">Servicio de apoyo a la investigación, con un hub de acceso abierto y métricas.</p>
@@ -707,8 +702,9 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr vs"><span class="tg">Visto</span>Página del servicio y hub releídos el 3 dic 2026: accesos rápidos, plataformas de acceso abierto, alternativas suscritas y plataformas de métricas</li><li class="fr vs"><span class="tg">Visto</span>Se ofrece un asistente «dónde publicar», etiquetado como basado en IA</li><li class="fr pv"><span class="tg">Por validar</span>Alcance, usuarios y métricas con periodo y definición</li></ul>
               </div>
             </details>
-            <a class="ficha" href="https://github.com/biblionova283-boop/academia/blob/main/cinar/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ver la ficha completa de CINAR en el repositorio (se abre en otra pestaña)">Ficha completa <span aria-hidden="true">&#8599;</span></a>
             
+            
+            <div class="bts"><a class="bt ficha" href="https://github.com/biblionova283-boop/academia/blob/main/cinar/README.es.md" target="_blank" rel="noopener noreferrer" aria-label="Ficha: CINAR (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/academia/tree/main/cinar" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: CINAR (se abre en otra pestaña)">Ver en GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
       </ul>
