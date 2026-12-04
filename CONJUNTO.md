@@ -25,17 +25,17 @@ According to their own registry, they were developed with technology resources a
 | 01 | ApropIA | 1 | ● In operation |
 | 02 | BiblioClick | 1 | ● In operation |
 | 03 | Intellectus | 1 | ● In operation |
-| 04 | Librín | 1 | ◇ Planned |
+| 04 | Librín | 1 | ○ To document |
 | 05 | Tablero SROI | 2 | ● In operation |
 | 06 | Tablero estadístico | 2 | ◐ In development |
-| 07 | Tablero de adquisiciones | 2 | ◇ Planned |
+| 07 | Tablero de adquisiciones | 2 | ◐ In development |
 | 08 | Catalog-IA | 2 | ◐ In development |
 | 09 | Solicitudes de reserva de espacios | 2 | ● In operation |
-| 10 | Solicitudes de marketing | 2 | ○ To verify |
-| 11 | Solicitudes de acreditación | 2 | ◇ Planned |
-| 12 | Solicitudes de formación de usuarios | 2 | ◇ Planned |
-| 13 | Colecciones con Sentido | 3 | ○ To verify |
-| 14 | CINAR | 3 | ● In operation |
+| 10 | Solicitudes de marketing | 2 | ● In operation |
+| 11 | Solicitudes de acreditación | 2 | ○ To document |
+| 12 | Solicitudes de formación de usuarios | 2 | ◐ In development |
+| 13 | Colecciones con Sentido | 3 | ● In operation |
+| 14 | CINAR | 3 | ◐ In development |
 
 ## How each one is documented
 

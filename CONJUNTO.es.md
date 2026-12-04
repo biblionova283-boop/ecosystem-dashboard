@@ -25,17 +25,17 @@ Según su propio registro, se desarrollaron con recursos tecnológicos ya dispon
 | 01 | ApropIA | 1 | ● En operación |
 | 02 | BiblioClick | 1 | ● En operación |
 | 03 | Intellectus | 1 | ● En operación |
-| 04 | Librín | 1 | ◇ En proyección |
+| 04 | Librín | 1 | ○ Por documentar |
 | 05 | Tablero SROI | 2 | ● En operación |
 | 06 | Tablero estadístico | 2 | ◐ En desarrollo |
-| 07 | Tablero de adquisiciones | 2 | ◇ En proyección |
+| 07 | Tablero de adquisiciones | 2 | ◐ En desarrollo |
 | 08 | Catalog-IA | 2 | ◐ En desarrollo |
 | 09 | Solicitudes de reserva de espacios | 2 | ● En operación |
-| 10 | Solicitudes de marketing | 2 | ○ Por verificar |
-| 11 | Solicitudes de acreditación | 2 | ◇ En proyección |
-| 12 | Solicitudes de formación de usuarios | 2 | ◇ En proyección |
-| 13 | Colecciones con Sentido | 3 | ○ Por verificar |
-| 14 | CINAR | 3 | ● En operación |
+| 10 | Solicitudes de marketing | 2 | ● En operación |
+| 11 | Solicitudes de acreditación | 2 | ○ Por documentar |
+| 12 | Solicitudes de formación de usuarios | 2 | ◐ En desarrollo |
+| 13 | Colecciones con Sentido | 3 | ● En operación |
+| 14 | CINAR | 3 | ◐ En desarrollo |
 
 ## Cómo se documenta cada una
 
