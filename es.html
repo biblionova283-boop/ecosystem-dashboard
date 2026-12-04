@@ -406,6 +406,17 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
 @keyframes rej{to{background-position:30px 30px}}
 @keyframes mancha{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-3%,4%,0) scale(1.08)}}
 @media (prefers-reduced-motion:reduce){html.anim .portada::before,html.anim .portada::after{animation:none}}
+.eco3s{display:none}
+@media (max-width:50rem),(pointer:coarse){
+  html.c3d .eco3s{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:3.2rem;margin:0 0 1.2rem;padding:.5rem .75rem;border-radius:14px;background:var(--verde-f);border:1px solid var(--verde-m);color:var(--verde-t);font-size:.92rem;font-weight:600;line-height:1.25}
+  .eco3s button{flex:none;min-height:42px;padding:.4rem 1rem;border:0;border-radius:999px;background:#1d2b0b;color:#fff;font:600 .9rem var(--sans);cursor:pointer}
+  .eco3s.on{background:#fff;border-color:var(--verde-t)}
+}
+.eco3d{touch-action:pan-y}
+@media (max-width:50rem){
+  .eco3d{width:100%;max-width:26rem;margin:.6rem auto .2rem}
+  html.c3d .eco3l{margin:0 0 .6rem}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}html.anim .rv{opacity:1;transform:none}}
 @media print{
   body{font-size:10pt}
@@ -1145,7 +1156,14 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
       books.push({ p: pi, i: i, x: p.x + (R() - 0.5) * 0.14, z: p.z + (R() - 0.5) * 0.14, y: i * 0.2, w: 1 + R() * 0.2, d: 0.7 + R() * 0.14, h: 0.17, r: (R() - 0.5) * 0.55, tone: 0.9 + (i % 2) * 0.12, dl: pi * 0.25 + i * 0.07, lift: 0, card: card, name: h3 ? h3.textContent : "" });
     }
   });
-  var W = 0, H = 0, dpr = 1;
+  var W = 0, H = 0, dpr = 1, touch = false;
+  var HINT = "Toca un libro para ver su iniciativa", OPEN = "Ver ficha", GOP = "Ir al pilar";
+  var bar = doc.createElement("div"); bar.className = "eco3s"; bar.setAttribute("aria-live", "polite");
+  function showBar(txt, lab, fn) {
+    bar.textContent = ""; var sp = doc.createElement("span"); sp.textContent = txt; bar.appendChild(sp);
+    if (fn) { var bt = doc.createElement("button"); bt.type = "button"; bt.textContent = lab; bt.addEventListener("click", fn); bar.appendChild(bt); }
+    bar.classList.toggle("on", !!fn);
+  }
   var leg = doc.createElement("ul"); leg.className = "eco3l"; leg.setAttribute("aria-label", LAB.join(", "));
   LAB.forEach(function (l, i) {
     var li = doc.createElement("li"), a = doc.createElement("a");
@@ -1154,6 +1172,13 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     li.appendChild(a); leg.appendChild(li);
   });
   cv.parentNode.insertBefore(leg, cv.nextSibling);
+  leg.parentNode.insertBefore(bar, leg.nextSibling); showBar(HINT);
+  function updateBar() {
+    var bi = hb, pi = hov;
+    if (bi >= 0 && books[bi]) showBar((books[bi].name || LAB[books[bi].p]) + " · " + LAB[books[bi].p], OPEN, function () { go(books[bi].card); });
+    else if (pi >= 0) showBar(LAB[pi] + " · " + PIL[pi].n, GOP, function () { var e = doc.getElementById("p" + (pi + 1)); if (e) e.scrollIntoView({ behavior: smooth, block: "start" }); });
+    else showBar(HINT);
+  }
   function place() { if (leg && cv.offsetHeight) leg.style.setProperty("--lt", (cv.offsetTop + cv.offsetHeight + 6) + "px"); }
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1254,7 +1279,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
       var pu = red ? 1 : 1 + Math.sin(t * 2) * 0.12;
       ctx.fillStyle = "rgba(127,181,54,.2)"; ctx.beginPath(); ctx.arc(ov.x, ov.y, W * 0.085 * pu, 0, 6.2832); ctx.fill();
       ctx.fillStyle = "#7FB536"; ctx.beginPath(); ctx.arc(ov.x, ov.y, W * 0.058, 0, 6.2832); ctx.fill();
-      ctx.fillStyle = "#1d2b0b"; ctx.font = "600 " + Math.round(W * 0.03) + "px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(EVL, ov.x, ov.y);
+      ctx.fillStyle = "#1d2b0b"; ctx.font = "600 " + Math.max(11, Math.round(W * 0.03)) + "px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(EVL, ov.x, ov.y);
       ctx.globalAlpha = 1;
     }
     /* number badges and fixed legend */
@@ -1279,7 +1304,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
   function aim(e) {
     var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     ty = (x - 0.5) * 0.9; tp = 0.5 + (y - 0.5) * 0.3;
-    var px = x * W, py = y * H, best = -1, bd = W * 0.06;
+    var px = x * W, py = y * H, best = -1, bd = W * (touch ? 0.1 : 0.06);
     bhit.forEach(function (h) { var d = Math.hypot(h.x - px, h.y - py); if (d < bd || (d < bd + 2 && best >= 0 && h.z < 0)) { bd = d; best = h.i; } });
     hb = best;
     var pi = -1;
@@ -1288,7 +1313,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     cv.style.cursor = (best >= 0 || pi >= 0) ? "pointer" : "default";
     if (red) draw(0);
   }
-  function leave() { ty = 0; tp = 0.5; hb = -1; setHov(-1); if (red) draw(0); }
+  function leave(e) { if (e && e.pointerType === "touch") return; ty = 0; tp = 0.5; hb = -1; setHov(-1); if (red) draw(0); }
   function go(el) {
     if (!el) return;
     var li = el.closest ? el.closest("li") : null; if (li && li.hidden) return;
@@ -1296,6 +1321,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     el.classList.add("flash"); setTimeout(function () { el.classList.remove("flash"); }, 2200);
   }
   function click() {
+    if (touch) return;
     if (hb >= 0) go(books[hb].card);
     else if (hov >= 0) { var s = doc.getElementById("p" + (hov + 1)); if (s) s.scrollIntoView({ behavior: smooth, block: "start" }); }
   }
@@ -1306,7 +1332,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     a.addEventListener("mouseenter", function () { hb = -1; setHov(i); if (red) draw(0); });
     a.addEventListener("mouseleave", function () { setHov(-1); if (red) draw(0); });
   });
-  cv.addEventListener("pointermove", aim); cv.addEventListener("pointerleave", leave); cv.addEventListener("click", click);
+  cv.addEventListener("pointermove", aim); cv.addEventListener("pointerleave", leave); cv.addEventListener("pointerdown", function (e) { touch = e.pointerType === "touch"; if (touch) { aim(e); updateBar(); } }); cv.addEventListener("click", click);
   pcs.forEach(function (c, i) { c.addEventListener("mouseenter", function () { hb = -1; setHov(i); if (red) draw(0); }); c.addEventListener("mouseleave", function () { setHov(-1); if (red) draw(0); }); });
   window.addEventListener("resize", function () { size(); if (red) draw(0); });
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) start(); }, { threshold: 0 }).observe(cv);
