@@ -142,7 +142,9 @@ main[data-lente="vs"] .fr:not(.vs),main[data-lente="dc"] .fr:not(.dc),main[data-
 .eco .halo{fill:var(--verde);opacity:.16}
 .eco .bub{fill:var(--verde-m)}
 @media (min-width:50rem){.portada .ojo,.portada h1,.portada .sub,.pills{max-width:60%}}
-@media (max-width:50rem){.eco{position:static;display:block;width:15rem;margin:1.2rem 0 0}}
+.eco3d{display:none;position:absolute;right:1.2rem;top:.2rem;width:min(22rem,38%);aspect-ratio:320/300}
+html.c3d .eco3d{display:block}html.c3d .eco{display:none}
+@media (max-width:50rem){.eco{position:static;display:block;width:15rem;margin:1.2rem 0 0}.eco3d{position:static;width:min(19rem,100%);margin:1.2rem 0 0}}
 @keyframes subir{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 @keyframes traza{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -275,7 +277,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
   section.pilar[hidden],.rejilla>li[hidden]{display:block}
   main[data-lente] .fr{opacity:1!important}
   html.js .conteo-est{display:flex}
-  .eco{display:none}
+  .eco,.eco3d,html.c3d .eco3d{display:none}
   html.anim .portada h1 em{background:none;color:var(--verde-t);animation:none}
   html.anim .tarjeta .ae,html.anim .metodo li,html.anim .pills li,html.anim .intro>div{opacity:1!important;animation:none!important}
   footer{background:#fff;color:#000;border-top:2px solid #000}
@@ -308,9 +310,10 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
       <circle class="nd" style="--k:2" cx="76" cy="182" r="21"></circle><text class="pn2" x="76" y="186">1</text><text x="76" y="226">Experiencia</text><text x="76" y="240">al usuario</text>
       <circle class="nd" style="--k:3" cx="244" cy="182" r="21"></circle><text class="pn2" x="244" y="186">3</text><text x="244" y="226">Academia</text>
     </svg>
+    <canvas class="eco3d" id="eco3d" aria-hidden="true"></canvas>
     <p class="ojo">14 iniciativas · 3 pilares</p>
     <h1>Biblio<em>Nova</em></h1>
-    <p class="sub"><b>Las bibliotecas se niegan a morir: se reinventan.</b> Catorce iniciativas digitales con las que una biblioteca universitaria se adapta a las tecnologías emergentes para seguir siendo útil.</p>
+    <p class="sub"><b>Las bibliotecas se niegan a morir: se reinventan.</b> Catorce iniciativas digitales con las que una biblioteca universitaria se adapta a las tecnologías emergentes.</p>
     <p class="k leer">Cómo leer los datos de cada iniciativa</p>
     <ul class="pills" aria-label="Cómo leer los datos de cada iniciativa">
       <li><b>●</b> Visto: leído directamente</li>
@@ -901,6 +904,125 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
     for (var i = 0; i < items.length; i++) io.observe(items[i]);
     setTimeout(function () { for (var j = 0; j < items.length; j++) items[j].classList.add("in"); }, 4000);
   }
+})();
+
+(function () {
+  "use strict";
+  var cv = document.getElementById("eco3d");
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext("2d"), root = document.documentElement;
+  var red = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var txt = [].filter.call(document.querySelectorAll(".eco text"), function (t) { return !t.getAttribute("class"); }).map(function (t) { return t.textContent; });
+  var ev = document.querySelector(".eco .ev");
+  var LAB = [txt[1] + " " + txt[2], txt[0], txt[3]];
+  var EVL = ev ? ev.textContent : "";
+  /* one book per initiative: 4 + 8 + 2 */
+  var PIL = [
+    { n: 4, x: -1.45, z: 0.85, c: [127, 181, 54] },
+    { n: 8, x: 0, z: -1.25, c: [77, 122, 23] },
+    { n: 2, x: 1.45, z: 0.85, c: [156, 204, 90] }
+  ];
+  function rng(s) { return function () { s |= 0; s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  var R = rng(14), books = [];
+  PIL.forEach(function (p, pi) {
+    for (var i = 0; i < p.n; i++) {
+      books.push({ p: pi, i: i, x: p.x + (R() - 0.5) * 0.14, z: p.z + (R() - 0.5) * 0.14, y: i * 0.2, w: 1 + R() * 0.2, d: 0.7 + R() * 0.14, h: 0.17, r: (R() - 0.5) * 0.55, tone: 0.9 + (i % 2) * 0.12, dl: pi * 0.25 + i * 0.07 });
+    }
+  });
+  var W = 0, H = 0, dpr = 1;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth || 320; H = Math.round(W * 300 / 320);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  }
+  var yaw = 0, pitch = 0.5, ty = 0, tp = 0.5, hov = -1, t0 = null, vis = true, raf = 0;
+  function spring(t) { return t <= 0 ? 0 : 1 - Math.exp(-6 * t) * (Math.cos(10 * t) + 0.6 * Math.sin(10 * t)); }
+  function view(x, y, z) {
+    var ca = Math.cos(yaw), sa = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    var x1 = x * ca + z * sa, z1 = -x * sa + z * ca;
+    return { x: x1, y: y * cp + z1 * sp, z: -y * sp + z1 * cp };
+  }
+  function proj(v) { var k = 8 / (8 + v.z), S = W / 6.4; return { x: W / 2 + v.x * k * S, y: (H - 54) * 0.6 - v.y * k * S, k: k }; }
+  function rgb(c, b) { return "rgb(" + Math.min(255, Math.round(c[0] * b)) + "," + Math.min(255, Math.round(c[1] * b)) + "," + Math.min(255, Math.round(c[2] * b)) + ")"; }
+  var FACES = [[0, 0, 1, [4, 5, 6, 7]], [0, 0, -1, [0, 3, 2, 1]], [1, 0, 0, [1, 2, 6, 5]], [-1, 0, 0, [0, 4, 7, 3]], [0, 1, 0, [3, 7, 6, 2]]];
+  function draw(now) {
+    if (t0 === null) t0 = now;
+    var t = red ? 99 : (now - t0) / 1000;
+    var auto = red ? 0.18 : Math.sin(t * 0.25) * 0.4;
+    var yt = auto + ty; yaw += (yt - yaw) * 0.08; pitch += (tp - pitch) * 0.08;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    var cy0 = -0.9;
+    /* ground ring */
+    ctx.setLineDash([3, 6]); ctx.strokeStyle = "rgba(127,181,54,.7)"; ctx.lineWidth = 1.4; ctx.beginPath();
+    for (var a = 0; a <= 64; a++) { var q = proj(view(Math.cos(a / 64 * 6.2832) * 2.7, cy0, Math.sin(a / 64 * 6.2832) * 2.7)); a ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }
+    ctx.stroke(); ctx.setLineDash([]);
+    /* ground shadows */
+    PIL.forEach(function (p) { var q = proj(view(p.x, cy0, p.z)); ctx.fillStyle = "rgba(29,43,11,.10)"; ctx.beginPath(); ctx.ellipse(q.x, q.y, W * 0.085 * q.k, W * 0.034 * q.k, 0, 0, 6.2832); ctx.fill(); });
+    /* books, far to near */
+    var list = books.map(function (b) {
+      var u = Math.max(0, Math.min(1, (t - 0.15 - b.dl) * 2.2)), e = spring(t - 0.15 - b.dl);
+      var yy = cy0 + 0.1 + b.y + (1 - e) * 3.2 + (red ? 0 : Math.sin(t * 1.4 + b.p * 2 + b.i * 0.5) * 0.015);
+      return { b: b, y: yy, a: u, z: view(b.x, yy, b.z).z };
+    }).sort(function (m, n) { return n.z - m.z; });
+    var tops = [null, null, null];
+    list.forEach(function (o) {
+      var b = o.b; if (o.a <= 0) return;
+      var cr = Math.cos(b.r), sr = Math.sin(b.r), V = [];
+      var hx = b.w / 2, hz = b.d / 2, h = b.h;
+      [[-hx, 0, -hz], [hx, 0, -hz], [hx, h, -hz], [-hx, h, -hz], [-hx, 0, hz], [hx, 0, hz], [hx, h, hz], [-hx, h, hz]].forEach(function (c) {
+        V.push(proj(view(b.x + c[0] * cr + c[2] * sr, o.y + c[1], b.z - c[0] * sr + c[2] * cr)));
+      });
+      var ca = Math.cos(yaw), sa = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      var hi = hov === b.p ? 1.14 : 1;
+      FACES.forEach(function (f) {
+        var nx = f[0] * cr + f[2] * sr, nz = -f[0] * sr + f[2] * cr, ny = f[1];
+        var x1 = nx * ca + nz * sa, z1 = -nx * sa + nz * ca, y1 = ny * cp + z1 * sp, z2 = -ny * sp + z1 * cp;
+        if (z2 >= 0) return;
+        var br = (0.58 + 0.42 * Math.max(0, x1 * -0.35 + y1 * 0.8 + z2 * -0.5)) * b.tone * hi;
+        ctx.globalAlpha = o.a; ctx.fillStyle = rgb(PIL[b.p].c, br); ctx.strokeStyle = "rgba(29,43,11,.28)"; ctx.lineWidth = 1;
+        ctx.beginPath(); f[3].forEach(function (k, j) { j ? ctx.lineTo(V[k].x, V[k].y) : ctx.moveTo(V[k].x, V[k].y); }); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.globalAlpha = 1;
+      });
+      if (b.i === PIL[b.p].n - 1) tops[b.p] = proj(view(b.x, o.y + h, b.z));
+    });
+    /* evidence orb and links */
+    var oy = cy0 + 2.55, ov = proj(view(0, oy + (red ? 0 : Math.sin(t * 1.2) * 0.07), 0)), grow = Math.max(0, Math.min(1, (t - 1.1) * 1.5));
+    if (grow > 0) {
+      ctx.globalAlpha = grow; ctx.strokeStyle = "rgba(77,122,23,.55)"; ctx.lineWidth = 1.5;
+      tops.forEach(function (q) { if (!q) return; ctx.beginPath(); ctx.moveTo(ov.x, ov.y); ctx.lineTo(q.x, q.y - 3); ctx.stroke(); });
+      var pu = red ? 1 : 1 + Math.sin(t * 2) * 0.12;
+      ctx.fillStyle = "rgba(127,181,54,.2)"; ctx.beginPath(); ctx.arc(ov.x, ov.y, W * 0.085 * pu, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = "#7FB536"; ctx.beginPath(); ctx.arc(ov.x, ov.y, W * 0.058, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = "#1d2b0b"; ctx.font = "600 " + Math.round(W * 0.03) + "px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(EVL, ov.x, ov.y);
+      ctx.globalAlpha = 1;
+    }
+    /* number badges on top of each pillar and a fixed legend */
+    var fa = Math.max(0, Math.min(1, (t - 0.9) * 2));
+    ctx.globalAlpha = fa; ctx.textBaseline = "middle"; ctx.textAlign = "center";
+    tops.forEach(function (q, i) { if (!q) return; var on = hov === i; ctx.fillStyle = on ? "#1d2b0b" : "#fff"; ctx.strokeStyle = on ? "#1d2b0b" : "#4D7A17"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q.x, q.y - 15, 10, 0, 6.2832); ctx.fill(); ctx.stroke(); ctx.fillStyle = on ? "#fff" : "#4D7A17"; ctx.font = "700 12px system-ui,sans-serif"; ctx.fillText(String(i + 1), q.x, q.y - 14.5); });
+    ctx.textAlign = "left"; ctx.font = "600 " + Math.max(11, Math.round(W * 0.037)) + "px system-ui,sans-serif";
+    LAB.forEach(function (l, i) { var yy = H - 44 + i * 17, on = hov === i; ctx.fillStyle = rgb(PIL[i].c, on ? 0.8 : 1); ctx.beginPath(); ctx.arc(W * 0.1, yy, 5, 0, 6.2832); ctx.fill(); ctx.fillStyle = on ? "#1d2b0b" : "#4D7A17"; ctx.fillText((i + 1) + "  " + l + " · " + PIL[i].n, W * 0.1 + 12, yy + 0.5); });
+    ctx.globalAlpha = 1; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    hit = tops.map(function (q, i) { var b = proj(view(PIL[i].x, cy0, PIL[i].z)); return { x: q ? q.x : b.x, y: q ? (q.y + b.y) / 2 : b.y }; });
+  }
+  var hit = [];
+  function loop(now) { draw(now); raf = (vis && !red) ? requestAnimationFrame(loop) : 0; }
+  function start() { if (!raf && vis) raf = requestAnimationFrame(loop); }
+  function mv(e) {
+    var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    ty = (x - 0.5) * 0.9; tp = 0.5 + (y - 0.5) * 0.3;
+    var px = x * W, py = y * H, best = -1, bd = W * 0.16;
+    hit.forEach(function (h, i) { var d = Math.hypot(h.x - px, h.y - py); if (d < bd) { bd = d; best = i; } });
+    hov = best; cv.style.cursor = best >= 0 ? "pointer" : "default";
+    if (red) draw(0);
+  }
+  function lv() { ty = 0; tp = 0.5; hov = -1; if (red) draw(0); }
+  size(); root.classList.add("c3d");
+  cv.addEventListener("pointermove", mv); cv.addEventListener("pointerleave", lv);
+  window.addEventListener("resize", function () { size(); if (red) draw(0); });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) start(); }, { threshold: 0 }).observe(cv);
+  document.addEventListener("visibilitychange", function () { vis = !document.hidden; if (vis) start(); });
+  if (red) draw(0); else start();
 })();
 </script>
 </body>
