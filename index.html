@@ -253,6 +253,11 @@ html.anim .guia:not([hidden]){animation:guiaIn .35s ease both}
 html.guia-abierta body{padding-bottom:11rem}
 .ficha{align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;font:600 .8rem/1 var(--sans);color:#1d2b0b;background:var(--verde);padding:.5rem .95rem;border-radius:999px;text-decoration:none;transition:transform .2s ease,background .2s ease}
 .ficha:hover{background:var(--verde-m);transform:translateY(-1px)}
+.decl{margin:.1rem 0 .2rem;font-size:.74rem;color:var(--suave)}
+.apf{border:2px solid var(--verde);border-radius:14px;padding:.8rem .9rem;background:linear-gradient(180deg,var(--verde-f),#fff 70%);display:grid;gap:.4rem}
+.apf-k{justify-self:start;font:700 .64rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;background:var(--verde);color:#1d2b0b;padding:.28rem .6rem;border-radius:999px}
+.apf h4{margin:0;font-size:1.15rem}.apf-n{margin:0;font-size:.86rem;color:var(--verde-t)}.apf-n b{font-size:1.5rem}
+.apf p{margin:0;font-size:.86rem;line-height:1.45}.apf-c{margin:.2rem 0 0}
 .agl{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;counter-reset:ag}.agl li{counter-increment:ag;display:grid;grid-template-columns:1.4rem 1fr;column-gap:.5rem;font-size:.84rem;line-height:1.35}.agl li::before{content:counter(ag);grid-row:1/3;align-self:start;display:grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--verde);color:#1d2b0b;font-weight:700;font-size:.72rem}.agl li span{color:var(--suave)}
 .bts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.45rem;margin-top:.3rem;padding-top:.7rem;border-top:1px dashed var(--linea)}
 .bts .bt{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;font:600 .82rem/1 var(--sans);padding:.6rem .5rem;border-radius:999px;text-decoration:none;border:2px solid var(--verde);color:#1d2b0b;background:#fff;transition:transform .2s ease,background .2s ease}
@@ -386,9 +391,10 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
         <li>
           <article class="tarjeta rv" id="ini-01" aria-labelledby="ini-01-t" data-estado="operacion">
             <div class="fila"><span class="id">User experience · Nº 01</span><span class="estado operacion">In operation</span></div>
-            <h3 id="ini-01-t">ApropIA</h3>
-            <p class="que">Introductory, hands-on course on the responsible use of artificial intelligence in university life. It links to the platform where participants can get certified in the courses available there.</p>
-            <dl class="cifras"><div class=""><dd>5</dd><dt>lessons</dt></div><div class=""><dd>9</dd><dt>missions</dt></div><div class=""><dd>5 h</dd><dt>announced</dt></div></dl>
+            <h3 id="ini-01-t">Learning experiences</h3>
+            <p class="que">The library's training platform brings together 16 learning experiences; 13 have enrolments. ApropIA, the course on artificial intelligence, is the one highlighted here.</p>
+            <dl class="cifras"><div><dd>3,571</dd><dt>enrolments added up</dt></div><div><dd>13</dd><dt>with enrolments</dt></div><div><dd>16</dd><dt>experiences</dt></div></dl><p class="decl">◐ Declared by the team, not checked on the platform. Enrolments, not distinct people.</p>
+            <div class="apf"><span class="apf-k">Highlighted</span><h4>ApropIA</h4><p class="apf-n"><b>818</b> enrolled · 2nd of 13 · 23%</p><p>Introductory, hands-on course on the responsible use of artificial intelligence in university life. It links to the platform where participants can get certified in the courses available there.</p><dl class="cifras apf-c"><div><dd>5</dd><dt>lessons</dt></div><div><dd>9</dd><dt>missions</dt></div><div><dd>5 h</dd><dt>announced</dt></div></dl></div><details class="mas expc" id="experiencias"><summary>See the other 12 experiences</summary><div class="mas-c"><ul class="expc-l"><li style="--w:100.0%"><span>Level 3. APA style</span><b>1,536</b></li><li style="--w:47.1%"><span>Level 1. General orientation</span><b>723</b></li><li style="--w:7.2%"><span>Libraries and SDGs</span><b>110</b></li><li style="--w:5.7%"><span>Google Scholar + APA 7</span><b>88</b></li><li style="--w:4.5%"><span>Eva Luna Stories</span><b>69</b></li><li style="--w:4.2%"><span>Making the most of digital resources</span><b>65</b></li><li style="--w:4.0%"><span>Do you measure your happiness?</span><b>62</b></li><li style="--w:2.8%"><span>Friends of the library</span><b>43</b></li><li style="--w:2.5%"><span>The basic grammar of the image</span><b>38</b></li><li style="--w:2.0%"><span>Textile experimentation</span><b>10</b></li><li style="--w:2.0%"><span>Optometry</span><b>8</b></li><li style="--w:2.0%"><span>LEXIA collection</span><b>1</b></li></ul><p class="expc-z"><b>No enrolments:</b> Safety and health, Lexia Humanities, Psychology (0 each)</p></div></details>
             <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="dc"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (declared)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
@@ -400,7 +406,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr vs"><span class="tg">Seen</span>Structure inspected with authorised access, 3 Dec 2026</li><li class="fr vs"><span class="tg">Seen</span>The platform lists 10 entries: one is an attendance record, not a module</li><li class="fr dc"><span class="tg">Declared</span>5-hour certificate announced</li><li class="fr pv"><span class="tg">To validate</span>Enrolment, completion and learning outcome</li></ul>
               </div>
             </details>
-            <details class="mas expc" id="experiencias"><summary>All learning experiences (13)</summary><div class="mas-c"><p class="expc-h">ApropIA: 818 enrolments, 2nd of 13 (23%)</p><ul class="expc-l"><li class="" style="--w:100.0%"><span>Level 3. APA style</span><b>1,536</b></li><li class="ap" style="--w:53.3%"><span>Level 3. ApropIA</span><b>818</b></li><li class="" style="--w:47.1%"><span>Level 1. General orientation</span><b>723</b></li><li class="" style="--w:7.2%"><span>Libraries and SDGs</span><b>110</b></li><li class="" style="--w:5.7%"><span>Google Scholar + APA 7</span><b>88</b></li><li class="" style="--w:4.5%"><span>Eva Luna Stories</span><b>69</b></li><li class="" style="--w:4.2%"><span>Making the most of digital resources</span><b>65</b></li><li class="" style="--w:4.0%"><span>Do you measure your happiness?</span><b>62</b></li><li class="" style="--w:2.8%"><span>Friends of the library</span><b>43</b></li><li class="" style="--w:2.5%"><span>The basic grammar of the image</span><b>38</b></li><li class="" style="--w:2.0%"><span>Textile experimentation</span><b>10</b></li><li class="" style="--w:2.0%"><span>Optometry</span><b>8</b></li><li class="" style="--w:2.0%"><span>LEXIA collection</span><b>1</b></li></ul><p class="expc-z"><b>No enrolments:</b> Safety and health, Lexia Humanities, Psychology (0 each)</p><p class="expc-n">◐ Declared: count supplied by the team, not checked on the platform. It adds up enrolments, not distinct people.</p></div></details>
             
             <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/user-experience/blob/main/apropia/README.md" target="_blank" rel="noopener noreferrer" aria-label="Sheet: ApropIA (opens in a new tab)">Sheet <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/user-experience/tree/main/apropia" target="_blank" rel="noopener noreferrer" aria-label="GitHub: ApropIA (opens in a new tab)">GitHub <span aria-hidden="true">&#8599;</span></a><a class="bt rep" href="https://biblionova283-boop.github.io/user-experience/apropia/demo/?lang=en" target="_blank" rel="noopener noreferrer" aria-label="Replica: ApropIA (opens in a new tab)">Replica <span aria-hidden="true">&#8599;</span></a></div>
           </article>
@@ -411,6 +416,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <h3 id="ini-02-t">BiblioClick</h3>
             <p class="que">Landing page that organises the library's digital resources by faculty, programme and field of knowledge.</p>
             <dl class="cifras"><div class=""><dd>8</dd><dt>faculties</dt></div><div class=""><dd>2</dd><dt>complementary entries</dt></div><div class=""><dd>3</dd><dt>search operators</dt></div></dl>
+            
             <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (seen)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
@@ -423,7 +429,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
               </div>
             </details>
             
-            
             <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/user-experience/blob/main/biblioclick/README.md" target="_blank" rel="noopener noreferrer" aria-label="Sheet: BiblioClick (opens in a new tab)">Sheet <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/user-experience/tree/main/biblioclick" target="_blank" rel="noopener noreferrer" aria-label="GitHub: BiblioClick (opens in a new tab)">GitHub <span aria-hidden="true">&#8599;</span></a><a class="bt rep" href="https://biblionova283-boop.github.io/user-experience/biblioclick/demo/?lang=en" target="_blank" rel="noopener noreferrer" aria-label="Replica: BiblioClick (opens in a new tab)">Replica <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
@@ -433,6 +438,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <h3 id="ini-03-t">Intellectus</h3>
             <p class="que">Set of AI assistants trained with an in-house methodology.</p>
             <dl class="cifras"><div class=""><dd>5</dd><dt>in the historical record</dt></div><div class=""><dd>8</dd><dt>on the current page</dt></div></dl>
+            
             <ul class="mini" aria-label="State of the documentation route"><li class="dc"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (declared)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (seen)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
@@ -444,7 +450,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr vs"><span class="tg">Seen</span>Own page with 8 assistants (earlier audit, not re-read)</li><li class="fr dc"><span class="tg">Declared</span>Historical record with 5 assistants</li><li class="fr pv"><span class="tg">To validate</span>Current figure with date and usage metrics</li></ul>
               </div>
             </details>
-            
             <details class="mas agl-d"><summary>The 8 agents: Gemini Gems and their focus</summary><div class="mas-c"><ol class="agl"><li><b>Astra Biblio</b><span>Search equations and citation</span></li><li><b>MentorMind</b><span>Guide for research projects</span></li><li><b>ATLAS</b><span>Publishing open access without paying APCs</span></li><li><b>Eccar</b><span>Open science advisor</span></li><li><b>LexBot Constitucional</b><span>Study of constitutional law</span></li><li><b>El Piloso</b><span>Maths step by step</span></li><li><b>ProCoach Football</b><span>Football training planning</span></li><li><b>Git Advisor</b><span>Six-level route to learn Git</span></li></ol></div></details>
             <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/user-experience/blob/main/intellectus/README.md" target="_blank" rel="noopener noreferrer" aria-label="Sheet: Intellectus (opens in a new tab)">Sheet <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/user-experience/tree/main/intellectus" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Intellectus (opens in a new tab)">GitHub <span aria-hidden="true">&#8599;</span></a><a class="bt rep" href="https://biblionova283-boop.github.io/user-experience/intellectus/demo/?lang=en" target="_blank" rel="noopener noreferrer" aria-label="Replica: Intellectus (opens in a new tab)">Replica <span aria-hidden="true">&#8599;</span></a></div>
           </article>
@@ -455,6 +460,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <h3 id="ini-04-t">Librín</h3>
             <p class="que">Conversational assistant for the digital library's services, with a web interface and a server.</p>
             <dl class="cifras"><div class=""><dd>6</dd><dt>service routes</dt></div><div class=""><dd>3</dd><dt>external flows named</dt></div><div class="cero"><dd>0</dd><dt>tests recorded</dt></div></dl>
+            
             <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (seen)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
@@ -466,7 +472,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr vs"><span class="tg">Seen</span>README read; code reviewed on 13 Nov 2026</li><li class="fr dc"><span class="tg">Declared</span>Operations depend on flows outside the repository</li><li class="fr pv"><span class="tg">To validate</span>Deployment, authentication and CORS; test with fictitious data</li></ul>
               </div>
             </details>
-            
             
             <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/user-experience/blob/main/librin/README.md" target="_blank" rel="noopener noreferrer" aria-label="Sheet: Librín (opens in a new tab)">Sheet <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/user-experience/tree/main/librin" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Librín (opens in a new tab)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
@@ -485,6 +490,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <h3 id="ini-05-t">Tablero SROI</h3>
             <p class="que">Dashboard of costs by resource and year, meant to estimate the social return on investment.</p>
             <dl class="cifras"><div class=""><dd>7</dd><dt>years (2020–2026)</dt></div><div class=""><dd>97</dd><dt>rows in the peso table</dt></div><div class="cero"><dd>0</dd><dt>return calculations seen</dt></div></dl>
+            
             <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (seen)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
@@ -497,7 +503,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
               </div>
             </details>
             
-            
             <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-sroi/README.md" target="_blank" rel="noopener noreferrer" aria-label="Sheet: Tablero SROI (opens in a new tab)">Sheet <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-sroi" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Tablero SROI (opens in a new tab)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
@@ -507,6 +512,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <h3 id="ini-06-t">Tablero estadístico</h3>
             <p class="que">Dashboard of library management indicators, in development.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>data seen</dt></div></dl>
+            
             <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="dc"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (declared)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
@@ -519,7 +525,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
               </div>
             </details>
             
-            
             <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-estadistico/README.md" target="_blank" rel="noopener noreferrer" aria-label="Sheet: Tablero estadístico (opens in a new tab)">Sheet <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-estadistico" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Tablero estadístico (opens in a new tab)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
@@ -529,6 +534,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <h3 id="ini-07-t">Tablero de adquisiciones</h3>
             <p class="que">Dashboard to follow the budget for acquiring resources.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>linked reports</dt></div></dl>
+            
             <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="dc"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (declared)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (to validate)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
@@ -541,7 +547,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
               </div>
             </details>
             
-            
             <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/institutional-management/blob/main/tablero-de-adquisiciones/README.md" target="_blank" rel="noopener noreferrer" aria-label="Sheet: Tablero de adquisiciones (opens in a new tab)">Sheet <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-de-adquisiciones" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Tablero de adquisiciones (opens in a new tab)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
@@ -551,6 +556,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <h3 id="ini-08-t">Catalog-IA</h3>
             <p class="que">Language model that proposes metadata, subjects and classification for records.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>pilot tests recorded</dt></div></dl>
+            
             <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="dc"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (declared)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (to validate)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
@@ -563,7 +569,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
               </div>
             </details>
             
-            
             <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/institutional-management/blob/main/catalog-ia/README.md" target="_blank" rel="noopener noreferrer" aria-label="Sheet: Catalog-IA (opens in a new tab)">Sheet <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/catalog-ia" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Catalog-IA (opens in a new tab)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
@@ -573,6 +578,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <h3 id="ini-09-t">Solicitudes de reserva de espacios</h3>
             <p class="que">Service to book rooms, computers and collaborative spaces.</p>
             <dl class="cifras"><div class=""><dd>4</dd><dt>components declared</dt></div><div class="cero"><dd>0</dd><dt>tested</dt></div></dl>
+            
             <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (seen)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
@@ -585,7 +591,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
               </div>
             </details>
             
-            
             <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-reserva-de-espacios/README.md" target="_blank" rel="noopener noreferrer" aria-label="Sheet: Solicitudes de reserva de espacios (opens in a new tab)">Sheet <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-reserva-de-espacios" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Solicitudes de reserva de espacios (opens in a new tab)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
@@ -595,6 +600,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <h3 id="ini-10-t">Solicitudes de marketing</h3>
             <p class="que">Route to ask the library for communication support.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>forms confirmed</dt></div></dl>
+            
             <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (to validate)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
@@ -607,7 +613,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
               </div>
             </details>
             
-            
             <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-marketing/README.md" target="_blank" rel="noopener noreferrer" aria-label="Sheet: Solicitudes de marketing (opens in a new tab)">Sheet <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-marketing" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Solicitudes de marketing (opens in a new tab)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
@@ -617,6 +622,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <h3 id="ini-11-t">Solicitudes de acreditación</h3>
             <p class="que">Route to request support in accreditation processes.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>automated flows confirmed</dt></div></dl>
+            
             <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (seen)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
@@ -629,7 +635,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
               </div>
             </details>
             
-            
             <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-acreditacion/README.md" target="_blank" rel="noopener noreferrer" aria-label="Sheet: Solicitudes de acreditación (opens in a new tab)">Sheet <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-acreditacion" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Solicitudes de acreditación (opens in a new tab)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
@@ -639,6 +644,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <h3 id="ini-12-t">Solicitudes de formación de usuarios</h3>
             <p class="que">Flow to request library training sessions.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>forms confirmed</dt></div></dl>
+            
             <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="dc"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (declared)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (to validate)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
@@ -650,7 +656,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr dc"><span class="tg">Declared</span>Recorded as in development</li><li class="fr pv"><span class="tg">To validate</span>Form, owner and go-live date</li></ul>
               </div>
             </details>
-            
             
             <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/institutional-management/blob/main/solicitudes-de-formacion-de-usuarios/README.md" target="_blank" rel="noopener noreferrer" aria-label="Sheet: Solicitudes de formación de usuarios (opens in a new tab)">Sheet <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-formacion-de-usuarios" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Solicitudes de formación de usuarios (opens in a new tab)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
@@ -669,6 +674,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <h3 id="ini-13-t">Colecciones con Sentido</h3>
             <p class="que">Searchable report of collections, with filters by title and by subject.</p>
             <dl class="cifras"><div class=""><dd>2</dd><dt>pages</dt></div><div class=""><dd>2</dd><dt>filters</dt></div><div class=""><dd>2</dd><dt>tables</dt></div></dl>
+            
             <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (seen)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
@@ -681,7 +687,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
               </div>
             </details>
             
-            
             <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/academia/blob/main/colecciones-con-sentido/README.md" target="_blank" rel="noopener noreferrer" aria-label="Sheet: Colecciones con Sentido (opens in a new tab)">Sheet <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/academia/tree/main/colecciones-con-sentido" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Colecciones con Sentido (opens in a new tab)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
@@ -691,6 +696,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
             <h3 id="ini-14-t">CINAR</h3>
             <p class="que">Research support service, with an open-access and metrics hub.</p>
             <dl class="cifras"><div class=""><dd>8</dd><dt>open-access platforms listed</dt></div><div class=""><dd>7</dd><dt>subscribed alternatives</dt></div><div class="cero"><dd>0</dd><dt>metrics with period</dt></div></dl>
+            
             <ul class="mini" aria-label="State of the documentation route"><li class="pv"><span class="mp" aria-hidden="true"></span>Before<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Today<span class="sr"> (seen)</span></li><li class="pv"><span class="mp" aria-hidden="true"></span>After<span class="sr"> (to validate)</span></li><li class="vs"><span class="mp" aria-hidden="true"></span>Evidence<span class="sr"> (seen)</span></li></ul>
             <details class="mas">
               <summary>Show details</summary>
@@ -702,7 +708,6 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
                 <ul class="filas"><li class="fr vs"><span class="tg">Seen</span>Service page and hub re-read on 3 Dec 2026: quick-access areas, open-access platforms, subscribed alternatives, metrics platforms</li><li class="fr vs"><span class="tg">Seen</span>A “where to publish” assistant is offered, labelled as AI-based</li><li class="fr pv"><span class="tg">To validate</span>Scope, users and metrics with period and definition</li></ul>
               </div>
             </details>
-            
             
             <div class="bts"><a class="bt fi" href="https://github.com/biblionova283-boop/academia/blob/main/cinar/README.md" target="_blank" rel="noopener noreferrer" aria-label="Sheet: CINAR (opens in a new tab)">Sheet <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/academia/tree/main/cinar" target="_blank" rel="noopener noreferrer" aria-label="GitHub: CINAR (opens in a new tab)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
           </article>
