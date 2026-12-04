@@ -8,9 +8,9 @@ Catorce servicios y herramientas digitales de una biblioteca universitaria. Cada
 
 ## Qué integra
 
-- **P1 · Experiencia al usuario:** 4 servicios para acceder a recursos y aprender.
-- **P2 · Gestión institucional:** 8 tableros y solicitudes.
-- **P3 · Academia:** 2 apoyos a colecciones e investigación.
+- **Pilar 1 · Experiencia al usuario:** 4 servicios para acceder a recursos y aprender.
+- **Pilar 2 · Gestión institucional:** 8 tableros y solicitudes.
+- **Pilar 3 · Academia:** 2 apoyos a colecciones e investigación.
 
 ## Por qué se crearon
 
@@ -20,22 +20,22 @@ Según su propio registro, se desarrollaron con recursos tecnológicos ya dispon
 
 ## Las 14 iniciativas
 
-| N.º | Iniciativa | Frente | Estado |
+| N.º | Iniciativa | Pilar | Estado |
 | --- | --- | --- | --- |
-| 01 | ApropIA | P1 | ● En operación |
-| 02 | BiblioClick | P1 | ● En operación |
-| 03 | Intellectus | P1 | ● En operación |
-| 04 | Librín | P1 | ◇ En proyección |
-| 05 | Tablero SROI | P2 | ● En operación |
-| 06 | Tablero estadístico | P2 | ◐ En desarrollo |
-| 07 | Tablero de adquisiciones | P2 | ◇ En proyección |
-| 08 | Catalog-IA | P2 | ◐ En desarrollo |
-| 09 | Solicitudes de reserva de espacios | P2 | ● En operación |
-| 10 | Solicitudes de marketing | P2 | ○ Por verificar |
-| 11 | Solicitudes de acreditación | P2 | ◇ En proyección |
-| 12 | Solicitudes de formación de usuarios | P2 | ◇ En proyección |
-| 13 | Colecciones con Sentido | P3 | ○ Por verificar |
-| 14 | CINAR | P3 | ● En operación |
+| 01 | ApropIA | 1 | ● En operación |
+| 02 | BiblioClick | 1 | ● En operación |
+| 03 | Intellectus | 1 | ● En operación |
+| 04 | Librín | 1 | ◇ En proyección |
+| 05 | Tablero SROI | 2 | ● En operación |
+| 06 | Tablero estadístico | 2 | ◐ En desarrollo |
+| 07 | Tablero de adquisiciones | 2 | ◇ En proyección |
+| 08 | Catalog-IA | 2 | ◐ En desarrollo |
+| 09 | Solicitudes de reserva de espacios | 2 | ● En operación |
+| 10 | Solicitudes de marketing | 2 | ○ Por verificar |
+| 11 | Solicitudes de acreditación | 2 | ◇ En proyección |
+| 12 | Solicitudes de formación de usuarios | 2 | ◇ En proyección |
+| 13 | Colecciones con Sentido | 3 | ○ Por verificar |
+| 14 | CINAR | 3 | ● En operación |
 
 ## Cómo se documenta cada una
 

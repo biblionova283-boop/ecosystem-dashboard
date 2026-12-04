@@ -29,8 +29,8 @@
     <line class="ld" x1="180" y1="46" x2="180" y2="78" stroke="#4D7A17" stroke-width="2" pathLength="1"/><line class="ld ld2" x1="118" y1="136" x2="160" y2="114" stroke="#4D7A17" stroke-width="2" pathLength="1"/><line class="ld ld3" x1="242" y1="136" x2="200" y2="114" stroke="#4D7A17" stroke-width="2" pathLength="1"/>
     <circle cx="180" cy="100" r="26" fill="#7FB536" opacity=".18" class="halo"/>
     <circle cx="180" cy="100" r="22" fill="#7FB536"/>
-    <g class="nd"><circle cx="180" cy="34" r="16" fill="#F0F9E8" stroke="#4D7A17" stroke-width="2"/><text x="180" y="39" font-size="12" font-weight="700" fill="#4D7A17" text-anchor="middle">P2</text></g>
-    <g class="nd nd2"><circle cx="106" cy="146" r="16" fill="#F0F9E8" stroke="#4D7A17" stroke-width="2"/><text x="106" y="151" font-size="12" font-weight="700" fill="#4D7A17" text-anchor="middle">P1</text></g>
-    <g class="nd nd3"><circle cx="254" cy="146" r="16" fill="#F0F9E8" stroke="#4D7A17" stroke-width="2"/><text x="254" y="151" font-size="12" font-weight="700" fill="#4D7A17" text-anchor="middle">P3</text></g>
+    <g class="nd"><circle cx="180" cy="34" r="16" fill="#F0F9E8" stroke="#4D7A17" stroke-width="2"/><text x="180" y="39" font-size="12" font-weight="700" fill="#4D7A17" text-anchor="middle">2</text></g>
+    <g class="nd nd2"><circle cx="106" cy="146" r="16" fill="#F0F9E8" stroke="#4D7A17" stroke-width="2"/><text x="106" y="151" font-size="12" font-weight="700" fill="#4D7A17" text-anchor="middle">1</text></g>
+    <g class="nd nd3"><circle cx="254" cy="146" r="16" fill="#F0F9E8" stroke="#4D7A17" stroke-width="2"/><text x="254" y="151" font-size="12" font-weight="700" fill="#4D7A17" text-anchor="middle">3</text></g>
     <circle class="bub" cx="40" cy="50" r="6" fill="#DCEFC6"/><circle class="bub bub2" cx="330" cy="40" r="5" fill="#DCEFC6"/><circle class="bub bub3" cx="326" cy="168" r="7" fill="#DCEFC6"/>
   </g></g></svg>

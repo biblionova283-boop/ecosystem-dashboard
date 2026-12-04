@@ -8,9 +8,9 @@ Fourteen digital services and tools of a university library. Each one answers a 
 
 ## What it brings together
 
-- **P1 · User experience:** 4 services to reach resources and to learn.
-- **P2 · Institutional management:** 8 dashboards and requests.
-- **P3 · Academia:** 2 supports for collections and research.
+- **Pillar 1 · User experience:** 4 services to reach resources and to learn.
+- **Pillar 2 · Institutional management:** 8 dashboards and requests.
+- **Pillar 3 · Academia:** 2 supports for collections and research.
 
 ## Why they were created
 
@@ -20,22 +20,22 @@ According to their own registry, they were developed with technology resources a
 
 ## The 14 initiatives
 
-| No. | Initiative | Front | State |
+| No. | Initiative | Pillar | State |
 | --- | --- | --- | --- |
-| 01 | ApropIA | P1 | ● In operation |
-| 02 | BiblioClick | P1 | ● In operation |
-| 03 | Intellectus | P1 | ● In operation |
-| 04 | Librín | P1 | ◇ Planned |
-| 05 | Tablero SROI | P2 | ● In operation |
-| 06 | Tablero estadístico | P2 | ◐ In development |
-| 07 | Tablero de adquisiciones | P2 | ◇ Planned |
-| 08 | Catalog-IA | P2 | ◐ In development |
-| 09 | Solicitudes de reserva de espacios | P2 | ● In operation |
-| 10 | Solicitudes de marketing | P2 | ○ To verify |
-| 11 | Solicitudes de acreditación | P2 | ◇ Planned |
-| 12 | Solicitudes de formación de usuarios | P2 | ◇ Planned |
-| 13 | Colecciones con Sentido | P3 | ○ To verify |
-| 14 | CINAR | P3 | ● In operation |
+| 01 | ApropIA | 1 | ● In operation |
+| 02 | BiblioClick | 1 | ● In operation |
+| 03 | Intellectus | 1 | ● In operation |
+| 04 | Librín | 1 | ◇ Planned |
+| 05 | Tablero SROI | 2 | ● In operation |
+| 06 | Tablero estadístico | 2 | ◐ In development |
+| 07 | Tablero de adquisiciones | 2 | ◇ Planned |
+| 08 | Catalog-IA | 2 | ◐ In development |
+| 09 | Solicitudes de reserva de espacios | 2 | ● In operation |
+| 10 | Solicitudes de marketing | 2 | ○ To verify |
+| 11 | Solicitudes de acreditación | 2 | ◇ Planned |
+| 12 | Solicitudes de formación de usuarios | 2 | ◇ Planned |
+| 13 | Colecciones con Sentido | 3 | ○ To verify |
+| 14 | CINAR | 3 | ● In operation |
 
 ## How each one is documented
 
