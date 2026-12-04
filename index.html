@@ -162,6 +162,26 @@ html.anim .resumen .pc{animation:subir .6s ease backwards}html.anim .resumen .pc
 @media print{.resumen,.prog{display:none}}
 .leer-b{margin:1.8rem 0 2.4rem}.leer-b .pills{max-width:none}.leer-b .k.leer{margin-top:0}
 @media (min-width:50rem){.portada .cont{min-height:21.5rem}}
+.exp{margin:2rem 0;padding:1.2rem 1.3rem;border:1px solid var(--linea,#e3e8dc);border-radius:18px;background:linear-gradient(180deg,var(--verde-f,#F0F9E8),#fff 60%);display:grid;gap:.7rem;font-family:var(--sans,system-ui,sans-serif);color:var(--tinta,#333)}
+.exp-k{margin:0;font:600 .7rem/1 var(--sans,system-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--verde-t,#4D7A17)}
+.exp h2{margin:0;font-size:1.3rem}.exp-s{margin:0;font-size:.88rem;color:var(--suave,#5F6672)}
+.exp-hero{margin:.2rem 0;display:flex;gap:.9rem;align-items:center;padding:.8rem 1rem;border-radius:14px;background:var(--verde-t,#4D7A17);color:#fff}
+.exp-hero b{font-size:2.4rem;line-height:1}.exp-hero span{font-size:.88rem}
+.exp-bars{display:grid;gap:.4rem}
+.exp-r{display:grid;grid-template-columns:minmax(9rem,1.2fr) 2.2fr auto;gap:.6rem;align-items:center;font-size:.85rem;padding:.15rem .3rem}
+.exp-t{height:.8rem;background:#fff;border:1px solid #cfe5ae;border-radius:99px;overflow:hidden}
+.exp-t i{display:block;height:100%;width:var(--w);background:#9ccc5a;border-radius:99px;transform-origin:left;animation:expgrow 1.1s cubic-bezier(.2,.8,.2,1) backwards}
+.exp-n{min-width:3rem;text-align:right;color:var(--verde-t,#4D7A17)}
+.exp-r.ap{background:#fff;border:2px solid var(--verde,#7FB536);border-radius:12px;padding:.55rem .7rem;font-weight:700;box-shadow:0 6px 18px rgba(77,122,23,.15)}
+.exp-r.ap .exp-t i{background:var(--verde-t,#4D7A17)}.exp-r.ap .exp-n{font-size:1.1rem}
+.exp-f{font-weight:600;font-size:.76rem;color:var(--verde-t,#4D7A17);margin-left:.4rem;white-space:nowrap}
+.exp-z{margin:.2rem 0 0;font-size:.82rem;color:var(--suave,#5F6672)}.exp-z b{color:var(--tinta,#333)}
+.exp-p{margin:0;font-size:.78rem;color:var(--suave,#5F6672)}
+@keyframes expgrow{from{transform:scaleX(0)}to{transform:none}}
+@media (max-width:36rem){.exp{padding:1rem}.exp-r{grid-template-columns:1fr auto}.exp-r .exp-t{grid-column:1/-1;order:3}.exp-hero b{font-size:1.9rem}}
+@media (prefers-reduced-motion:reduce){.exp-t i{animation:none}}
+@media print{.exp{break-inside:avoid}}
+
 @keyframes subir{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 @keyframes traza{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -310,6 +330,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
     <a href="#p1">User experience</a>
     <a href="#p2">Institutional management</a>
     <a href="#p3">Academia</a>
+    <a href="#experiencias">Experiences</a>
     <a href="#evidencia">Evidence</a>
     <a class="lang" href="es.html" hreflang="es" lang="es" aria-label="Cambiar a español">ES</a>
   </div>
@@ -650,6 +671,15 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
       </ul>
     </section>
   </div>
+  <section class="exp" id="experiencias" aria-labelledby="exp-t">
+    <p class="exp-k">Enrolment count</p>
+    <h2 id="exp-t">Training experiences</h2>
+    <p class="exp-s">The platform brings together 16 training experiences; 13 have enrolments. ApropIA is the one highlighted here.</p>
+    <p class="exp-hero"><b>818</b><span>enrolled in ApropIA: the 2nd experience with the most enrolments out of 13, and 23% of the enrolments added up (3,571).</span></p>
+    <div class="exp-bars"><div class="exp-r"><span class="exp-l">Level 3. APA style</span><span class="exp-t"><i style="--w:100.0%"></i></span><b class="exp-n">1,536</b></div><div class="exp-r ap"><span class="exp-l">Level 3. ApropIA <a class="exp-f" href="#ini-01">See sheet ↑</a></span><span class="exp-t"><i style="--w:53.3%"></i></span><b class="exp-n">818</b></div><div class="exp-r"><span class="exp-l">Level 1. General orientation</span><span class="exp-t"><i style="--w:47.1%"></i></span><b class="exp-n">723</b></div><div class="exp-r"><span class="exp-l">Libraries and SDGs</span><span class="exp-t"><i style="--w:7.2%"></i></span><b class="exp-n">110</b></div><div class="exp-r"><span class="exp-l">Google Scholar + APA 7</span><span class="exp-t"><i style="--w:5.7%"></i></span><b class="exp-n">88</b></div><div class="exp-r"><span class="exp-l">Eva Luna Stories</span><span class="exp-t"><i style="--w:4.5%"></i></span><b class="exp-n">69</b></div><div class="exp-r"><span class="exp-l">Making the most of digital resources</span><span class="exp-t"><i style="--w:4.2%"></i></span><b class="exp-n">65</b></div><div class="exp-r"><span class="exp-l">Do you measure your happiness?</span><span class="exp-t"><i style="--w:4.0%"></i></span><b class="exp-n">62</b></div><div class="exp-r"><span class="exp-l">Friends of the library</span><span class="exp-t"><i style="--w:2.8%"></i></span><b class="exp-n">43</b></div><div class="exp-r"><span class="exp-l">The basic grammar of the image</span><span class="exp-t"><i style="--w:2.5%"></i></span><b class="exp-n">38</b></div><div class="exp-r"><span class="exp-l">Textile experimentation</span><span class="exp-t"><i style="--w:1.2%"></i></span><b class="exp-n">10</b></div><div class="exp-r"><span class="exp-l">Optometry</span><span class="exp-t"><i style="--w:1.2%"></i></span><b class="exp-n">8</b></div><div class="exp-r"><span class="exp-l">LEXIA collection</span><span class="exp-t"><i style="--w:1.2%"></i></span><b class="exp-n">1</b></div></div>
+    <p class="exp-z"><b>No enrolments:</b> Safety and health, Lexia Humanities, Psychology (0 each)</p>
+    <p class="exp-p">◐ Declared: count supplied by the team, not checked on the platform. It adds up enrolments, not distinct people.</p>
+  </section>
   <section class="mix" id="evidencia" aria-labelledby="mix-t"><h2 id="mix-t" class="mix-t">Evidence at a glance</h2><p class="mix-s">Every initiative is documented in four steps (before, what exists today, after, evidence): 56 steps in all. Each bar shows how many were seen, declared or are still to be validated.</p><div class="mixr"><p class="mixn"><b>All 14 initiatives</b><span>19 seen · 6 declared · 31 to validate</span></p><div class="mixb" role="img" aria-label="All 14 initiatives: 19 seen, 6 declared, 31 to validate of 56 steps"><span class="seg vs" style="--w:33.9%" title="19 seen"></span><span class="seg dc" style="--w:10.7%" title="6 declared"></span><span class="seg pv" style="--w:55.4%" title="31 to validate"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p1" aria-hidden="true">1</span><span class="mixpt">User experience<small>Digital services that bring resources and learning closer to every student and teacher.</small></span></b><span>7 seen · 2 declared · 7 to validate</span></p><div class="mixb" role="img" aria-label="1 · User experience: 7 seen, 2 declared, 7 to validate of 16 steps"><span class="seg vs" style="--w:43.8%" title="7 seen"></span><span class="seg dc" style="--w:12.5%" title="2 declared"></span><span class="seg pv" style="--w:43.8%" title="7 to validate"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p2" aria-hidden="true">2</span><span class="mixpt">Institutional management<small>Library processes and data solved with in-house tools.</small></span></b><span>8 seen · 4 declared · 20 to validate</span></p><div class="mixb" role="img" aria-label="2 · Institutional management: 8 seen, 4 declared, 20 to validate of 32 steps"><span class="seg vs" style="--w:25.0%" title="8 seen"></span><span class="seg dc" style="--w:12.5%" title="4 declared"></span><span class="seg pv" style="--w:62.5%" title="20 to validate"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p3" aria-hidden="true">3</span><span class="mixpt">Academia<small>Support for research and for building collections with care.</small></span></b><span>4 seen · 0 declared · 4 to validate</span></p><div class="mixb" role="img" aria-label="3 · Academia: 4 seen, 0 declared, 4 to validate of 8 steps"><span class="seg vs" style="--w:50.0%" title="4 seen"></span><span class="seg pv" style="--w:50.0%" title="4 to validate"></span></div></div><div class="mixl-w"><button type="button" class="mixl" data-l="vs"><span class="sw vs"></span>Seen</button><button type="button" class="mixl" data-l="dc"><span class="sw dc"></span>Declared</button><button type="button" class="mixl" data-l="pv"><span class="sw pv"></span>To validate</button></div></section>
   <div class="leer-b" id="como-leer">
     <p class="k leer">How to read the data of each initiative</p>
@@ -775,6 +805,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
     { k: "How to read", t: "Seen, declared or to validate", s: "Seen: read directly. Declared: stated by a registry. To validate: still to be seen.", sel: ".pills" }
   ];
   NAR.forEach(function (n, i) { pasos.push({ k: "Initiative " + n.n + " of " + NAR.length, t: n.t, s: n.s, card: i, u: n.u, r: n.r }); });
+  pasos.push({ k: "Experiences", t: "ApropIA and the other experiences", s: "ApropIA, with 818 enrolments, is the second experience with the most enrolments of the 13 that have any. Count declared by the team, not checked.", sel: "#experiencias" });
   pasos.push({ k: "Wrap-up", t: "What comes next", s: "", sel: "#ctl", fin: true });
   var LB_GH = "View on GitHub", LB_REP = "View replica (demo)";
   var panel = null, paso = -1, voz = false, auto = false, tm = null, previo = null, marcado = null;
