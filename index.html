@@ -417,6 +417,13 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
   .eco3d{width:100%;max-width:26rem;margin:.6rem auto .2rem}
   html.c3d .eco3l{margin:0 0 .6rem}
 }
+.barra-s .pl-t{display:none}
+@media (max-width:50rem){
+  .barra-s{counter-reset:pl}
+  .barra-s .pl-t{display:block;order:8;flex:0 0 100%;margin:.1rem 0 -.1rem;font:700 .75rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--verde)}
+  .barra-s .cont>a[href^="#p"]::before{counter-increment:pl;content:counter(pl);display:inline-grid;place-items:center;flex:none;width:1.35rem;height:1.35rem;margin-right:.45rem;border-radius:50%;background:rgba(255,255,255,.2);font-size:.75rem;font-weight:700;line-height:1}
+  .barra-s .cont>a[href^="#p"][aria-current=true]::before{background:rgba(29,43,11,.22)}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}html.anim .rv{opacity:1;transform:none}}
 @media print{
   body{font-size:10pt}
@@ -1122,6 +1129,13 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     }
   }
 
+  (function () {
+    var first = doc.querySelector('.barra-s .cont>a[href^="#p"]');
+    if (!first) return;
+    var lb = doc.createElement("span"); lb.className = "pl-t";
+    lb.textContent = "The project's 3 pillars";
+    first.parentNode.insertBefore(lb, first);
+  })();
   /* texto mínimo legible: nada por debajo de 12 px */
   (function () {
     var all = doc.body.querySelectorAll("*");
