@@ -257,6 +257,33 @@ html.guia-abierta body{padding-bottom:11rem}
 .tarjeta.dest{border:2px solid var(--verde);box-shadow:0 10px 28px rgba(77,122,23,.12)}
 .tarjeta.dest .expc-l{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.35rem .8rem}
 @media (min-width:56rem){.tarjeta.dest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.4rem;row-gap:.6rem;align-content:start}.tarjeta.dest>.apf{grid-column:2;grid-row:1/span 5}.tarjeta.dest>.fila,.tarjeta.dest>h3,.tarjeta.dest>.que,.tarjeta.dest>.cifras,.tarjeta.dest>.decl{grid-column:1}.tarjeta.dest>details,.tarjeta.dest>.bts{grid-column:1/-1}.tarjeta.dest .que{font-size:1rem}}
+.aa{margin:1.1rem 0 1.4rem;padding:1.1rem 1.15rem;border:1px solid var(--linea);border-radius:18px;background:linear-gradient(180deg,var(--verde-f),#fff 70%)}
+.aa-k{margin:0;font:700 .7rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--verde-t)}
+.aa h3{margin:.35rem 0 .3rem;font-size:1.15rem;line-height:1.25}
+.aa-lead{margin:0 0 .9rem;max-width:52rem;font-size:.92rem;line-height:1.55;color:var(--suave)}
+.aa-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:.8rem}
+.aa-c{display:grid;gap:.45rem;height:100%;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:.8rem .9rem;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.aa-c:hover{transform:translateY(-3px);border-color:var(--verde);box-shadow:0 10px 24px rgba(77,122,23,.14)}
+.aa-c:focus-visible{outline:3px solid #0b4fa8;outline-offset:3px}
+.aa-nom{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.98rem}
+.aa-nom i{font-style:normal;display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--verde);color:#1d2b0b;font-size:.78rem}
+.aa-r{display:block;font-size:.84rem;line-height:1.45}
+.aa-r b{display:block;font:700 .62rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:.2rem}
+.aa-b{color:#6b7280}.aa-b b{color:#8a8f98}
+.aa-n b{color:var(--verde-t)}
+.aa-fl{width:1.2rem;height:1.7rem;justify-self:start;margin-left:.2rem}
+.aa-fl path{fill:none;stroke:var(--verde);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.aa-live,.aa-soon{display:inline-flex;align-items:center;gap:.3rem;margin-left:.2rem;font:600 .7rem/1 var(--sans);font-style:normal;padding:.2rem .5rem;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.aa-live{background:var(--verde-f);color:var(--verde-t);border:1px solid var(--verde)}
+.aa-live i{width:.45rem;height:.45rem;border-radius:50%;background:var(--verde-t)}
+.aa-soon{background:#f3f4f6;color:#6b7280;border:1px solid #d9dce1}
+.aa-note{margin:.8rem 0 0;font-size:.76rem;color:var(--suave)}
+html.anim .aa:not(.in) .aa-c{opacity:0;transform:translateY(16px)}
+html.anim .aa.in .aa-c{animation:subir .6s ease backwards;animation-delay:calc(var(--k)*.16s + .15s)}
+html.anim .aa:not(.in) .aa-fl path{stroke-dashoffset:1}
+html.anim .aa.in .aa-fl path{animation:traza .8s ease backwards;animation-delay:calc(var(--k)*.16s + .55s)}
+html.anim .aa.in .aa-live i{animation:latido 1.8s ease-in-out infinite}
+@keyframes latido{0%,100%{box-shadow:0 0 0 0 rgba(77,122,23,.5)}50%{box-shadow:0 0 0 .4rem rgba(77,122,23,0)}}
 .decl{margin:.1rem 0 .2rem;font-size:.74rem;color:var(--suave)}
 .apf{border:2px solid var(--verde);border-radius:14px;padding:.8rem .9rem;background:linear-gradient(180deg,var(--verde-f),#fff 70%);display:grid;gap:.4rem}
 .apf-k{justify-self:start;font:700 .64rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;background:var(--verde);color:#1d2b0b;padding:.28rem .6rem;border-radius:999px}
@@ -378,7 +405,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
 </header>
 <main id="contenido" class="cont">
   <section class="resumen" id="resumen" aria-label="The three pillars">
-    <a class="pc pc-p1" href="#p1"><span class="pn" aria-hidden="true">1</span><h2>User experience</h2><p>Digital services that bring resources and learning closer to every student and teacher.</p><span class="pc-n"><b>4</b> initiatives</span><span class="pc-v">See initiatives ↓</span></a>
+    <a class="pc pc-p1" href="#p1"><span class="pn" aria-hidden="true">1</span><h2>User experience</h2><p>The classic library service of guiding, teaching how to search and bringing resources closer, now digital and available at any hour.</p><span class="pc-n"><b>4</b> initiatives</span><span class="pc-v">See initiatives ↓</span></a>
     <a class="pc pc-p2" href="#p2"><span class="pn" aria-hidden="true">2</span><h2>Institutional management</h2><p>Library processes and data solved with in-house tools.</p><span class="pc-n"><b>8</b> initiatives</span><span class="pc-v">See initiatives ↓</span></a>
     <a class="pc pc-p3" href="#p3"><span class="pn" aria-hidden="true">3</span><h2>Academia</h2><p>Support for research and for building collections with care.</p><span class="pc-n"><b>2</b> initiatives</span><span class="pc-v">See initiatives ↓</span></a>
   </section>
@@ -389,9 +416,9 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
     <section class="pilar" id="p1" aria-labelledby="p1-t">
       <div class="pil-cab rv">
         <span class="pn" aria-hidden="true">1</span>
-        <div><h2 id="p1-t">User experience</h2><p>Digital services that bring resources and learning closer to every student and teacher.</p></div>
+        <div><h2 id="p1-t">User experience</h2><p>The classic library service of guiding, teaching how to search and bringing resources closer, now digital and available at any hour.</p></div>
       </div>
-      <ul class="rejilla">
+<div class="aa rv" id="aa" aria-labelledby="aa-t"><p class="aa-k">A classic task, now digital</p><h3 id="aa-t">What a library has always done, and how these four initiatives do it today</h3><p class="aa-lead">A library has always looked after whoever walks in: it teaches how to search and cite, points to the resource that fits each degree and answers questions at the desk. The task is the same; what changes is that today it is also offered digitally, at any hour.</p><ol class="aa-g"><li style="--k:0"><a class="aa-c" href="#ini-01"><span class="aa-nom"><i>1</i>Learning experiences</span><span class="aa-r aa-b"><b>Before</b>Information-literacy workshops at fixed times.</span><svg class="aa-fl" viewBox="0 0 24 34" aria-hidden="true" focusable="false"><path d="M12 2v26M5 21l7 8 7-8" pathLength="1"/></svg><span class="aa-r aa-n"><b>Now</b>Online courses that complement that service, with ApropIA highlighted. <em class="aa-live"><i aria-hidden="true"></i>Any hour</em></span></a></li><li style="--k:1"><a class="aa-c" href="#ini-02"><span class="aa-nom"><i>2</i>BiblioClick</span><span class="aa-r aa-b"><b>Before</b>Asking at the desk which database suits your degree.</span><svg class="aa-fl" viewBox="0 0 24 34" aria-hidden="true" focusable="false"><path d="M12 2v26M5 21l7 8 7-8" pathLength="1"/></svg><span class="aa-r aa-n"><b>Now</b>A front page that organises the resources by faculty, programme and area. <em class="aa-live"><i aria-hidden="true"></i>Any hour</em></span></a></li><li style="--k:2"><a class="aa-c" href="#ini-03"><span class="aa-nom"><i>3</i>Intellectus</span><span class="aa-r aa-b"><b>Before</b>Personal help to learn how to search and research.</span><svg class="aa-fl" viewBox="0 0 24 34" aria-hidden="true" focusable="false"><path d="M12 2v26M5 21l7 8 7-8" pathLength="1"/></svg><span class="aa-r aa-n"><b>Now</b>Eight AI assistants (Gemini Gems) that teach how to search, cite and frame a research project. <em class="aa-live"><i aria-hidden="true"></i>Any hour</em></span></a></li><li style="--k:3"><a class="aa-c" href="#ini-04"><span class="aa-nom"><i>4</i>Librín</span><span class="aa-r aa-b"><b>Before</b>Asking about services and opening hours at the desk or by phone.</span><svg class="aa-fl" viewBox="0 0 24 34" aria-hidden="true" focusable="false"><path d="M12 2v26M5 21l7 8 7-8" pathLength="1"/></svg><span class="aa-r aa-n"><b>Now</b>A conversational assistant that answers about the digital library services. <em class="aa-soon">In planning</em></span></a></li></ol><p class="aa-note">◐ Framing by the team to explain the pillar; it is not a measurement of the past.</p></div>      <ul class="rejilla">
         <li class="dest-li">
           <article class="tarjeta dest rv" id="ini-01" aria-labelledby="ini-01-t" data-estado="operacion">
             <div class="fila"><span class="id">User experience · Nº 01</span><span class="estado operacion">In operation</span></div>
@@ -706,7 +733,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
     </section>
   </div>
   
-  <section class="mix" id="evidencia" aria-labelledby="mix-t"><h2 id="mix-t" class="mix-t">Evidence at a glance</h2><p class="mix-s">Every initiative is documented in four steps (before, what exists today, after, evidence): 56 steps in all. Each bar shows how many were seen, declared or are still to be validated.</p><div class="mixr"><p class="mixn"><b>All 14 initiatives</b><span>19 seen · 6 declared · 31 to validate</span></p><div class="mixb" role="img" aria-label="All 14 initiatives: 19 seen, 6 declared, 31 to validate of 56 steps"><span class="seg vs" style="--w:33.9%" title="19 seen"></span><span class="seg dc" style="--w:10.7%" title="6 declared"></span><span class="seg pv" style="--w:55.4%" title="31 to validate"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p1" aria-hidden="true">1</span><span class="mixpt">User experience<small>Digital services that bring resources and learning closer to every student and teacher.</small></span></b><span>7 seen · 2 declared · 7 to validate</span></p><div class="mixb" role="img" aria-label="1 · User experience: 7 seen, 2 declared, 7 to validate of 16 steps"><span class="seg vs" style="--w:43.8%" title="7 seen"></span><span class="seg dc" style="--w:12.5%" title="2 declared"></span><span class="seg pv" style="--w:43.8%" title="7 to validate"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p2" aria-hidden="true">2</span><span class="mixpt">Institutional management<small>Library processes and data solved with in-house tools.</small></span></b><span>8 seen · 4 declared · 20 to validate</span></p><div class="mixb" role="img" aria-label="2 · Institutional management: 8 seen, 4 declared, 20 to validate of 32 steps"><span class="seg vs" style="--w:25.0%" title="8 seen"></span><span class="seg dc" style="--w:12.5%" title="4 declared"></span><span class="seg pv" style="--w:62.5%" title="20 to validate"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p3" aria-hidden="true">3</span><span class="mixpt">Academia<small>Support for research and for building collections with care.</small></span></b><span>4 seen · 0 declared · 4 to validate</span></p><div class="mixb" role="img" aria-label="3 · Academia: 4 seen, 0 declared, 4 to validate of 8 steps"><span class="seg vs" style="--w:50.0%" title="4 seen"></span><span class="seg pv" style="--w:50.0%" title="4 to validate"></span></div></div><div class="mixl-w"><button type="button" class="mixl" data-l="vs"><span class="sw vs"></span>Seen</button><button type="button" class="mixl" data-l="dc"><span class="sw dc"></span>Declared</button><button type="button" class="mixl" data-l="pv"><span class="sw pv"></span>To validate</button></div></section>
+  <section class="mix" id="evidencia" aria-labelledby="mix-t"><h2 id="mix-t" class="mix-t">Evidence at a glance</h2><p class="mix-s">Every initiative is documented in four steps (before, what exists today, after, evidence): 56 steps in all. Each bar shows how many were seen, declared or are still to be validated.</p><div class="mixr"><p class="mixn"><b>All 14 initiatives</b><span>19 seen · 6 declared · 31 to validate</span></p><div class="mixb" role="img" aria-label="All 14 initiatives: 19 seen, 6 declared, 31 to validate of 56 steps"><span class="seg vs" style="--w:33.9%" title="19 seen"></span><span class="seg dc" style="--w:10.7%" title="6 declared"></span><span class="seg pv" style="--w:55.4%" title="31 to validate"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p1" aria-hidden="true">1</span><span class="mixpt">User experience<small>The classic library service of guiding, teaching how to search and bringing resources closer, now digital and available at any hour.</small></span></b><span>7 seen · 2 declared · 7 to validate</span></p><div class="mixb" role="img" aria-label="1 · User experience: 7 seen, 2 declared, 7 to validate of 16 steps"><span class="seg vs" style="--w:43.8%" title="7 seen"></span><span class="seg dc" style="--w:12.5%" title="2 declared"></span><span class="seg pv" style="--w:43.8%" title="7 to validate"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p2" aria-hidden="true">2</span><span class="mixpt">Institutional management<small>Library processes and data solved with in-house tools.</small></span></b><span>8 seen · 4 declared · 20 to validate</span></p><div class="mixb" role="img" aria-label="2 · Institutional management: 8 seen, 4 declared, 20 to validate of 32 steps"><span class="seg vs" style="--w:25.0%" title="8 seen"></span><span class="seg dc" style="--w:12.5%" title="4 declared"></span><span class="seg pv" style="--w:62.5%" title="20 to validate"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p3" aria-hidden="true">3</span><span class="mixpt">Academia<small>Support for research and for building collections with care.</small></span></b><span>4 seen · 0 declared · 4 to validate</span></p><div class="mixb" role="img" aria-label="3 · Academia: 4 seen, 0 declared, 4 to validate of 8 steps"><span class="seg vs" style="--w:50.0%" title="4 seen"></span><span class="seg pv" style="--w:50.0%" title="4 to validate"></span></div></div><div class="mixl-w"><button type="button" class="mixl" data-l="vs"><span class="sw vs"></span>Seen</button><button type="button" class="mixl" data-l="dc"><span class="sw dc"></span>Declared</button><button type="button" class="mixl" data-l="pv"><span class="sw pv"></span>To validate</button></div></section>
   <div class="leer-b" id="como-leer">
     <p class="k leer">How to read the data of each initiative</p>
     <ul class="pills" aria-label="How to read the data of each initiative">
@@ -782,10 +809,11 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
   });
   ctl.appendChild(gE);
 
+  cuenta.hidden = true;
   /* lens: highlights what was seen, declared or pending across all sheets */
   var gL = el("div", { "class": "grp", role: "group", "aria-label": "Highlight by provenance" });
   gL.appendChild(el("span", { "class": "t" }, "Highlight"));
-  var actualL = "todo";
+  var actualL = "todo"; gL.style.display = "none";
   [["todo", "All"], ["vs", "\u25CF Seen"], ["dc", "\u25D0 Declared"], ["pv", "\u25CC To validate"]].forEach(function (f) {
     var b = el("button", { type: "button", "class": "fb", "aria-pressed": f[0] === "todo" ? "true" : "false", "data-l": f[0] }, f[1]);
     b.addEventListener("click", function () {
@@ -833,6 +861,7 @@ html.anim .rv.in,html.anim .rv:focus-within{opacity:1;transform:none}
   NAR.forEach(function (n, i) { pasos.push({ k: "Initiative " + n.n + " of " + NAR.length, t: n.t, s: n.s, card: i, u: n.u, r: n.r }); });
   pasos.push({ k: "Experiences", t: "ApropIA and the other experiences", s: "ApropIA, with 818 enrolments, is the second experience with the most enrolments of the 13 that have any. Count declared by the team, not checked.", sel: "#experiencias" });
   pasos.push({ k: "Wrap-up", t: "What comes next", s: "", sel: "#ctl", fin: true });
+  pasos.splice(2, 0, { k: "Pilar 1", t: "User experience: the classic service, now digital", s: "A library has always looked after whoever walks in: teaching how to search and cite, pointing to the right resource and answering questions. The four initiatives of this pillar take that task into the digital world: the learning experiences complement the information-literacy service and are available at any hour; BiblioClick organises the resources by faculty; Intellectus teaches how to search with AI assistants; and Librín, in planning, will answer about the services.", sel: "#aa" });
   var LB_GH = "View on GitHub", LB_REP = "View replica (demo)";
   var panel = null, paso = -1, voz = false, auto = false, tm = null, previo = null, marcado = null;
   function quitarMarca() {
