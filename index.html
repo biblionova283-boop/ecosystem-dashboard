@@ -951,6 +951,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     var hecho = false;
     function luego() { if (hecho) return; hecho = true; if (auto && panel && !panel.hidden) { clearTimeout(tm); tm = setTimeout(siguiente, 900); } }
     if (voz && synth) {
+      try { localStorage.setItem("bn-voz", "board" + Date.now()); } catch (x) {}
       var u = new SpeechSynthesisUtterance(texto);
       u.lang = "en"; u.rate = 1;
       u.onend = luego; u.onerror = luego;
@@ -960,12 +961,14 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     }
   }
   function silencio() {
-    if (!voz && !auto) { if (synth) synth.cancel(); return; }
+    if (!voz && !auto) return;
     parar(); voz = false; auto = false;
     if (panel) Array.prototype.forEach.call(panel.querySelectorAll("button[aria-pressed]"), function (b) { b.setAttribute("aria-pressed", "false"); });
   }
   doc.addEventListener("visibilitychange", function () { if (doc.hidden) silencio(); });
   window.addEventListener("pagehide", silencio);
+  window.addEventListener("storage", function (e) { if (e.key === "bn-voz" && (voz || auto)) silencio(); });
+  doc.addEventListener("click", function (e) { var a = e.target.closest ? e.target.closest("a.rep") : null; if (a) silencio(); });
   window.addEventListener("blur", function () { if (synth && synth.speaking && doc.hidden) silencio(); });
   function cerrar() {
     parar(); quitarMarca();
@@ -1151,11 +1154,12 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     li.appendChild(a); leg.appendChild(li);
   });
   cv.parentNode.insertBefore(leg, cv.nextSibling);
+  function place() { if (leg && cv.offsetHeight) leg.style.setProperty("--lt", (cv.offsetTop + cv.offsetHeight + 6) + "px"); }
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = cv.clientWidth || 320; H = Math.round(W * 300 / 320);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    if (leg) leg.style.setProperty("--lt", (cv.offsetTop + cv.offsetHeight + 6) + "px");
+    place();
   }
   var yaw = 0, pitch = 0.5, ty = 0, tp = 0.5, hov = -1, hb = -1, t0 = null, vis = true, raf = 0, hit = [], bhit = [];
   function spring(t) { return t <= 0 ? 0 : 1 - Math.exp(-6 * t) * (Math.cos(10 * t) + 0.6 * Math.sin(10 * t)); }
@@ -1295,7 +1299,9 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     if (hb >= 0) go(books[hb].card);
     else if (hov >= 0) { var s = doc.getElementById("p" + (hov + 1)); if (s) s.scrollIntoView({ behavior: smooth, block: "start" }); }
   }
-  size(); root.classList.add("c3d");
+  size(); root.classList.add("c3d"); place();
+  window.addEventListener("load", place);
+  if (window.ResizeObserver) new ResizeObserver(place).observe(cv);
   [].forEach.call(leg.querySelectorAll("a"), function (a, i) {
     a.addEventListener("mouseenter", function () { hb = -1; setHov(i); if (red) draw(0); });
     a.addEventListener("mouseleave", function () { setHov(-1); if (red) draw(0); });
