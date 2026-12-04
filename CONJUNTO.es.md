@@ -8,7 +8,7 @@ Catorce servicios y herramientas digitales de una biblioteca universitaria. Cada
 
 ## Qué integra
 
-- **Pilar 1 · Experiencia al usuario:** 4 servicios para acceder a recursos y aprender.
+- **Pilar 1 · Experiencia de usuario:** 4 servicios para acceder a recursos y aprender.
 - **Pilar 2 · Gestión institucional:** 8 tableros y solicitudes.
 - **Pilar 3 · Academia:** 2 apoyos a colecciones e investigación.
 
