@@ -247,6 +247,7 @@ html.anim .guia:not([hidden]){animation:guiaIn .35s ease both}
 .guia button.pr{background:var(--verde);border-color:var(--verde);color:#1d2b0b;font-weight:600}
 .guia button[aria-pressed=true]{background:var(--verde-m);color:#1d2b0b;border-color:var(--verde-m)}
 .guia .gs{margin-left:auto}
+
 .tarjeta.guia-on{outline:3px solid var(--verde);outline-offset:4px;box-shadow:0 0 0 10px rgba(127,181,54,.2);transition:box-shadow .3s ease}
 .guia-hl{outline:3px solid var(--verde);outline-offset:4px;border-radius:12px}
 .tarjeta,.intro,.pills,.ctl{scroll-margin-top:4.2rem}
@@ -375,6 +376,21 @@ body{font-size:1rem;line-height:1.6}
   .guia .gb{gap:.45rem}
   .guia .gx{max-height:9rem}
 }
+/* guia en movil: tarjeta compacta, con desplazamiento propio y sin tapar el contenido */
+@media (max-width:36rem){
+  .guia{left:.5rem;right:.5rem;width:auto;transform:none;bottom:max(.5rem,env(safe-area-inset-bottom));padding:.55rem .8rem .7rem;max-height:44vh;overflow-y:auto;overscroll-behavior:contain;border-radius:14px}
+  html.anim .guia:not([hidden]){animation:guiaInM .3s ease both}
+  .guia .gp{margin-bottom:.45rem}
+  .guia .gk{font-size:.68rem}
+  .guia .gt{font-size:.95rem;margin:.1rem 0 .25rem}
+  .guia .gx{font-size:.84rem;line-height:1.4;max-height:none;overflow:visible}
+  .guia .gl{margin-top:.45rem;gap:.35rem}
+  .guia .gb{margin-top:.5rem;gap:.35rem;flex-wrap:wrap}
+  .guia .gb button{flex:1 1 auto;padding:.4rem .6rem;font-size:.78rem;min-height:44px;white-space:nowrap}
+  .guia .gs{margin-left:0}
+  html.guia-abierta body{padding-bottom:46vh}
+}
+@keyframes guiaInM{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .pc-n{display:none}
 .pc-l{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}
 .pc-l span{font-size:.8rem;line-height:1.2;padding:.28rem .65rem;border-radius:999px;background:var(--verde-f);border:1px solid var(--verde-m);color:var(--verde-t)}
@@ -941,7 +957,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
   NAR.forEach(function (n, i) { pasos.push({ k: "Iniciativa " + n.n + " de " + NAR.length, t: n.t, s: n.s, card: i, u: n.u, r: n.r }); });
   pasos.push({ k: "Experiencias", t: "ApropIA y las demás experiencias", s: "ApropIA, con 818 inscritos, es la segunda experiencia con más inscritos de las 13 que tienen. Recuento declarado por el equipo, sin verificar.", sel: "#experiencias" });
   pasos.push({ k: "Cierre", t: "Qué sigue", s: "", sel: "#ctl", fin: true });
-  (function () { var ix = -1; pasos.forEach(function (p, i) { if (p.card === 0) ix = i; }); if (ix < 0) return; var o = pasos[ix]; pasos.splice(ix, 1, { k: o.k, t: "Experiencias de aprendizaje: el complemento de la alfabetización", s: "En una biblioteca universitaria se realizan procesos de alfabetización informacional: enseñar a buscar, evaluar y citar la información. Cuando quedan dudas, o cuando la persona estudia en modalidad virtual, hace falta un complemento que esté disponible siempre. Las experiencias de aprendizaje cumplen ese papel: son cursos y talleres en línea, y aquí ves cuántas personas se han inscrito en cada uno.", card: 0 }, { k: o.k, t: "ApropIA", s: "Entre todas se destaca ApropIA: un curso introductorio y práctico sobre el uso responsable de la inteligencia artificial en la vida universitaria, con 5 lecciones, 9 misiones y 5 horas anunciadas. Tiene 818 inscritos: es la segunda experiencia con más inscritos y suma el 21 % del total.", sel: "#ini-01 .apf", u: o.u, r: o.r }); })();
+  (function () { var ix = -1; pasos.forEach(function (p, i) { if (p.card === 0) ix = i; }); if (ix < 0) return; var o = pasos[ix]; pasos.splice(ix, 1, { k: o.k, t: "Experiencias de aprendizaje: el complemento de la alfabetización", s: "En una biblioteca universitaria se realizan procesos de alfabetización informacional: enseñar a buscar, evaluar y citar la información. Cuando quedan dudas, o cuando la persona estudia en modalidad virtual, hace falta un complemento que esté disponible siempre. Las experiencias de aprendizaje cumplen ese papel: son cursos y talleres en línea, y aquí ves cuántas inscripciones tiene cada uno: 3.571 en total, en 13 experiencias. Son inscripciones, no personas distintas, y es un recuento del equipo sin verificar en la plataforma.", card: 0 }, { k: o.k, t: "ApropIA", s: "Entre todas se destaca ApropIA: un curso introductorio y práctico sobre el uso responsable de la inteligencia artificial en la vida universitaria, con 5 lecciones, 9 misiones y 5 horas anunciadas. Tiene 818 inscritos: es la segunda con más inscritos y suma el 23 % del total. Se destaca por ser el curso sobre inteligencia artificial, no por ser la primera en inscritos.", sel: "#ini-01 .apf", u: o.u, r: o.r }); })();
   pasos = pasos.filter(function (p) { return p.sel !== ".pills" && p.sel !== "#experiencias"; });
   pasos.splice(2, 0, { k: "Pilar 1", t: "Experiencia de usuario: lo de siempre, ahora en digital", s: "En una biblioteca siempre se ha orientado a quien llega: enseñar a buscar y a citar, indicar el recurso adecuado y resolver dudas. Las cuatro iniciativas de este pilar toman esa tarea y la llevan a lo digital: las experiencias de aprendizaje complementan el servicio de alfabetización informacional y están disponibles a cualquier hora; BiblioClick organiza los recursos por facultad; Intellectus enseña a buscar con asistentes de IA; y Librín, en proyección, responderá sobre los servicios.", sel: "#aa" });
   pasos.forEach(function (p) { if (/^(Iniciativa|Initiative) /.test(p.k)) p.k = p.k.split(" ")[0]; });
@@ -963,7 +979,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     if (p.fin) {
       p.s = cont.operacion + " en operación, " + cont.desarrollo + " en desarrollo y " + cont.verificar + " por documentar. Todas tienen pendientes. Usa los filtros para explorar.";
     }
-    if (objetivo) objetivo.scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "start" });
+    if (objetivo) objetivo.scrollIntoView({ behavior: (reducido || window.innerWidth < 800) ? "instant" : "smooth", block: "start" });
     panel.querySelector(".gk").textContent = "Paso " + (paso + 1) + " de " + pasos.length + " · " + p.k;
     panel.querySelector(".gt").textContent = p.t;
     panel.querySelector(".gx").textContent = p.s;

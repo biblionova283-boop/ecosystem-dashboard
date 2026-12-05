@@ -247,6 +247,7 @@ html.anim .guia:not([hidden]){animation:guiaIn .35s ease both}
 .guia button.pr{background:var(--verde);border-color:var(--verde);color:#1d2b0b;font-weight:600}
 .guia button[aria-pressed=true]{background:var(--verde-m);color:#1d2b0b;border-color:var(--verde-m)}
 .guia .gs{margin-left:auto}
+
 .tarjeta.guia-on{outline:3px solid var(--verde);outline-offset:4px;box-shadow:0 0 0 10px rgba(127,181,54,.2);transition:box-shadow .3s ease}
 .guia-hl{outline:3px solid var(--verde);outline-offset:4px;border-radius:12px}
 .tarjeta,.intro,.pills,.ctl{scroll-margin-top:4.2rem}
@@ -375,6 +376,21 @@ body{font-size:1rem;line-height:1.6}
   .guia .gb{gap:.45rem}
   .guia .gx{max-height:9rem}
 }
+/* guia en movil: tarjeta compacta, con desplazamiento propio y sin tapar el contenido */
+@media (max-width:36rem){
+  .guia{left:.5rem;right:.5rem;width:auto;transform:none;bottom:max(.5rem,env(safe-area-inset-bottom));padding:.55rem .8rem .7rem;max-height:44vh;overflow-y:auto;overscroll-behavior:contain;border-radius:14px}
+  html.anim .guia:not([hidden]){animation:guiaInM .3s ease both}
+  .guia .gp{margin-bottom:.45rem}
+  .guia .gk{font-size:.68rem}
+  .guia .gt{font-size:.95rem;margin:.1rem 0 .25rem}
+  .guia .gx{font-size:.84rem;line-height:1.4;max-height:none;overflow:visible}
+  .guia .gl{margin-top:.45rem;gap:.35rem}
+  .guia .gb{margin-top:.5rem;gap:.35rem;flex-wrap:wrap}
+  .guia .gb button{flex:1 1 auto;padding:.4rem .6rem;font-size:.78rem;min-height:44px;white-space:nowrap}
+  .guia .gs{margin-left:0}
+  html.guia-abierta body{padding-bottom:46vh}
+}
+@keyframes guiaInM{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .pc-n{display:none}
 .pc-l{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}
 .pc-l span{font-size:.8rem;line-height:1.2;padding:.28rem .65rem;border-radius:999px;background:var(--verde-f);border:1px solid var(--verde-m);color:var(--verde-t)}
@@ -941,7 +957,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
   NAR.forEach(function (n, i) { pasos.push({ k: "Initiative " + n.n + " of " + NAR.length, t: n.t, s: n.s, card: i, u: n.u, r: n.r }); });
   pasos.push({ k: "Experiences", t: "ApropIA and the other experiences", s: "ApropIA, with 818 enrolments, is the second experience with the most enrolments of the 13 that have any. Count declared by the team, not checked.", sel: "#experiencias" });
   pasos.push({ k: "Wrap-up", t: "What comes next", s: "", sel: "#ctl", fin: true });
-  (function () { var ix = -1; pasos.forEach(function (p, i) { if (p.card === 0) ix = i; }); if (ix < 0) return; var o = pasos[ix]; pasos.splice(ix, 1, { k: o.k, t: "Learning experiences: the complement to information literacy", s: "In a university library, information-literacy processes are carried out: teaching how to search, evaluate and cite information. When doubts remain, or when a student studies online, a complement that is always available is needed. The learning experiences play that role: they are online courses and workshops, and here you can see how many people have enrolled in each one.", card: 0 }, { k: o.k, t: "ApropIA", s: "Among all of them, ApropIA stands out: an introductory, hands-on course on the responsible use of artificial intelligence in university life, with 5 lessons, 9 missions and 5 announced hours. It has 818 enrolments: the 2nd most enrolled experience, 21% of the total.", sel: "#ini-01 .apf", u: o.u, r: o.r }); })();
+  (function () { var ix = -1; pasos.forEach(function (p, i) { if (p.card === 0) ix = i; }); if (ix < 0) return; var o = pasos[ix]; pasos.splice(ix, 1, { k: o.k, t: "Learning experiences: the complement to information literacy", s: "In a university library, information-literacy processes are carried out: teaching how to search, evaluate and cite information. When doubts remain, or when a student studies online, a complement that is always available is needed. The learning experiences play that role: they are online courses and workshops, and here you can see how many enrolments each one has: 3,571 in total, across 13 experiences. These are enrolments, not distinct people, and the count comes from the team and has not been verified on the platform.", card: 0 }, { k: o.k, t: "ApropIA", s: "Among all of them, ApropIA stands out: an introductory, hands-on course on the responsible use of artificial intelligence in university life, with 5 lessons, 9 missions and 5 announced hours. It has 818 enrolments: the 2nd most enrolled experience, 23% of the total. It stands out because it is the course on artificial intelligence, not because it has the most enrolments.", sel: "#ini-01 .apf", u: o.u, r: o.r }); })();
   pasos = pasos.filter(function (p) { return p.sel !== ".pills" && p.sel !== "#experiencias"; });
   pasos.splice(2, 0, { k: "Pilar 1", t: "User experience: the classic service, now digital", s: "A library has always looked after whoever walks in: teaching how to search and cite, pointing to the right resource and answering questions. The four initiatives of this pillar take that task into the digital world: the learning experiences complement the information-literacy service and are available at any hour; BiblioClick organises the resources by faculty; Intellectus teaches how to search with AI assistants; and Librín, in planning, will answer about the services.", sel: "#aa" });
   pasos.forEach(function (p) { if (/^(Iniciativa|Initiative) /.test(p.k)) p.k = p.k.split(" ")[0]; });
@@ -963,7 +979,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     if (p.fin) {
       p.s = cont.operacion + " in operation, " + cont.desarrollo + " in development and " + cont.verificar + " to document. All of them have pending items. Use the filters to explore.";
     }
-    if (objetivo) objetivo.scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "start" });
+    if (objetivo) objetivo.scrollIntoView({ behavior: (reducido || window.innerWidth < 800) ? "instant" : "smooth", block: "start" });
     panel.querySelector(".gk").textContent = "Step " + (paso + 1) + " of " + pasos.length + " · " + p.k;
     panel.querySelector(".gt").textContent = p.t;
     panel.querySelector(".gx").textContent = p.s;
