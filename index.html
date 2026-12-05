@@ -1035,9 +1035,10 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     programar(p.s);
   }
   function siguiente() { if (paso >= pasos.length - 1) cerrar(); else ir(paso + 1); }
+  var tokVoz = 0;
   function programar(texto) {
-    var hecho = false;
-    function luego() { if (hecho) return; hecho = true; if (auto && panel && !panel.hidden) { clearTimeout(tm); tm = setTimeout(siguiente, 900); } }
+    var hecho = false, mio = ++tokVoz;
+    function luego() { if (hecho || mio !== tokVoz) return; hecho = true; if (auto && panel && !panel.hidden) { clearTimeout(tm); tm = setTimeout(siguiente, 900); } }
     if (voz && synth) {
       try { localStorage.setItem("bn-voz", "board" + Date.now()); } catch (x) {}
       var u = new SpeechSynthesisUtterance(texto);
