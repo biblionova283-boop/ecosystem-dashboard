@@ -4,12 +4,12 @@
 
 # What this set is
 
-Fourteen digital services and tools of a university library. Each one answers a concrete need of users, of management or of academia.
+Thirteen digital services and tools of a university library. Each one answers a concrete need of users, of management or of academia.
 
 ## What it brings together
 
 - **Pillar 1 · User experience:** 4 services to reach resources and to learn.
-- **Pillar 2 · Institutional management:** 8 dashboards and requests.
+- **Pillar 2 · Institutional management:** 7 dashboards and requests.
 - **Pillar 3 · Academia:** 2 supports for collections and research.
 
 ## Why they were created
@@ -18,7 +18,7 @@ According to their own registry, they were developed with technology resources a
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
-## The 14 initiatives
+## The 13 initiatives
 
 | No. | Initiative | Pillar | State |
 | --- | --- | --- | --- |
@@ -28,14 +28,13 @@ According to their own registry, they were developed with technology resources a
 | 04 | Librín | 1 | ○ To document |
 | 05 | Tablero SROI | 2 | ● In operation |
 | 06 | Tablero estadístico | 2 | ◐ In development |
-| 07 | Tablero de adquisiciones | 2 | ◐ In development |
-| 08 | Catalog-IA | 2 | ◐ In development |
-| 09 | Solicitudes de reserva de espacios | 2 | ● In operation |
-| 10 | Solicitudes de marketing | 2 | ● In operation |
-| 11 | Solicitudes de acreditación | 2 | ○ To document |
-| 12 | Solicitudes de formación de usuarios | 2 | ◐ In development |
-| 13 | Colecciones con Sentido | 3 | ● In operation |
-| 14 | CINAR | 3 | ◐ In development |
+| 07 | Catalog-IA | 2 | ◐ In development |
+| 08 | Solicitudes de reserva de espacios | 2 | ● In operation |
+| 09 | Solicitudes de marketing | 2 | ● In operation |
+| 10 | Solicitudes de acreditación | 2 | ○ To document |
+| 11 | Solicitudes de formación de usuarios | 2 | ◐ In development |
+| 12 | Colecciones con Sentido | 3 | ● In operation |
+| 13 | CINAR | 3 | ◐ In development |
 
 ## How each one is documented
 
