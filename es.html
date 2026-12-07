@@ -133,7 +133,7 @@ main[data-lente="vs"] .fr:not(.vs),main[data-lente="dc"] .fr:not(.dc),main[data-
 .portada .cont{position:relative}
 .eco{position:absolute;right:1.2rem;top:.2rem;width:min(21rem,36%);height:auto;overflow:visible}
 .eco text{font:600 10px var(--sans);fill:var(--verde-t);text-anchor:middle}
-.eco .ev{fill:#1d2b0b;font-size:8.5px}
+.eco .ev{fill:#1d2b0b;font-size:7.4px;font-weight:700}
 .eco .pn2{font-size:11px;fill:var(--verde-t);font-weight:700}
 .eco .nd{fill:var(--verde-f);stroke:var(--verde-t);stroke-width:2}
 .eco .core{fill:var(--verde)}
@@ -509,7 +509,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
       <line class="lin" style="--k:1" pathLength="1" x1="92" y1="168" x2="141" y2="144"></line>
       <line class="lin" style="--k:2" pathLength="1" x1="228" y1="168" x2="179" y2="144"></line>
       <circle class="halo" cx="160" cy="128" r="30"></circle>
-      <circle class="core" style="--k:4" cx="160" cy="128" r="27"></circle><text class="ev" x="160" y="131">Evidencia</text>
+      <circle class="core" style="--k:4" cx="160" cy="128" r="27"></circle><text class="ev" x="160" y="131">BiblioNova</text>
       <circle class="nd" style="--k:1" cx="160" cy="40" r="21"></circle><text class="pn2" x="160" y="44">2</text><text x="160" y="12">Gestión institucional</text>
       <circle class="nd" style="--k:2" cx="76" cy="182" r="21"></circle><text class="pn2" x="76" y="186">1</text><text x="76" y="226">Experiencia</text><text x="76" y="240">al usuario</text>
       <circle class="nd" style="--k:3" cx="244" cy="182" r="21"></circle><text class="pn2" x="244" y="186">3</text><text x="244" y="226">Academia</text>
@@ -1255,7 +1255,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
   var txt = [].filter.call(doc.querySelectorAll(".eco text"), function (t) { return !t.getAttribute("class"); }).map(function (t) { return t.textContent; });
   var ev = doc.querySelector(".eco .ev");
   var LAB = [txt[1] + " " + txt[2], txt[0], txt[3]];
-  var EVL = ev ? ev.textContent : "";
+  var EVL = "BiblioNova", spin = 0, tyS = 0, tPrev = 0, spd = 0;
   var PIL = [
     { n: 4, x: -1.45, z: 0.85, c: [127, 181, 54] },
     { n: 8, x: 0, z: -1.25, c: [77, 122, 23] },
@@ -1319,8 +1319,11 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
   function draw(now) {
     if (t0 === null) t0 = now;
     var t = red ? 99 : (now - t0) / 1000;
-    var auto = red ? 0.18 : Math.sin(t * 0.25) * 0.4;
-    yaw += (auto + ty - yaw) * 0.08; pitch += (tp - pitch) * 0.08;
+    var dt = Math.min(0.1, Math.max(0, t - tPrev)); tPrev = t;
+    /* full turn: ~16 s per revolution; eases to a stop while a book or pillar is pointed at */
+    var want = red ? 0 : ((hb >= 0 || hov >= 0) ? 0 : 0.39);
+    spd += (want - spd) * 0.06; spin += spd * dt;
+    tyS += (ty - tyS) * 0.08; yaw = (red ? 0.18 : spin) + tyS; pitch += (tp - pitch) * 0.08;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     var cy0 = -0.9, a;
     /* ground ring and the data motes travelling on it */
@@ -1392,9 +1395,17 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
       ctx.globalAlpha = grow; ctx.strokeStyle = "rgba(77,122,23,.55)"; ctx.lineWidth = 1.5;
       tops.forEach(function (q) { if (!q) return; ctx.beginPath(); ctx.moveTo(ov.x, ov.y); ctx.lineTo(q.x, q.y - 3); ctx.stroke(); });
       var pu = red ? 1 : 1 + Math.sin(t * 2) * 0.12;
-      ctx.fillStyle = "rgba(127,181,54,.2)"; ctx.beginPath(); ctx.arc(ov.x, ov.y, W * 0.085 * pu, 0, 6.2832); ctx.fill();
-      ctx.fillStyle = "#7FB536"; ctx.beginPath(); ctx.arc(ov.x, ov.y, W * 0.058, 0, 6.2832); ctx.fill();
-      ctx.fillStyle = "#1d2b0b"; ctx.font = "600 " + Math.max(11, Math.round(W * 0.03)) + "px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(EVL, ov.x, ov.y);
+      var rr = W * 0.092;
+      ctx.fillStyle = "rgba(127,181,54,.18)"; ctx.beginPath(); ctx.arc(ov.x, ov.y, rr * 1.38 * pu, 0, 6.2832); ctx.fill();
+      var gr = ctx.createRadialGradient(ov.x - rr * 0.3, ov.y - rr * 0.35, rr * 0.1, ov.x, ov.y, rr);
+      gr.addColorStop(0, "#ffffff"); gr.addColorStop(1, "#e6f2d3");
+      ctx.shadowColor = "rgba(29,43,11,.28)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(ov.x, ov.y, rr, 0, 6.2832); ctx.fill();
+      ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      ctx.strokeStyle = "#7FB536"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(ov.x, ov.y, rr, 0, 6.2832); ctx.stroke();
+      var fz = Math.max(12, Math.round(W * 0.046)); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "600 " + fz + "px Georgia,'Times New Roman',serif"; ctx.fillStyle = "#1d2b0b"; ctx.fillText("Biblio", ov.x, ov.y - fz * 0.52);
+      ctx.font = "700 " + fz + "px Georgia,'Times New Roman',serif"; ctx.fillStyle = "#4D7A17"; ctx.fillText("Nova", ov.x, ov.y + fz * 0.52);
       ctx.globalAlpha = 1;
     }
     /* number badges and fixed legend */
