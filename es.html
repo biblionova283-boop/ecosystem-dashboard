@@ -32,14 +32,6 @@ body{margin:0;font:400 .92rem/1.55 var(--sans);color:var(--tinta);background:var
 .portada h1 em{font-style:normal;color:var(--verde)}
 .portada p.sub b{color:var(--tinta);font-weight:700}
 .portada p.sub{margin:1rem 0 0;max-width:40em;color:var(--suave);font-size:1rem}
-.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 0;padding:0;list-style:none}
-.pills li{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .9rem;border-radius:999px;background:var(--verde-f);border:1px solid var(--verde-m);color:var(--verde-t);font-size:.82rem;font-weight:600}
-.pills b{font-weight:700}
-.metodo{margin:1.6rem 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem}
-.metodo li{border:1px solid var(--linea);border-radius:16px;padding:.9rem 1rem;background:#fff}
-.metodo b{display:block;font-size:.92rem;color:var(--tinta)}
-.metodo span{display:block;margin-top:.2rem;font-size:.8rem;color:var(--suave)}
-.metodo .k{font:600 .68rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--verde-t);margin-bottom:.35rem}
 /* indicadores, filtros y lente */
 .conteo-est{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:0;font-size:.88rem;color:var(--suave)}
 .conteo-est b{color:var(--tinta);font-size:1.1rem}
@@ -59,7 +51,6 @@ section.pilar{margin:2.4rem 0}
 section.pilar[hidden]{display:none}
 .pil-cab{position:relative;display:flex;gap:.9rem;align-items:center;padding-bottom:.8rem}
 .pil-cab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--verde);transform-origin:left;transition:transform .9s ease .2s}
-.k.leer{margin:1.1rem 0 .45rem}
 .pn{flex:none;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:12px;background:var(--verde);color:#1d2b0b;font-weight:700;font-size:.95rem}
 .pil-cab h2{margin:0;font:700 clamp(1.25rem,3vw,1.7rem)/1.15 var(--sans)}
 .pil-cab p{margin:.15rem 0 0;color:var(--suave);font-size:.9rem}
@@ -128,7 +119,6 @@ section.pilar[hidden]{display:none}
 .fr.pv .tg::before{content:"\25CC"}
 .fr.pv .tg{border:1px dashed var(--suave);color:var(--suave);background:#fff}
 .fr.pv{color:var(--tinta)}
-main[data-lente="vs"] .fr:not(.vs),main[data-lente="dc"] .fr:not(.dc),main[data-lente="pv"] .fr:not(.pv){opacity:.22}
 /* ambiente: movimiento que representa el proyecto (solo con JS y sin reducir movimiento) */
 .portada .cont{position:relative}
 .eco{position:absolute;right:1.2rem;top:.2rem;width:min(21rem,36%);height:auto;overflow:visible}
@@ -141,7 +131,7 @@ main[data-lente="vs"] .fr:not(.vs),main[data-lente="dc"] .fr:not(.dc),main[data-
 .eco .orb{fill:none;stroke:var(--verde);stroke-width:1.5;stroke-dasharray:3 7;opacity:.7}
 .eco .halo{fill:var(--verde);opacity:.16}
 .eco .bub{fill:var(--verde-m)}
-@media (min-width:50rem){.portada .ojo,.portada h1,.portada .sub,.pills{max-width:60%}}
+@media (min-width:50rem){.portada .ojo,.portada h1,.portada .sub{max-width:60%}}
 .eco3d{display:none;position:absolute;right:1.2rem;top:.2rem;width:min(22rem,38%);aspect-ratio:320/300}
 html.c3d .eco3d{display:block}html.c3d .eco{display:none}
 @media (max-width:50rem){.eco{position:static;display:block;width:15rem;margin:1.2rem 0 0}.eco3d{position:static;width:min(19rem,100%);margin:.8rem 0 1.5rem}}
@@ -157,10 +147,10 @@ html.anim .resumen .pc{animation:subir .6s ease backwards}html.anim .resumen .pc
 .barra-s{position:sticky}.barra-s .prog{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--verde);transform:scaleX(0);transform-origin:left;pointer-events:none}
 .barra-s a[aria-current=true]{border-color:var(--verde)}
 .tarjeta.flash{outline:3px solid var(--verde);outline-offset:5px;border-radius:18px}
-.portada #guia-i{margin:1.1rem 0 0}.portada .leer{margin-top:1.4rem}
+.portada #guia-i{margin:1.1rem 0 0}
 @media (max-width:50rem){.resumen{grid-template-columns:1fr}}
 @media print{.resumen,.prog{display:none}}
-.leer-b{display:none}.fr .tg{display:none}.leer-b .pills{max-width:none}.leer-b .k.leer{margin-top:0}
+.fr .tg{display:none}
 @media (min-width:50rem){.portada .cont{min-height:21.5rem}}
 .expc>summary{border-color:var(--verde,#7FB536)}
 .expc-h{margin:0 0 .5rem;font-weight:700;color:var(--verde-t,#4D7A17);font-size:.88rem}
@@ -202,8 +192,6 @@ html.anim .eco .halo{transform-box:fill-box;transform-origin:center;animation:pu
 html.anim .eco .orb{transform-box:fill-box;transform-origin:center;animation:gira 90s linear infinite}
 html.anim .eco .bub{animation:flota 5s ease-in-out infinite alternate;animation-delay:calc(var(--k)*-1.3s)}
 html.anim .portada h1 em{background:linear-gradient(90deg,#7FB536,#4D7A17,#7FB536);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 7s linear infinite}
-html.anim .mix .mixr:nth-of-type(1){--r:0}html.anim .mix .mixr:nth-of-type(2){--r:1}html.anim .mix .mixr:nth-of-type(3){--r:2}html.anim .mix .mixr:nth-of-type(4){--r:3}
-html.anim .metodo li,html.anim .pills li,html.anim .intro>div{animation:subir .6s ease backwards;animation-delay:calc(var(--k,0)*110ms + .5s)}
 html.anim .pil-cab:not(.in)::after{transform:scaleX(0)}
 html.anim .tarjeta:not(.in) .ae{opacity:0}
 html.anim .tarjeta.in .ae{animation:pop .42s ease backwards;animation-delay:calc(var(--k,0)*55ms + .2s)}
@@ -213,15 +201,6 @@ html.anim .tarjeta.in .fr.ae,html.anim .tarjeta.in .lec li.ae,html.anim .tarjeta
 .porq dt{font:600 .62rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--verde-t);margin-bottom:.1rem}
 .porq dd{margin:0;font-size:.84rem;color:var(--tinta);line-height:1.45}
 .porq dd.pd{color:var(--suave);font-style:italic}
-.intro{margin:1.6rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem}
-.intro>div{border:1px solid var(--linea);border-radius:16px;padding:1rem 1.1rem;background:#fff}
-.intro .k{margin:0 0 .3rem;font:600 .68rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--verde-t)}
-.intro h2{margin:0 0 .4rem;font:700 1.05rem/1.25 var(--sans)}
-.intro p{margin:0;font-size:.86rem;color:var(--suave)}
-.intro ul{margin:.5rem 0 0;padding:0;list-style:none;display:grid;gap:.3rem;font-size:.86rem}
-.intro li{display:flex;gap:.5rem;align-items:baseline}
-.intro li b{flex:none;display:grid;place-items:center;min-width:1.7rem;height:1.5rem;border-radius:8px;background:var(--verde);color:#1d2b0b;font-size:.78rem}
-.metodo-t{margin:1.8rem 0 0}
 .guia-b{display:inline-flex;align-items:center;gap:.5rem;margin:1.1rem 0 0;padding:.6rem 1.15rem;border:0;border-radius:999px;background:var(--verde);color:#1d2b0b;font:600 .92rem/1 var(--sans);cursor:pointer;box-shadow:0 6px 18px rgba(127,181,54,.35);transition:transform .2s ease,box-shadow .2s ease}
 .guia-b:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(127,181,54,.45)}
 .guia-b:focus-visible,.guia button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px var(--verde-t)}
@@ -250,7 +229,7 @@ html.anim .guia:not([hidden]){animation:guiaIn .35s ease both}
 
 .tarjeta.guia-on{outline:3px solid var(--verde);outline-offset:4px;box-shadow:0 0 0 10px rgba(127,181,54,.2);transition:box-shadow .3s ease}
 .guia-hl{outline:3px solid var(--verde);outline-offset:4px;border-radius:12px}
-.tarjeta,.intro,.pills,.ctl{scroll-margin-top:4.2rem}
+.tarjeta,.ctl{scroll-margin-top:4.2rem}
 html.guia-abierta body{padding-bottom:11rem}
 .ficha{align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;font:600 .8rem/1 var(--sans);color:#1d2b0b;background:var(--verde);padding:.5rem .95rem;border-radius:999px;text-decoration:none;transition:transform .2s ease,background .2s ease}
 .ficha:hover{background:var(--verde-m);transform:translateY(-1px)}
@@ -310,30 +289,14 @@ html.anim .aa.in .aa-live i{animation:latido 1.8s ease-in-out infinite}
 .bt i.g2{background:var(--verde)}.bt i.g3{background:#9ccb5f}.bt i.g4{background:#6b9d2a}.bt i.g5{background:#b8dc86}
 .bn{font-size:.95rem;color:var(--verde-t);min-width:1.2rem;text-align:right}
 html.anim .tarjeta:not(.in) .bt i{transform:scaleX(0)}
-.mix{margin:1.6rem 0 .4rem;padding:1.1rem 1.2rem 1rem;border:1px solid var(--linea);border-radius:18px;background:linear-gradient(180deg,var(--verde-f),#fff 70%);display:grid;gap:.7rem}
-.mix-t{margin:0;font:700 1.15rem/1.2 var(--sans)}
-.mix-s{margin:0;font-size:.85rem;color:var(--suave);max-width:46em}
-@media (max-width:36rem){.mixn,.mixn *{text-align:left}.mixn{align-items:flex-start!important}.mix-t,.mix-s{text-align:left}}
+.leer-c{margin:1.6rem 0 .4rem;padding:1.1rem 1.2rem 1rem;border:1px solid var(--linea);border-radius:18px;background:linear-gradient(180deg,var(--verde-f),#fff 70%);display:grid;gap:.7rem}
+.leer-t{margin:0;font:700 1.15rem/1.2 var(--sans)}
+.leer-l{margin:0;padding:0;list-style:none;display:grid;gap:.45rem;font-size:.9rem}
+.leer-l b{color:var(--verde-t)}
+.leer-s{margin:0;font-size:.85rem;color:var(--suave);max-width:46em}
 @media (min-width:36rem){.rejilla{grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr))}}
-@media (min-width:64rem){.cont{max-width:76rem}.tarjeta{padding:1.1rem 1.15rem 1.15rem}.mix{padding:1.2rem 1.4rem}}
-@media (max-width:36rem){.barra-s .cont>a:not(.lang):not(.btn-g):not(.brand){display:none}.mix{padding:.9rem}.mixn{flex-direction:column;align-items:flex-start;gap:.15rem}.mixp .pn{width:1.8rem;height:1.8rem;font-size:.72rem}.mixpt small{font-size:.7rem}.cifras{gap:.3rem 1rem}button,.ficha{min-height:2.4rem}.pil-cab{align-items:flex-start;gap:.7rem}.rejilla{gap:.8rem}.cont{padding:0 .9rem}}
-.mixp{display:flex;align-items:center;gap:.65rem}.mixp .pn{flex:none}.mixpt{display:block;font-weight:700;font-size:.9rem}.mixpt small{display:block;font-weight:400;color:var(--suave);font-size:.74rem;margin-top:.1rem}.pn.pn-p2{background:var(--verde-t);color:#fff}.pn.pn-p3{background:var(--carbon,#444);color:#fff}.mixr:has(.pn-p1) .seg.vs,.mixr .mixp{}
-.mixn{align-items:center;margin:0 0 .25rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;font-size:.8rem}
-.mixn span{color:var(--suave)}
-.mixb{display:flex;height:1.1rem;border-radius:99px;overflow:hidden;background:#fff;border:1px solid var(--verde-m)}
-.seg{display:block;height:100%;width:var(--w);transform-origin:left}
-.seg.vs{background:var(--verde-t)}
-.seg.dc{background:linear-gradient(90deg,var(--verde-t) 50%,var(--verde-m) 50%)}
-.seg.pv{background:repeating-linear-gradient(45deg,#fff 0 4px,var(--verde-m) 4px 8px)}
-html.anim .mix .seg{animation:crece 1s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--r,0)*.12s + .3s)}
-@keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.mixl-w{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.2rem}
-.mixl{font:600 .78rem/1 var(--sans);display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .85rem;border-radius:99px;border:1px solid var(--verde-t);background:#fff;color:var(--verde-t);cursor:pointer;transition:background .2s,transform .2s}
-.mixl:hover{background:var(--verde-f);transform:translateY(-1px)}
-.mixl:focus-visible{outline:3px solid #0b4fa8;outline-offset:3px}
-.sw{width:.8rem;height:.8rem;border-radius:50%;border:2px solid var(--verde-t)}
-.sw.vs{background:var(--verde-t)}.sw.dc{background:linear-gradient(90deg,var(--verde-t) 50%,#fff 50%)}.sw.pv{border-style:dashed;border-color:var(--suave);background:#fff}
-@media print{.mixl-w{display:none}}
+@media (min-width:64rem){.cont{max-width:76rem}.tarjeta{padding:1.1rem 1.15rem 1.15rem}.leer-c{padding:1.2rem 1.4rem}}
+@media (max-width:36rem){.barra-s .cont>a:not(.lang):not(.btn-g):not(.brand){display:none}.leer-c{padding:.9rem}.cifras{gap:.3rem 1rem}button,.ficha{min-height:2.4rem}.pil-cab{align-items:flex-start;gap:.7rem}.rejilla{gap:.8rem}.cont{padding:0 .9rem}}
 .barra-s .lang{font-size:.78rem;font-weight:600;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.15rem .7rem}
 .barra-s .lang:hover{background:var(--verde);color:#1d2b0b;border-color:var(--verde)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -353,9 +316,6 @@ html.anim .mix .seg{animation:crece 1s cubic-bezier(.2,.8,.2,1) backwards;animat
 .mas[open]>summary{margin-bottom:.7rem}
 .mas-c{display:grid;gap:.6rem}
 html.anim .mas[open] .mas-c{animation:subir .35s ease both}
-.intro-ext{margin:1.2rem 0 0}
-.intro-ext>summary{cursor:pointer;font:600 .85rem/1.3 var(--sans);color:var(--verde-t)}
-.intro-ext>summary:focus-visible{outline:3px solid #0b4fa8;outline-offset:3px}
 /* pie */
 footer{background:var(--carbon);color:#e6e8ea;padding:1.3rem 0;font-size:.8rem;margin-top:2.5rem}
 footer p{margin:0 0 .35rem;max-width:64em}
@@ -371,7 +331,7 @@ body{font-size:1rem;line-height:1.6}
 .barra-s a[href^="#p"]{padding:.4rem 0}
 @media (max-width:50rem){
   html{scroll-padding-top:7rem}
-  .tarjeta,.intro,.pills,.ctl{scroll-margin-top:7rem}
+  .tarjeta,.ctl{scroll-margin-top:7rem}
   .barra-s .cont{gap:.35rem .5rem;padding-top:.5rem;padding-bottom:.5rem}
   .barra-s .cont>a[href^="#p"]{display:flex!important;order:9;flex:1 1 6.5rem;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:.25rem .4rem;font-size:.76rem;line-height:1.15;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:rgba(255,255,255,.06)}
   .barra-s .cont>a[href^="#p"][aria-current=true]{background:var(--verde);color:#1d2b0b;border-color:var(--verde)}
@@ -408,7 +368,7 @@ body{font-size:1rem;line-height:1.6}
 .pc-l span{font-size:.8rem;line-height:1.2;padding:.28rem .65rem;border-radius:999px;background:var(--verde-f);border:1px solid var(--verde-m);color:var(--verde-t)}
 .pc-v{margin-top:.8rem}
 @media (min-width:50rem){
-  .portada .ojo,.pills,#guia-i{max-width:calc(100% - min(22rem,38%) - 1.5rem)}
+  .portada .ojo,#guia-i{max-width:calc(100% - min(22rem,38%) - 1.5rem)}
   .portada h1{max-width:min(17em,calc(100% - min(22rem,38%) - 1.5rem))}
   .portada p.sub{max-width:min(40em,calc(100% - min(22rem,38%) - 1.5rem))}
 }
@@ -470,11 +430,10 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
   .tarjeta{break-inside:avoid}
   section.pilar{break-before:page}
   section.pilar[hidden],.rejilla>li[hidden]{display:block}
-  main[data-lente] .fr{opacity:1!important}
   html.js .conteo-est{display:flex}
   .eco,.eco3d,html.c3d .eco3d{display:none}
   html.anim .portada h1 em{background:none;color:var(--verde-t);animation:none}
-  html.anim .tarjeta .ae,html.anim .metodo li,html.anim .pills li,html.anim .intro>div{opacity:1!important;animation:none!important}
+  html.anim .tarjeta .ae{opacity:1!important;animation:none!important}
   footer{background:#fff;color:#000;border-top:2px solid #000}
 }
 </style>
@@ -551,7 +510,7 @@ html.bv-on{overflow:hidden}
     <a class="pc pc-p2" href="#p2"><span class="pn" aria-hidden="true">2</span><h2>Gestión institucional</h2><p>Procesos y datos de la biblioteca resueltos con herramientas propias.</p><span class="pc-l"><span>Tablero SROI</span><span>Tablero estadístico</span><span>Automatización de solicitudes</span></span><span class="pc-n"><b>3</b> iniciativas</span><span class="pc-v">Ver iniciativas ↓</span></a>
     <a class="pc pc-p3" href="#p3"><span class="pn" aria-hidden="true">3</span><h2>Academia</h2><p>Apoyo a la investigación y a la construcción de colecciones con criterio.</p><span class="pc-l"><span>Colecciones con Sentido</span><span>CINAR</span></span><span class="pc-n"><b>2</b> iniciativas</span><span class="pc-v">Ver iniciativas ↓</span></a>
   </section>
-  <p class="conteo-est" aria-label="Estados registrados"><span><span aria-hidden="true">●</span> <b>5</b> en operación</span><span><span aria-hidden="true">◐</span> <b>3</b> en desarrollo</span><span><span aria-hidden="true">◇</span> <b>0</b> en proyección</span><span><span aria-hidden="true">○</span> <b>1</b> por documentar</span></p>
+  <p class="conteo-est" aria-label="Estados registrados"><span><span aria-hidden="true">●</span> <b>5</b> en operación</span><span><span aria-hidden="true">◐</span> <b>4</b> en desarrollo</span><span><span aria-hidden="true">◇</span> <b>0</b> en proyección</span></p>
   <p class="vz-n" id="corte-datos"><b>Fecha de corte de datos:</b> 7 dic 2026. Las cifras reportadas sin fecha se marcan «sin periodo informado».</p>
   <div class="ctl" id="ctl"></div>
   <p class="cuenta" id="cuenta" aria-live="polite"></p>
@@ -597,10 +556,10 @@ html.bv-on{overflow:hidden}
           </article>
         </li>
         <li>
-          <article class="tarjeta rv" id="ini-04" aria-labelledby="ini-04-t" data-estado="verificar">
-            <div class="fila"><span class="id">Experiencia de usuario</span><span class="estado verificar">Por documentar</span></div>
+          <article class="tarjeta rv" id="ini-04" aria-labelledby="ini-04-t" data-estado="desarrollo">
+            <div class="fila"><span class="id">Experiencia de usuario</span><span class="estado desarrollo">En desarrollo</span></div>
             <h3 id="ini-04-t">Librín</h3>
-            <p class="que">Mascota y asistente virtual de la biblioteca digital, en desarrollo. Reúne en un solo chat la conversación libre y los trámites guiados, y está previsto conectarlo con Koha, el sistema del catálogo de la biblioteca, para renovar préstamos, buscar un libro físico y dar información de la biblioteca.</p>
+            <p class="que">Mascota y asistente virtual de la biblioteca digital, en desarrollo. Reúne en un solo chat la conversación libre y los trámites guiados, y su desarrollo incluye conectarlo con Koha, el sistema del catálogo de la biblioteca, para renovar préstamos, buscar un libro físico y dar información de la biblioteca.</p>
             <p class="decl">Si pasa a producción: una sola puerta de entrada, menos idas al mostrador, respuestas fuera del horario de atención e información coherente.</p>
             
             
@@ -620,7 +579,7 @@ html.bv-on{overflow:hidden}
             <div class="fila"><span class="id">Gestión institucional</span><span class="estado operacion">En operación</span></div>
             <h3 id="ini-05-t">Tablero SROI</h3>
             <p class="que">Tablero de costos por recurso y año, pensado para estimar el retorno social de la inversión.</p>
-            <dl class="cifras"><div class=""><dd>7</dd><dt>años (2020–2026)</dt></div><div class=""><dd>97</dd><dt>proveedores mapeados, dato por confirmar</dt></div><div class=""><dd>147</dd><dt>recursos medidos, dato por confirmar</dt></div><div class="cero"><dd>0</dd><dt>cálculos de retorno vistos</dt></div></dl><p class="decl">Sin periodo informado. La celda de origen es ambigua («97 Proveedores mapeados 147 recursos medidos») y se muestra como está.</p>
+            <dl class="cifras"><div class=""><dd>7</dd><dt>años (2020–2026)</dt></div><div class=""><dd>97</dd><dt>proveedores mapeados, dato por confirmar</dt></div><div class=""><dd>147</dd><dt>recursos medidos, dato por confirmar</dt></div><div class="cero"><dd>0</dd><dt>cálculos de retorno informados</dt></div></dl><p class="decl">Sin periodo informado. La celda de origen es ambigua («97 Proveedores mapeados 147 recursos medidos») y se muestra como está.</p>
             
             
             <div class="bts"><a class="bt fi" href="https://docs.google.com/document/d/1ermUmBkErbYgd1n7f4aAujtP0gOY0asQ87sz7IHNSQE/preview" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Tablero SROI (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-sroi" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Tablero SROI (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a><a class="bt rep" href="https://biblionova283-boop.github.io/institutional-management/tablero-sroi/demo/?lang=es&v=1" target="_blank" rel="noopener noreferrer" aria-label="Réplica: Tablero SROI (se abre en otra pestaña)">Réplica <span aria-hidden="true">&#8599;</span></a></div>
@@ -631,7 +590,7 @@ html.bv-on{overflow:hidden}
             <div class="fila"><span class="id">Gestión institucional</span><span class="estado desarrollo">En desarrollo</span></div>
             <h3 id="ini-06-t">Tablero estadístico</h3>
             <p class="que">Tablero de indicadores de gestión de la biblioteca, en desarrollo.</p>
-            <dl class="cifras"><div class="cero"><dd>0</dd><dt>datos vistos</dt></div></dl><p class="decl">La medida prevista es el uso (usabilidad) de los programas académicos; todavía no hay cifra.</p>
+            <dl class="cifras"><div class="cero"><dd>0</dd><dt>datos informados</dt></div></dl><p class="decl">La medida prevista es el uso (usabilidad) de los programas académicos; todavía no hay cifra.</p>
             
             
             <div class="bts"><a class="bt fi" href="https://docs.google.com/document/d/1dvLPDKAXFa2QtiAAPDDS8837NDslTGvQ8XGObuftu2A/preview" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Tablero estadístico (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-estadistico" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Tablero estadístico (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
@@ -643,7 +602,7 @@ html.bv-on{overflow:hidden}
             <h3 id="ini-07-t">Automatización de solicitudes</h3>
             <p class="que">Una sola iniciativa para canalizar las solicitudes a la biblioteca con formularios y flujos automáticos: reserva de espacios, marketing, acreditación y formación de usuarios, cada una con su propio estado.</p>
             <dl class="cifras"><div class=""><dd>10.255</dd><dt>solicitudes de reserva (sin periodo informado)</dt></div><div class=""><dd>74</dd><dt>solicitudes de marketing (sin periodo informado)</dt></div><div class=""><dd>15</dd><dt>solicitudes de acreditación, de 3 programas (sin periodo informado)</dt></div><div class=""><dd>4</dd><dt>tipos de solicitud</dt></div></dl>
-            <ul class="comps" aria-label="Componentes y su estado"><li><span class="cn">Reserva de espacios</span><span class="estado operacion">En operación</span><span class="cd">10.255 solicitudes recibidas, sin periodo informado; usuarios alcanzados: sin dato.</span></li><li><span class="cn">Marketing</span><span class="estado operacion">En operación</span><span class="cd">74 solicitudes recibidas y 9 usuarios alcanzados, sin periodo informado.</span></li><li><span class="cn">Acreditación</span><span class="estado verificar">Por documentar</span><span class="cd">15 solicitudes recibidas de 3 programas, sin periodo informado. No se demuestra que sea un flujo automatizado.</span></li><li><span class="cn">Formación de usuarios</span><span class="estado desarrollo">En desarrollo</span><span class="cd">Sin datos de solicitudes ni de usuarios; sin formulario confirmado.</span></li></ul>
+            <ul class="comps" aria-label="Componentes y su estado"><li><span class="cn">Reserva de espacios</span><span class="estado operacion">En operación</span><span class="cd">10.255 solicitudes recibidas, sin periodo informado; usuarios alcanzados: sin dato. Por tipo de usuario, según el archivo de cada sede: Sede 3, 1.033 estudiantes, 165 docentes y 71 administrativos; Sede 2, 144 estudiantes, 112 docentes y 20 administrativos; Sede 1, 823 estudiantes, 220 docentes y 47 administrativos.</span></li><li><span class="cn">Marketing</span><span class="estado operacion">En operación</span><span class="cd">74 solicitudes recibidas y 9 usuarios alcanzados, sin periodo informado.</span></li><li><span class="cn">Acreditación</span><span class="estado verificar">Por documentar</span><span class="cd">15 solicitudes recibidas de 3 programas, sin periodo informado. No se demuestra que sea un flujo automatizado.</span></li><li><span class="cn">Formación de usuarios</span><span class="estado desarrollo">En desarrollo</span><span class="cd">Sin datos de solicitudes ni de usuarios; sin formulario confirmado.</span></li></ul>
             <div class="bts bts4"><a class="bt fi" href="https://docs.google.com/document/d/1BpwwrpxJ5zs6SWL4vWe6PnoVcTF6JSEwbBuv5oBxLHc/preview" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Automatización de solicitudes, general (se abre en otra pestaña)">Ficha: Automatización (general) <span aria-hidden="true">&#8599;</span></a><a class="bt fi" href="https://docs.google.com/document/d/163pED1b-Z2L_9D0OvsyjpyPyavo797WdOKhxMgdz2WA/preview" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Solicitudes de marketing (se abre en otra pestaña)">Ficha: Marketing <span aria-hidden="true">&#8599;</span></a><a class="bt fi" href="https://docs.google.com/document/d/1ry0JrrUaa2xpnrJ6Y8jwtuLI1XZn5LC4BjReIAGktFs/preview" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Solicitudes de acreditación (se abre en otra pestaña)">Ficha: Acreditación <span aria-hidden="true">&#8599;</span></a><a class="bt fi" href="https://docs.google.com/document/d/1ZOh7Ngc3qid3lhdpbtpwbHTFiuegNk_XEcXCP9eDCTI/preview" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Solicitudes de formación de usuarios (se abre en otra pestaña)">Ficha: Formación de usuarios <span aria-hidden="true">&#8599;</span></a></div>
           </article>
         </li>
@@ -681,49 +640,11 @@ html.bv-on{overflow:hidden}
     </section>
   </div>
   
-  <section class="mix" id="evidencia" aria-labelledby="mix-t"><h2 id="mix-t" class="mix-t">La evidencia de un vistazo</h2><p class="mix-s">Cada iniciativa se documenta en cuatro pasos (antes, lo que existe hoy, después, evidencia): 36 pasos en total. Cada barra muestra cuántos se vieron, se declaran o faltan por validar.</p><div class="mixr"><p class="mixn"><b>Las 9 iniciativas</b><span>16 vistos · 3 declarados · 17 por validar</span></p><div class="mixb" role="img" aria-label="Las 9 iniciativas: 16 vistos, 3 declarados, 17 por validar de 36 pasos"><span class="seg vs" style="--w:44.4%" title="16 visto"></span><span class="seg dc" style="--w:8.3%" title="3 declarado"></span><span class="seg pv" style="--w:47.2%" title="17 por validar"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p1" aria-hidden="true">1</span><span class="mixpt">Experiencia de usuario<small>La atención de siempre de una biblioteca —orientar, enseñar a buscar, acercar los recursos— ahora en digital y a cualquier hora.</small></span></b><span>7 vistos · 2 declarados · 7 por validar</span></p><div class="mixb" role="img" aria-label="1 · Experiencia de usuario: 7 vistos, 2 declarados, 7 por validar de 16 pasos"><span class="seg vs" style="--w:43.8%" title="7 visto"></span><span class="seg dc" style="--w:12.5%" title="2 declarado"></span><span class="seg pv" style="--w:43.8%" title="7 por validar"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p2" aria-hidden="true">2</span><span class="mixpt">Gestión institucional<small>Procesos y datos de la biblioteca resueltos con herramientas propias.</small></span></b><span>5 vistos · 1 declarados · 6 por validar</span></p><div class="mixb" role="img" aria-label="2 · Gestión institucional: 5 vistos, 1 declarados, 6 por validar de 12 pasos"><span class="seg vs" style="--w:41.7%" title="5 visto"></span><span class="seg dc" style="--w:8.3%" title="1 declarado"></span><span class="seg pv" style="--w:50.0%" title="6 por validar"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p3" aria-hidden="true">3</span><span class="mixpt">Academia<small>Apoyo a la investigación y a la construcción de colecciones con criterio.</small></span></b><span>4 vistos · 0 declarados · 4 por validar</span></p><div class="mixb" role="img" aria-label="3 · Academia: 4 vistos, 0 declarados, 4 por validar de 8 pasos"><span class="seg vs" style="--w:50.0%" title="4 visto"></span><span class="seg pv" style="--w:50.0%" title="4 por validar"></span></div></div></section>
-  <div class="leer-b" id="como-leer">
-    <p class="k leer">Cómo leer los datos de cada iniciativa</p>
-    <ul class="pills" aria-label="Cómo leer los datos de cada iniciativa">
-      <li><b>●</b> Visto: leído directamente</li>
-      <li><b>◐</b> Declarado: dicho por un registro, sin comprobar</li>
-      <li><b>◌</b> Por validar: falta verlo</li>
-    </ul>
-    <div class="intro" id="conjunto">
-      <div>
-        <p class="k">Qué es BiblioNova</p>
-        <h2>Una biblioteca que se adapta</h2>
-        <p>Nueve iniciativas digitales que responden a una necesidad de usuarios, de gestión o de academia.</p>
-      </div>
-      <div>
-        <p class="k">Qué integra</p>
-        <h2>Tres pilares</h2>
-        <ul>
-          <li><b>1</b> Experiencia de usuario: 4</li>
-          <li><b>2</b> Gestión institucional: 7</li>
-          <li><b>3</b> Academia: 2</li>
-        </ul>
-      </div>
-      <div>
-        <p class="k">Por qué se crearon</p>
-        <h2>Se niegan a desaparecer</h2>
-        <p>Las bibliotecas resisten y se reinventan con cada tecnología nueva. Según su registro; aquí no se mide si lo lograron.</p>
-      </div>
-    </div>
-    <details class="intro-ext">
-      <summary>Cómo se documenta cada iniciativa</summary>
-      <ol class="metodo" aria-label="Ruta con la que se documenta cada iniciativa">
-        <li><span class="k">1 · El antes</span><b>Línea base</b><span>Cómo se prestaba el servicio.</span></li>
-        <li><span class="k">2 · Lo que existe hoy</span><b>La solución</b><span>Lo que ya funciona o se puede abrir.</span></li>
-        <li><span class="k">3 · El después</span><b>Comparación</b><span>Uso antes y después.</span></li>
-        <li><span class="k">4 · La evidencia</span><b>Acceso</b><span>Abierta, restringida o sin enlace.</span></li>
-      </ol>
-    </details>
-  </div>
+  <section class="leer-c" id="como-leer" aria-labelledby="leer-t"><h2 id="leer-t" class="leer-t">Cómo leer cada tarjeta</h2><ul class="leer-l"><li><b>Estado.</b> La etiqueta de arriba a la derecha indica si la iniciativa está en operación o en desarrollo.</li><li><b>Cifra clave.</b> El número principal va con su rango de fechas; si no hay fecha, dice «sin periodo informado».</li><li><b>Botones.</b> Ficha abre el documento de la iniciativa, GitHub su repositorio y Réplica una demostración, cuando existe.</li></ul><p class="leer-s">Las cifras salen de los registros del equipo. Una cifra reportada es un conteo, no un resultado; un cero es algo no encontrado o no probado.</p></section>
 </main>
 <footer>
   <div class="cont">
-    <p>Los números son conteos leídos, no resultados; un cero es algo no encontrado o no probado. ● visto · ◐ declarado · ◌ por validar.</p>
+    <p>Las cifras salen de los registros del equipo. Una cifra reportada es un conteo, no un resultado; un cero es algo no encontrado o no probado.</p>
   </div>
 </footer>
 <script id="bienvenida">
@@ -789,7 +710,7 @@ html.bv-on{overflow:hidden}
   gE.appendChild(el("span", { "class": "t" }, "Estado"));
   var cont = { todos: tarjetas.length, operacion: 0, desarrollo: 0, proyeccion: 0, verificar: 0 }, actualF = "todos";
   tarjetas.forEach(function (c) { cont[c.getAttribute("data-estado")]++; });
-  [["todos", "Todos"], ["operacion", "En operación"], ["desarrollo", "En desarrollo"], ["verificar", "Por documentar"]].forEach(function (f) {
+  [["todos", "Todos"], ["operacion", "En operación"], ["desarrollo", "En desarrollo"]].forEach(function (f) {
     var b = el("button", { type: "button", "class": "fb", "aria-pressed": f[0] === "todos" ? "true" : "false", "data-f": f[0] });
     if (SIM[f[0]]) b.appendChild(el("span", { "aria-hidden": "true" }, SIM[f[0]]));
     b.appendChild(doc.createTextNode(f[1]));
@@ -800,29 +721,6 @@ html.bv-on{overflow:hidden}
   ctl.appendChild(gE);
 
   cuenta.hidden = true;
-  /* lente: resalta lo visto, lo declarado o lo pendiente en todas las fichas */
-  var gL = el("div", { "class": "grp", role: "group", "aria-label": "Resaltar por procedencia" });
-  gL.appendChild(el("span", { "class": "t" }, "Resaltar"));
-  var actualL = "todo"; gL.style.display = "none";
-  [["todo", "Todo"], ["vs", "\u25CF Visto"], ["dc", "\u25D0 Declarado"], ["pv", "\u25CC Por validar"]].forEach(function (f) {
-    var b = el("button", { type: "button", "class": "fb", "aria-pressed": f[0] === "todo" ? "true" : "false", "data-l": f[0] }, f[1]);
-    b.addEventListener("click", function () {
-      actualL = f[0];
-      if (f[0] === "todo") main.removeAttribute("data-lente"); else main.setAttribute("data-lente", f[0]);
-      Array.prototype.forEach.call(gL.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-l") === actualL ? "true" : "false"); });
-      Array.prototype.forEach.call(doc.querySelectorAll(".mas"), function (m) { m.open = f[0] !== "todo"; });
-    });
-    gL.appendChild(b);
-  });
-  ctl.appendChild(gL);
-  Array.prototype.forEach.call(doc.querySelectorAll(".mixl"), function (b) {
-    b.addEventListener("click", function () {
-      var t = gL.querySelector('[data-l="' + b.getAttribute("data-l") + '"]');
-      if (t) t.click();
-      var s = doc.getElementById("pilares");
-      if (s) s.scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "start" });
-    });
-  });
 
   function aplicar() {
     var v = 0;
@@ -889,7 +787,7 @@ html.bv-on{overflow:hidden}
     {"k":"Iniciativa","t":"ApropIA","s":"ApropIA es un curso sobre el uso responsable de la inteligencia artificial (IA) en la vida universitaria. Entre el 29 de abril de 2025 y el 7 de diciembre de 2026 se inscribieron 818 personas, el 23 % del total. Todavía no se sabe cuántas lo terminan.","sel":"#ini-01 .apf","rc":0},
     {"k":"Iniciativa","t":"BiblioClick","s":"BiblioClick organiza los recursos digitales de la biblioteca por facultad, programa y área de conocimiento. Registra 117.531 visitantes y 713.75 vistas, un dato por confirmar. La hoja no informa el periodo.","card":1},
     {"k":"Iniciativa","t":"Intellectus","s":"Intellectus son ocho asistentes de IA que viven dentro de un servicio de chat con IA, y cada uno atiende una necesidad académica. Astra Biblio ayuda con ecuaciones de búsqueda y citación, MentorMind es mentor de investigación, ATLAS orienta la publicación en acceso abierto, Eccar asesora en ciencia abierta, LexBot Constitucional apoya el estudio del derecho constitucional, El Piloso explica matemáticas paso a paso, ProCoach Fútbol planifica entrenamientos y Asesor de Git ayuda a aprender Git. Registra 42.303 visitantes y 476.092 vistas, sin periodo informado, y Catalog-IA se suma como asistente de catalogación, en desarrollo.","card":2},
-    {"k":"Iniciativa","t":"Librín","s":"Librín está en desarrollo. Es un asistente con forma de mascota que reúne en un solo chat la conversación libre y los trámites guiados de la biblioteca. Se prevé conectarlo con Koha, el sistema del catálogo, para que pueda renovar préstamos, buscar un libro físico y dar información de la biblioteca. Llevarlo a producción daría una sola puerta de entrada, menos idas al mostrador, respuestas fuera del horario de atención e información coherente.","card":3},
+    {"k":"Iniciativa","t":"Librín","s":"Librín está en desarrollo. Es un asistente con forma de mascota que reúne en un solo chat la conversación libre y los trámites guiados de la biblioteca. Su desarrollo incluye conectarlo con Koha, el sistema del catálogo, para renovar préstamos, buscar un libro físico y dar información de la biblioteca. En producción ofrecerá una sola puerta de entrada, menos idas al mostrador, respuestas fuera del horario de atención e información coherente.","card":3},
     {"k":"Pilar 2","t":"Gestión institucional: decisiones con datos y trámites ordenados","s":"Procesos y datos de la biblioteca resueltos con herramientas propias. Son tres iniciativas: dos tableros, uno de costos y uso y otro de indicadores, y la automatización de solicitudes. Las veremos una por una.","sel":"#p2"},
     {"k":"Iniciativa","t":"Tablero SROI","s":"El Tablero SROI muestra en un informe el costo y el uso de cada recurso, año por año, como base para estimar el retorno social de la inversión. La hoja registra 97 proveedores mapeados y 147 recursos medidos, un dato por confirmar y sin periodo informado. Por ahora es un tablero de costos, no un cálculo de retorno.","card":4},
     {"k":"Iniciativa","t":"Tablero estadístico","s":"El Tablero estadístico está en desarrollo. Busca reunir en un informe los indicadores de gestión de la biblioteca, por periodo, programa y tipo de usuario. Su medida prevista es el uso de los programas académicos y aún no tiene cifra.","card":5},
@@ -897,7 +795,7 @@ html.bv-on{overflow:hidden}
     {"k":"Pilar 3","t":"Academia: apoyar a quien enseña y a quien investiga","s":"Academia tiene dos iniciativas. Colecciones con Sentido permite consultar la colección por título y por asignatura. CINAR acompaña a quien investiga a publicar, medir el impacto y dar visibilidad a su trabajo.","sel":"#p3"},
     {"k":"Iniciativa","t":"Colecciones con Sentido","s":"Colecciones con Sentido es un informe abierto para consultar la colección de la biblioteca por título y por asignatura. También reúne las Selecciones con Sentido y las mesas curriculares de tres sedes. Entre el 31 de agosto y el 29 de octubre de 2026 esas mesas alcanzaron a 215 personas, con 816 solicitudes.","card":7},
     {"k":"Iniciativa","t":"CINAR","s":"CINAR es un portal para quien investiga: cómo publicar, medir el impacto y dar visibilidad a su trabajo, con acceso abierto, herramientas, métricas y asesores. Está en desarrollo y registra 28 suscripciones entre el 26 de octubre y el 1 de diciembre de 2026.","card":8},
-    {"k":"Cierre","t":"Qué sigue","s":"","sel":"#ctl","fin":true}
+    {"k":"Cierre","t":"Cómo leer las tarjetas","s":"","sel":"#como-leer","fin":true}
   ];
   var LB = {"region":"Recorrido guiado","close":"Cerrar","prev":"Anterior","next":"Siguiente","fin":"Terminar","voice":"Narrar","sheet":"Ficha técnica","rep":"Mostrar demostración","gh":"GitHub"};
   var panel = null, paso = -1, voz = false, auto = false, tm = null, previo = null, marcado = null;
@@ -915,7 +813,7 @@ html.bv-on{overflow:hidden}
     else { objetivo = doc.querySelector(p.sel); if (objetivo) objetivo.classList.add("guia-hl"); }
     marcado = objetivo;
     if (p.fin) {
-      p.s = "De las nueve iniciativas, " + cont.operacion + " están en operación, " + cont.desarrollo + " en desarrollo y " + cont.verificar + " con estado por documentar. Cada una tiene sus botones Ficha y GitHub y, cuando existe, Réplica. Usa los filtros para explorar.";
+      p.s = "De las nueve iniciativas, " + cont.operacion + " están en operación y " + cont.desarrollo + " en desarrollo. En cada tarjeta, la etiqueta indica el estado y la cifra clave trae su rango de fechas o «sin periodo informado». Los botones Ficha y GitHub y, cuando existe, Réplica abren el documento, el repositorio y la demostración. Una cifra reportada es un conteo, no un resultado. Usa los filtros para explorar.";
     }
     if (objetivo) objetivo.scrollIntoView({ behavior: (reducido || window.innerWidth < 800) ? "instant" : "smooth", block: "start" });
     panel.querySelector(".gk").textContent = "Paso " + (paso + 1) + " de " + pasos.length + " · " + p.k;
@@ -1053,7 +951,6 @@ html.bv-on{overflow:hidden}
         n.classList.add("ae"); n.style.setProperty("--k", String(Math.min(k++, 16)));
       });
     });
-    Array.prototype.forEach.call(doc.querySelectorAll(".pills li,.intro>div,.metodo li"), function (n, i) { n.style.setProperty("--k", String(i)); });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); if (e.target.classList.contains("tarjeta")) contar(e.target); io.unobserve(e.target); } });
     }, { threshold: 0.05 });
