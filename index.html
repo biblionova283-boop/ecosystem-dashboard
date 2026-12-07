@@ -983,7 +983,46 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
   /* guided tour: no AI, built from the sheets' own text */
   var NAR = [{"n":"01","t":"ApropIA","s":"Introductory, hands-on course on the responsible use of artificial intelligence in university life. It links to the platform where participants can get certified in the courses available there.","u":"https://github.com/biblionova283-boop/user-experience/tree/main/apropia","r":"https://biblionova283-boop.github.io/user-experience/apropia/demo/?lang=en&v=2"},{"n":"02","t":"BiblioClick","s":"Landing page that organises the library's digital resources by faculty, programme and field of knowledge.","u":"https://github.com/biblionova283-boop/user-experience/tree/main/biblioclick","r":"https://biblionova283-boop.github.io/user-experience/biblioclick/demo/?lang=en&v=2"},{"n":"03","t":"Intellectus","s":"A suite of artificial-intelligence agents (Gems) trained with an in-house methodology, to make searching, citing and researching with AI friendlier.","u":"https://github.com/biblionova283-boop/user-experience/tree/main/intellectus","r":"https://biblionova283-boop.github.io/user-experience/intellectus/demo/?lang=en&v=2"},{"n":"04","t":"Librín","s":"Mascot and virtual assistant of the digital library. Connected to Koha, it will be able to renew loans, look up a physical book and give library information from the chat; it also guides access, space bookings, support and databases with buttons.","u":"https://github.com/biblionova283-boop/user-experience/tree/main/librin","r":"https://biblionova283-boop.github.io/user-experience/librin/demo/?lang=en&v=2"},{"n":"05","t":"Tablero SROI","s":"Dashboard of costs by resource and year, meant to estimate the social return on investment.","u":"https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-sroi","r":"https://biblionova283-boop.github.io/institutional-management/tablero-sroi/demo/?lang=en&v=1"},{"n":"06","t":"Tablero estadístico","s":"Dashboard of library management indicators, in development.","u":"https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-estadistico","r":""},{"n":"07","t":"Tablero de adquisiciones","s":"Dashboard to follow the budget for acquiring resources.","u":"https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-de-adquisiciones","r":""},{"n":"08","t":"Catalog-IA","s":"Language model that proposes metadata, subjects and classification for records.","u":"https://github.com/biblionova283-boop/institutional-management/tree/main/catalog-ia","r":""},{"n":"09","t":"Solicitudes de reserva de espacios","s":"Service to book rooms, computers and collaborative spaces.","u":"https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-reserva-de-espacios","r":""},{"n":"10","t":"Solicitudes de marketing","s":"Route to ask the library for communication support.","u":"https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-marketing","r":""},{"n":"11","t":"Solicitudes de acreditación","s":"Route to request support in accreditation processes.","u":"https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-acreditacion","r":""},{"n":"12","t":"Solicitudes de formación de usuarios","s":"Flow to request library training sessions.","u":"https://github.com/biblionova283-boop/institutional-management/tree/main/solicitudes-de-formacion-de-usuarios","r":""},{"n":"13","t":"Colecciones con Sentido","s":"Searchable report of collections, with filters by title and by subject.","u":"https://github.com/biblionova283-boop/academia/tree/main/colecciones-con-sentido","r":"https://biblionova283-boop.github.io/academia/colecciones-con-sentido/demo/?lang=en&v=1"},{"n":"14","t":"CINAR","s":"A portal inside the library devoted to accompanying researchers: how to publish, measure impact and give their work visibility, with open access, tools, metrics, an institutional system and advisors.","u":"https://github.com/biblionova283-boop/academia/tree/main/cinar","r":""}];
   var synth = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null;
-  var pasos = [
+  /* ---------- motor de voz: elige voz por idioma, parte en frases, vigila bloqueos ---------- */
+  var BNV = (function () {
+    var syn = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null, voices = [], tok = 0;
+    function load() { try { voices = syn.getVoices() || []; } catch (e) {} }
+    if (syn) { load(); if (syn.addEventListener) syn.addEventListener("voiceschanged", load); }
+    function pick(l) {
+      var p = l.slice(0, 2).toLowerCase(), best = null;
+      voices.forEach(function (v) { var vl = String(v.lang || "").replace("_", "-").toLowerCase(); if (vl.indexOf(p) !== 0) return; if (vl === l.toLowerCase()) { if (!best || String(best.lang).replace("_", "-").toLowerCase() !== l.toLowerCase()) best = v; } else if (!best) best = v; });
+      return best;
+    }
+    function chunks(t) {
+      var parts = t.match(/[^.!?;:]+[.!?;:]*s*/g) || [t], out = [], cur = "";
+      parts.forEach(function (s) { if (cur && (cur + s).length > 150) { out.push(cur); cur = s; } else cur += s; });
+      if (cur) out.push(cur);
+      return out.map(function (s) { return s.trim(); }).filter(Boolean);
+    }
+    return {
+      ok: !!syn,
+      cancel: function () { tok++; if (syn) syn.cancel(); },
+      speak: function (text, l, end, fail) {
+        if (!syn) { if (fail) fail("no-synth"); return; }
+        var my = ++tok; syn.cancel(); load();
+        if (voices.length && !pick(l)) { if (fail) setTimeout(function () { if (my === tok) fail("no-voice"); }, 0); return; }
+        var q = chunks(text), i = 0;
+        function next() {
+          if (my !== tok) return;
+          if (i >= q.length) { if (end) end(); return; }
+          var u = new SpeechSynthesisUtterance(q[i++]), v = pick(l), fired = false, wd;
+          u.lang = v && v.lang ? v.lang : l; if (v) u.voice = v;
+          function adv() { if (fired || my !== tok) return; fired = true; clearTimeout(wd); next(); }
+          u.onend = adv;
+          u.onerror = function (e) { if (fired || my !== tok) return; var er = e && e.error; if (er === "interrupted" || er === "canceled") return; fired = true; clearTimeout(wd); tok++; if (fail) fail(er || "error"); };
+          wd = setTimeout(function () { if (fired || my !== tok) return; fired = true; try { syn.cancel(); } catch (x) {} setTimeout(next, 60); }, q[i - 1].length * 110 + 5000);
+          syn.speak(u);
+        }
+        setTimeout(next, 120);
+      }
+    };
+  })();
+    var pasos = [
     { k: "Introduction", t: "What BiblioNova is", s: "Fourteen digital initiatives with which a university library adapts to emerging technologies, in three pillars: User experience, Institutional management and Academia.", sel: "#inicio" },
     { k: "Introduction", t: "The three pillars", s: "User experience (4), Institutional management (8) and Academia (2). Tap a pillar, or a book in the animation, to see its initiatives.", sel: "#resumen" },
     { k: "How to read", t: "Seen, declared or to validate", s: "Seen: read directly. Declared: stated by a registry. To validate: still to be seen.", sel: ".pills" }
@@ -1009,7 +1048,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
   function quitarMarca() {
     if (marcado) { marcado.classList.remove("guia-on"); marcado.classList.remove("guia-hl"); marcado = null; }
   }
-  function parar() { if (synth) synth.cancel(); clearTimeout(tm); }
+  function parar() { BNV.cancel(); clearTimeout(tm); }
   function ir(n) {
     parar();
     paso = Math.max(0, Math.min(pasos.length - 1, n));
@@ -1035,16 +1074,17 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     programar(p.s);
   }
   function siguiente() { if (paso >= pasos.length - 1) cerrar(); else ir(paso + 1); }
-  var tokVoz = 0;
+  var tokVoz = 0, btnV = null;
   function programar(texto) {
     var hecho = false, mio = ++tokVoz;
     function luego() { if (hecho || mio !== tokVoz) return; hecho = true; if (auto && panel && !panel.hidden) { clearTimeout(tm); tm = setTimeout(siguiente, 900); } }
     if (voz && synth) {
       try { localStorage.setItem("bn-voz", "board" + Date.now()); } catch (x) {}
-      var u = new SpeechSynthesisUtterance(texto);
-      u.lang = "en"; u.rate = 1;
-      u.onend = luego; u.onerror = luego;
-      synth.speak(u);
+      BNV.speak(String(texto).replace(/[←→✕✓✦]/g, ""), "en-US", luego, function () {
+        if (mio !== tokVoz) return; voz = false;
+        if (btnV) { var vt = btnV.textContent; btnV.setAttribute("aria-pressed", "false"); btnV.textContent = "No voice available"; setTimeout(function () { btnV.textContent = vt; }, 4500); }
+        if (auto) { clearTimeout(tm); tm = setTimeout(siguiente, Math.max(7000, texto.length * 65)); }
+      });
     } else if (auto) {
       tm = setTimeout(siguiente, Math.max(7000, texto.length * 65));
     }
@@ -1064,6 +1104,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     if (panel) panel.hidden = true;
     root.classList.remove("guia-abierta");
     paso = -1; auto = false; voz = false;
+    if (panel) Array.prototype.forEach.call(panel.querySelectorAll("button[aria-pressed]"), function (b) { b.setAttribute("aria-pressed", "false"); });
     if (previo && previo.focus) previo.focus();
   }
   function armar() {
@@ -1096,7 +1137,8 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
       var bV = el("button", { type: "button", "aria-pressed": "false" }, "Listen");
       bV.addEventListener("click", function () {
         voz = !voz; bV.setAttribute("aria-pressed", voz ? "true" : "false");
-        if (voz) ir(paso); else parar();
+        btnV = bV;
+        if (voz) { auto = true; bA.setAttribute("aria-pressed", "true"); ir(paso); } else { auto = false; bA.setAttribute("aria-pressed", "false"); parar(); }
       });
       fila.appendChild(bV);
     }

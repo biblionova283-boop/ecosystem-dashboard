@@ -983,7 +983,46 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
   /* recorrido guiado: sin IA, con el texto de las propias fichas */
   var NAR = [{"n":"01","t":"ApropIA","s":"Curso introductorio y práctico sobre el uso responsable de la inteligencia artificial en la vida universitaria. Redirige a la plataforma donde las personas pueden certificarse en los cursos disponibles allí.","u":"https://docs.google.com/document/d/1egnoI7szKt8KbmOVFNObDeFR37TUPmdOT44L5UvDkJA/preview","r":"https://biblionova283-boop.github.io/user-experience/apropia/demo/?lang=es&v=2"},{"n":"02","t":"BiblioClick","s":"Portada que organiza los recursos digitales de la biblioteca por facultad, programa y área de conocimiento.","u":"https://docs.google.com/document/d/13tOwSf59CVGVl88UiS_LogxeuUYG9vthbooi_v1ZEiY/preview","r":"https://biblionova283-boop.github.io/user-experience/biblioclick/demo/?lang=es&v=2"},{"n":"03","t":"Intellectus","s":"Suite de agentes de inteligencia artificial (Gems) entrenados con una metodología propia, para que buscar, citar e investigar con IA sea más amigable.","u":"https://docs.google.com/document/d/11q6WIjb3jRdUzZYRMaSPDasaTk4-uN3-a-B8XOlSmSc/preview","r":"https://biblionova283-boop.github.io/user-experience/intellectus/demo/?lang=es&v=2"},{"n":"04","t":"Librín","s":"Mascota y asistente virtual de la biblioteca digital. Conectado a Koha, podrá renovar préstamos, buscar un libro físico y dar información de la biblioteca desde el chat; además guía con botones el acceso, las reservas de espacios, el soporte y las bases de datos.","u":"https://docs.google.com/document/d/10f7DAwfGbnIZg0RLPc6vW-mZJm-iae2ym1nHu7Gylws/preview","r":"https://biblionova283-boop.github.io/user-experience/librin/demo/?lang=es&v=2"},{"n":"05","t":"Tablero SROI","s":"Tablero de costos por recurso y año, pensado para estimar el retorno social de la inversión.","u":"https://docs.google.com/document/d/1ermUmBkErbYgd1n7f4aAujtP0gOY0asQ87sz7IHNSQE/preview","r":"https://biblionova283-boop.github.io/institutional-management/tablero-sroi/demo/?lang=es&v=1"},{"n":"06","t":"Tablero estadístico","s":"Tablero de indicadores de gestión de la biblioteca, en desarrollo.","u":"https://docs.google.com/document/d/1dvLPDKAXFa2QtiAAPDDS8837NDslTGvQ8XGObuftu2A/preview","r":""},{"n":"07","t":"Tablero de adquisiciones","s":"Tablero para seguir el presupuesto de adquisición de recursos.","u":"https://docs.google.com/document/d/1NH1vdGtX4lfQQSlfgt01Pm9GXJX6znouk8jIXUfd4ns/preview","r":""},{"n":"08","t":"Catalog-IA","s":"Modelo de lenguaje que propone metadatos, materias y clasificación para los registros.","u":"https://docs.google.com/document/d/1jOiBM_-M4x-yRMoCif39PW-nD6UgbXWZrahCwdUzMbM/preview","r":""},{"n":"09","t":"Solicitudes de reserva de espacios","s":"Servicio para reservar salas, computadores y espacios colaborativos.","u":"https://docs.google.com/document/d/1BpwwrpxJ5zs6SWL4vWe6PnoVcTF6JSEwbBuv5oBxLHc/preview","r":""},{"n":"10","t":"Solicitudes de marketing","s":"Ruta para pedir apoyo de comunicación a la biblioteca.","u":"https://docs.google.com/document/d/163pED1b-Z2L_9D0OvsyjpyPyavo797WdOKhxMgdz2WA/preview","r":""},{"n":"11","t":"Solicitudes de acreditación","s":"Ruta para solicitar apoyo en procesos de acreditación.","u":"https://docs.google.com/document/d/1ry0JrrUaa2xpnrJ6Y8jwtuLI1XZn5LC4BjReIAGktFs/preview","r":""},{"n":"12","t":"Solicitudes de formación de usuarios","s":"Flujo para solicitar capacitaciones de la biblioteca.","u":"https://docs.google.com/document/d/1ZOh7Ngc3qid3lhdpbtpwbHTFiuegNk_XEcXCP9eDCTI/preview","r":""},{"n":"13","t":"Colecciones con Sentido","s":"Informe consultable de colecciones, con filtros por título y por asignatura.","u":"https://docs.google.com/document/d/1Vg6ZRHJYpOdvmFikcLXv-hi6vbOSxyaF2pPLeUyFhKc/preview","r":"https://biblionova283-boop.github.io/academia/colecciones-con-sentido/demo/?lang=es&v=1"},{"n":"14","t":"CINAR","s":"Portal dentro de la biblioteca, especializado en acompañar a quien investiga: cómo publicar, medir el impacto y dar visibilidad a su trabajo, con acceso abierto, herramientas, métricas, un sistema institucional y asesores.","u":"https://docs.google.com/document/d/127EIBuMiFjXG6zzuJB-gDZlZc9njJQE5twMpHKfrrqg/preview","r":""}];
   var synth = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null;
-  var pasos = [
+  /* ---------- motor de voz: elige voz por idioma, parte en frases, vigila bloqueos ---------- */
+  var BNV = (function () {
+    var syn = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null, voices = [], tok = 0;
+    function load() { try { voices = syn.getVoices() || []; } catch (e) {} }
+    if (syn) { load(); if (syn.addEventListener) syn.addEventListener("voiceschanged", load); }
+    function pick(l) {
+      var p = l.slice(0, 2).toLowerCase(), best = null;
+      voices.forEach(function (v) { var vl = String(v.lang || "").replace("_", "-").toLowerCase(); if (vl.indexOf(p) !== 0) return; if (vl === l.toLowerCase()) { if (!best || String(best.lang).replace("_", "-").toLowerCase() !== l.toLowerCase()) best = v; } else if (!best) best = v; });
+      return best;
+    }
+    function chunks(t) {
+      var parts = t.match(/[^.!?;:]+[.!?;:]*s*/g) || [t], out = [], cur = "";
+      parts.forEach(function (s) { if (cur && (cur + s).length > 150) { out.push(cur); cur = s; } else cur += s; });
+      if (cur) out.push(cur);
+      return out.map(function (s) { return s.trim(); }).filter(Boolean);
+    }
+    return {
+      ok: !!syn,
+      cancel: function () { tok++; if (syn) syn.cancel(); },
+      speak: function (text, l, end, fail) {
+        if (!syn) { if (fail) fail("no-synth"); return; }
+        var my = ++tok; syn.cancel(); load();
+        if (voices.length && !pick(l)) { if (fail) setTimeout(function () { if (my === tok) fail("no-voice"); }, 0); return; }
+        var q = chunks(text), i = 0;
+        function next() {
+          if (my !== tok) return;
+          if (i >= q.length) { if (end) end(); return; }
+          var u = new SpeechSynthesisUtterance(q[i++]), v = pick(l), fired = false, wd;
+          u.lang = v && v.lang ? v.lang : l; if (v) u.voice = v;
+          function adv() { if (fired || my !== tok) return; fired = true; clearTimeout(wd); next(); }
+          u.onend = adv;
+          u.onerror = function (e) { if (fired || my !== tok) return; var er = e && e.error; if (er === "interrupted" || er === "canceled") return; fired = true; clearTimeout(wd); tok++; if (fail) fail(er || "error"); };
+          wd = setTimeout(function () { if (fired || my !== tok) return; fired = true; try { syn.cancel(); } catch (x) {} setTimeout(next, 60); }, q[i - 1].length * 110 + 5000);
+          syn.speak(u);
+        }
+        setTimeout(next, 120);
+      }
+    };
+  })();
+    var pasos = [
     { k: "Presentación", t: "Qué es BiblioNova", s: "Catorce iniciativas digitales con las que una biblioteca universitaria se adapta a las tecnologías emergentes, en tres pilares: Experiencia de usuario, Gestión institucional y Academia.", sel: "#inicio" },
     { k: "Presentación", t: "Los tres pilares", s: "Experiencia de usuario (4), Gestión institucional (8) y Academia (2). Toca un pilar, o un libro de la animación, para ver sus iniciativas.", sel: "#resumen" },
     { k: "Cómo leer", t: "Visto, declarado o por validar", s: "Visto: se leyó directamente. Declarado: lo dice un registro. Por validar: falta verlo.", sel: ".pills" }
@@ -1009,7 +1048,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
   function quitarMarca() {
     if (marcado) { marcado.classList.remove("guia-on"); marcado.classList.remove("guia-hl"); marcado = null; }
   }
-  function parar() { if (synth) synth.cancel(); clearTimeout(tm); }
+  function parar() { BNV.cancel(); clearTimeout(tm); }
   function ir(n) {
     parar();
     paso = Math.max(0, Math.min(pasos.length - 1, n));
@@ -1035,16 +1074,17 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     programar(p.s);
   }
   function siguiente() { if (paso >= pasos.length - 1) cerrar(); else ir(paso + 1); }
-  var tokVoz = 0;
+  var tokVoz = 0, btnV = null;
   function programar(texto) {
     var hecho = false, mio = ++tokVoz;
     function luego() { if (hecho || mio !== tokVoz) return; hecho = true; if (auto && panel && !panel.hidden) { clearTimeout(tm); tm = setTimeout(siguiente, 900); } }
     if (voz && synth) {
       try { localStorage.setItem("bn-voz", "board" + Date.now()); } catch (x) {}
-      var u = new SpeechSynthesisUtterance(texto);
-      u.lang = "es"; u.rate = 1;
-      u.onend = luego; u.onerror = luego;
-      synth.speak(u);
+      BNV.speak(String(texto).replace(/[←→✕✓✦]/g, ""), "es-ES", luego, function () {
+        if (mio !== tokVoz) return; voz = false;
+        if (btnV) { var vt = btnV.textContent; btnV.setAttribute("aria-pressed", "false"); btnV.textContent = "Sin voz disponible"; setTimeout(function () { btnV.textContent = vt; }, 4500); }
+        if (auto) { clearTimeout(tm); tm = setTimeout(siguiente, Math.max(7000, texto.length * 65)); }
+      });
     } else if (auto) {
       tm = setTimeout(siguiente, Math.max(7000, texto.length * 65));
     }
@@ -1064,6 +1104,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     if (panel) panel.hidden = true;
     root.classList.remove("guia-abierta");
     paso = -1; auto = false; voz = false;
+    if (panel) Array.prototype.forEach.call(panel.querySelectorAll("button[aria-pressed]"), function (b) { b.setAttribute("aria-pressed", "false"); });
     if (previo && previo.focus) previo.focus();
   }
   function armar() {
@@ -1096,7 +1137,8 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
       var bV = el("button", { type: "button", "aria-pressed": "false" }, "Escuchar");
       bV.addEventListener("click", function () {
         voz = !voz; bV.setAttribute("aria-pressed", voz ? "true" : "false");
-        if (voz) ir(paso); else parar();
+        btnV = bV;
+        if (voz) { auto = true; bA.setAttribute("aria-pressed", "true"); ir(paso); } else { auto = false; bA.setAttribute("aria-pressed", "false"); parar(); }
       });
       fila.appendChild(bV);
     }
