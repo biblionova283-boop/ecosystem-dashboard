@@ -4,12 +4,12 @@
 
 # What this set is
 
-Thirteen digital services and tools of a university library. Each one answers a concrete need of users, of management or of academia.
+Nine digital services and tools of a university library. Each one answers a concrete need of users, of management or of academia.
 
 ## What it brings together
 
-- **Pillar 1 · User experience:** 4 services to reach resources and to learn.
-- **Pillar 2 · Institutional management:** 7 dashboards and requests.
+- **Pillar 1 · User experience:** 4 services (Catalog-IA is a component of Intellectus) to reach resources and to learn.
+- **Pillar 2 · Institutional management:** 3 dashboards and request automation.
 - **Pillar 3 · Academia:** 2 supports for collections and research.
 
 ## Why they were created
@@ -18,23 +18,19 @@ According to their own registry, they were developed with technology resources a
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
-## The 13 initiatives
+## The 9 initiatives
 
 | No. | Initiative | Pillar | State |
 | --- | --- | --- | --- |
 | 01 | ApropIA | 1 | ● In operation |
 | 02 | BiblioClick | 1 | ● In operation |
-| 03 | Intellectus | 1 | ● In operation |
+| 03 | Intellectus (with Catalog-IA) | 1 | ● In operation |
 | 04 | Librín | 1 | ○ To document |
 | 05 | Tablero SROI | 2 | ● In operation |
 | 06 | Tablero estadístico | 2 | ◐ In development |
-| 07 | Catalog-IA | 2 | ◐ In development |
-| 08 | Solicitudes de reserva de espacios | 2 | ● In operation |
-| 09 | Solicitudes de marketing | 2 | ● In operation |
-| 10 | Solicitudes de acreditación | 2 | ○ To document |
-| 11 | Solicitudes de formación de usuarios | 2 | ◐ In development |
-| 12 | Colecciones con Sentido | 3 | ● In operation |
-| 13 | CINAR | 3 | ◐ In development |
+| 07 | Automatización de solicitudes | 2 | ◐ In development |
+| 08 | Colecciones con Sentido | 3 | ● In operation |
+| 09 | CINAR | 3 | ◐ In development |
 
 ## How each one is documented
 
