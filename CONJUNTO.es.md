@@ -30,7 +30,7 @@ Según su propio registro, se desarrollaron con recursos tecnológicos ya dispon
 | 06 | Tablero estadístico | 2 | ◐ En desarrollo |
 | 07 | Automatización de solicitudes | 2 | ◐ En desarrollo |
 | 08 | Colecciones con Sentido | 3 | ● En operación |
-| 09 | CINAR | 3 | ◐ En desarrollo |
+| 09 | CINAR | 3 | ● En operación |
 
 ## Cómo se documenta cada una
 

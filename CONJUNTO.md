@@ -30,7 +30,7 @@ According to their own registry, they were developed with technology resources a
 | 06 | Tablero estadístico | 2 | ◐ In development |
 | 07 | Automatización de solicitudes | 2 | ◐ In development |
 | 08 | Colecciones con Sentido | 3 | ● In operation |
-| 09 | CINAR | 3 | ◐ In development |
+| 09 | CINAR | 3 | ● In operation |
 
 ## How each one is documented
 
