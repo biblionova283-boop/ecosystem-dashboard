@@ -378,7 +378,7 @@ body{font-size:1rem;line-height:1.6}
 }
 /* guia en movil: tarjeta compacta, con desplazamiento propio y sin tapar el contenido */
 @media (max-width:36rem){
-  .guia{left:.5rem;right:.5rem;width:auto;transform:none;bottom:max(.5rem,env(safe-area-inset-bottom));padding:.55rem .8rem .7rem;max-height:44vh;overflow-y:auto;overscroll-behavior:contain;border-radius:14px}
+  .guia{left:.5rem;right:.5rem;width:auto;transform:none;bottom:max(.5rem,env(safe-area-inset-bottom));padding:.55rem .8rem .7rem;max-height:64vh;overflow-y:auto;overscroll-behavior:contain;border-radius:14px}
   html.anim .guia:not([hidden]){animation:guiaInM .3s ease both}
   .guia .gp{margin-bottom:.45rem}
   .guia .gk{font-size:.68rem}
@@ -388,7 +388,7 @@ body{font-size:1rem;line-height:1.6}
   .guia .gb{margin-top:.5rem;gap:.35rem;flex-wrap:wrap}
   .guia .gb button{flex:1 1 auto;padding:.4rem .6rem;font-size:.78rem;min-height:44px;white-space:nowrap}
   .guia .gs{margin-left:0}
-  html.guia-abierta body{padding-bottom:46vh}
+  html.guia-abierta body{padding-bottom:66vh}
 }
 @keyframes guiaInM{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .nar{display:grid;gap:.5rem;padding:.7rem .8rem;border-radius:12px;background:var(--verde-f);border:1px solid var(--verde-m)}
@@ -472,6 +472,20 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
   footer{background:#fff;color:#000;border-top:2px solid #000}
 }
 </style>
+<style id="guia-unif">
+.guia{padding-top:.85rem}
+.guia #gs,.guia .gs{position:absolute;top:.6rem;right:.7rem;margin:0;min-height:2rem;padding:.35rem .8rem;font-size:.74rem}
+.guia .gk{padding-right:5.5rem}
+.guia .gnav{display:flex;gap:.5rem;margin-top:.7rem}
+.guia .gnav button{flex:1 1 0;justify-content:center;min-height:2.6rem;font-size:.88rem}
+.guia .gtools{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}
+.guia .gtools>*{display:inline-flex;align-items:center;justify-content:center;min-height:2.4rem;padding:.45rem .95rem;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:transparent;color:#fff;text-decoration:none;font:500 .82rem/1 var(--sans,system-ui,sans-serif);cursor:pointer;white-space:nowrap}
+.guia .gtools>*:hover{background:rgba(255,255,255,.14)}
+.guia .gtools>[hidden]{display:none}
+.guia .gtools>[aria-pressed=true]{background:rgba(255,255,255,.22);border-color:#fff}
+.guia .gtools>.rep{background:var(--verde,#7FB536);border-color:var(--verde,#7FB536);color:#1d2b0b;font-weight:600}
+@media (max-width:36rem){.guia .gnav button{min-height:46px;font-size:.9rem}.guia .gtools{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.guia .gtools>*{min-height:42px;padding:.3rem .4rem;font-size:.76rem}.guia .gtools{margin-top:.4rem}.guia .gnav{margin-top:.5rem}.guia .gx{font-size:.92rem;line-height:1.4}.guia .gk{padding-right:5rem}}
+</style>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -499,16 +513,16 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
       <circle class="nd" style="--k:3" cx="244" cy="182" r="21"></circle><text class="pn2" x="244" y="186">3</text><text x="244" y="226">Academia</text>
     </svg>
     <canvas class="eco3d" id="eco3d" aria-hidden="true"></canvas>
-    <p class="ojo">14 iniciativas · 3 pilares</p>
+    <p class="ojo">13 iniciativas · 3 pilares</p>
     <h1>Biblio<em>Nova</em></h1>
-    <p class="sub"><b>Las bibliotecas se niegan a morir: se reinventan.</b> Catorce iniciativas digitales con las que una biblioteca universitaria se adapta a las tecnologías emergentes.</p>
+    <p class="sub"><b>Las bibliotecas se niegan a morir: se reinventan.</b> Trece iniciativas digitales con las que una biblioteca universitaria se adapta a las tecnologías emergentes.</p>
     <div id="guia-i"></div>
   </div>
 </header>
 <main id="contenido" class="cont">
   <section class="resumen" id="resumen" aria-label="Los tres pilares">
     <a class="pc pc-p1" href="#p1"><span class="pn" aria-hidden="true">1</span><h2>Experiencia de usuario</h2><p>La atención de siempre de una biblioteca —orientar, enseñar a buscar, acercar los recursos— ahora en digital y a cualquier hora.</p><span class="pc-l"><span>Experiencias de aprendizaje</span><span>BiblioClick</span><span>Intellectus</span><span>Librín</span></span><span class="pc-n"><b>4</b> iniciativas</span><span class="pc-v">Ver iniciativas ↓</span></a>
-    <a class="pc pc-p2" href="#p2"><span class="pn" aria-hidden="true">2</span><h2>Gestión institucional</h2><p>Procesos y datos de la biblioteca resueltos con herramientas propias.</p><span class="pc-l"><span>Tablero SROI</span><span>Tablero estadístico</span><span>Tablero de adquisiciones</span><span>Catalog-IA</span><span>Solicitudes de reserva de espacios</span><span>Solicitudes de marketing</span><span>Solicitudes de acreditación</span><span>Solicitudes de formación de usuarios</span></span><span class="pc-n"><b>8</b> iniciativas</span><span class="pc-v">Ver iniciativas ↓</span></a>
+    <a class="pc pc-p2" href="#p2"><span class="pn" aria-hidden="true">2</span><h2>Gestión institucional</h2><p>Procesos y datos de la biblioteca resueltos con herramientas propias.</p><span class="pc-l"><span>Tablero SROI</span><span>Tablero estadístico</span><span>Catalog-IA</span><span>Solicitudes de reserva de espacios</span><span>Solicitudes de marketing</span><span>Solicitudes de acreditación</span><span>Solicitudes de formación de usuarios</span></span><span class="pc-n"><b>7</b> iniciativas</span><span class="pc-v">Ver iniciativas ↓</span></a>
     <a class="pc pc-p3" href="#p3"><span class="pn" aria-hidden="true">3</span><h2>Academia</h2><p>Apoyo a la investigación y a la construcción de colecciones con criterio.</p><span class="pc-l"><span>Colecciones con Sentido</span><span>CINAR</span></span><span class="pc-n"><b>2</b> iniciativas</span><span class="pc-v">Ver iniciativas ↓</span></a>
   </section>
   <p class="conteo-est" aria-label="Estados registrados"><span><span aria-hidden="true">●</span> <b>7</b> en operación</span><span><span aria-hidden="true">◐</span> <b>5</b> en desarrollo</span><span><span aria-hidden="true">◇</span> <b>0</b> en proyección</span><span><span aria-hidden="true">○</span> <b>2</b> por documentar</span></p>
@@ -670,30 +684,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
         <li>
           <article class="tarjeta rv" id="ini-07" aria-labelledby="ini-07-t" data-estado="desarrollo">
             <div class="fila"><span class="id">Gestión institucional</span><span class="estado desarrollo">En desarrollo</span></div>
-            <h3 id="ini-07-t">Tablero de adquisiciones</h3>
-            <p class="que">Tablero para seguir el presupuesto de adquisición de recursos.</p>
-            <dl class="cifras"><div class="cero"><dd>0</dd><dt>informes enlazados</dt></div></dl>
-            
-            <details class="mas">
-              <summary>Ver detalle</summary>
-              <div class="mas-c">
-                <div class="nar"><p class="nar-k">La historia, según la ficha</p><p class="nar-f">El Tablero de adquisiciones busca mostrar, en un solo lugar, cuánto del presupuesto de recursos se ha ejecutado.</p><ol class="nar-l"><li><b>El problema</b>El presupuesto de recursos se ejecuta a lo largo del año en muchas compras y suscripciones, y saber cuánto se ha gastado y cuánto queda requiere consolidar información dispersa.</li><li><b>La solución</b>Un tablero para seguir esa ejecución presupuestal en un solo lugar, para recursos bibliográficos y digitales, con la idea de conectarlo con el resto del tablero de gestión.</li><li><b>Hoy y lo que falta</b>Está en desarrollo, sin informe enlazado ni evidencia pública de cómo está construido. No hay cifras.</li></ol></div>
-                
-                <dl class="porq"><div><dt>Para quién</dt><dd class="">Dirección de biblioteca y áreas administrativas.</dd></div><div><dt>Por qué se creó</dt><dd class="">Dar seguimiento a la ejecución presupuestal de recursos bibliográficos y digitales.</dd></div></dl>
-                
-                <ol class="ruta" aria-label="Ruta de documentación"><li class="pv"><span class="pt" aria-hidden="true"></span><b>1 · El antes</b><span>sin línea base</span></li><li class="dc"><span class="pt" aria-hidden="true"></span><b>2 · Lo que existe hoy</b><span>declarado</span></li><li class="pv"><span class="pt" aria-hidden="true"></span><b>3 · El después</b><span>sin comparación</span></li><li class="pv"><span class="pt" aria-hidden="true"></span><b>4 · La evidencia</b><span>sin enlace</span></li></ol>
-                <p class="antes"><b>Antes:</b> por documentar. Cómo se seguía la ejecución del presupuesto.</p>
-                <ul class="filas"><li class="fr dc"><span class="tg">Declarado</span>Panel de seguimiento de la biblioteca, corte 9 oct 2026: en desarrollo («ejecución presupuestal»), sin enlace publicado</li><li class="fr pv"><span class="tg">Por validar</span>Informe, fuentes de datos, responsable y fecha prevista</li></ul>
-              </div>
-            </details>
-            
-            <div class="bts"><a class="bt fi" href="https://docs.google.com/document/d/1NH1vdGtX4lfQQSlfgt01Pm9GXJX6znouk8jIXUfd4ns/preview" target="_blank" rel="noopener noreferrer" aria-label="Ficha: Tablero de adquisiciones (se abre en otra pestaña)">Ficha <span aria-hidden="true">&#8599;</span></a><a class="bt gh" href="https://github.com/biblionova283-boop/institutional-management/tree/main/tablero-de-adquisiciones" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Tablero de adquisiciones (se abre en otra pestaña)">GitHub <span aria-hidden="true">&#8599;</span></a></div>
-          </article>
-        </li>
-        <li>
-          <article class="tarjeta rv" id="ini-08" aria-labelledby="ini-08-t" data-estado="desarrollo">
-            <div class="fila"><span class="id">Gestión institucional</span><span class="estado desarrollo">En desarrollo</span></div>
-            <h3 id="ini-08-t">Catalog-IA</h3>
+            <h3 id="ini-07-t">Catalog-IA</h3>
             <p class="que">Modelo de lenguaje que propone metadatos, materias y clasificación para los registros.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>pruebas piloto registradas</dt></div></dl>
             
@@ -714,9 +705,9 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
           </article>
         </li>
         <li>
-          <article class="tarjeta rv" id="ini-09" aria-labelledby="ini-09-t" data-estado="operacion">
+          <article class="tarjeta rv" id="ini-08" aria-labelledby="ini-08-t" data-estado="operacion">
             <div class="fila"><span class="id">Gestión institucional</span><span class="estado operacion">En operación</span></div>
-            <h3 id="ini-09-t">Solicitudes de reserva de espacios</h3>
+            <h3 id="ini-08-t">Solicitudes de reserva de espacios</h3>
             <p class="que">Servicio para reservar salas, computadores y espacios colaborativos.</p>
             <dl class="cifras"><div class=""><dd>8.874</dd><dt>reservas en total (corte 9 oct 2026)</dt></div><div class=""><dd>3</dd><dt>sedes</dt></div><div class=""><dd>4</dd><dt>componentes declarados</dt></div></dl>
             
@@ -737,9 +728,9 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
           </article>
         </li>
         <li>
-          <article class="tarjeta rv" id="ini-10" aria-labelledby="ini-10-t" data-estado="operacion">
+          <article class="tarjeta rv" id="ini-09" aria-labelledby="ini-09-t" data-estado="operacion">
             <div class="fila"><span class="id">Gestión institucional</span><span class="estado operacion">En operación</span></div>
-            <h3 id="ini-10-t">Solicitudes de marketing</h3>
+            <h3 id="ini-09-t">Solicitudes de marketing</h3>
             <p class="que">Ruta para pedir apoyo de comunicación a la biblioteca.</p>
             <dl class="cifras"><div class=""><dd>64</dd><dt>solicitudes (corte 9 oct 2026)</dt></div></dl>
             
@@ -760,9 +751,9 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
           </article>
         </li>
         <li>
-          <article class="tarjeta rv" id="ini-11" aria-labelledby="ini-11-t" data-estado="verificar">
+          <article class="tarjeta rv" id="ini-10" aria-labelledby="ini-10-t" data-estado="verificar">
             <div class="fila"><span class="id">Gestión institucional</span><span class="estado verificar">Por documentar</span></div>
-            <h3 id="ini-11-t">Solicitudes de acreditación</h3>
+            <h3 id="ini-10-t">Solicitudes de acreditación</h3>
             <p class="que">Ruta para solicitar apoyo en procesos de acreditación.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>flujos automatizados confirmados</dt></div></dl>
             
@@ -783,9 +774,9 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
           </article>
         </li>
         <li>
-          <article class="tarjeta rv" id="ini-12" aria-labelledby="ini-12-t" data-estado="desarrollo">
+          <article class="tarjeta rv" id="ini-11" aria-labelledby="ini-11-t" data-estado="desarrollo">
             <div class="fila"><span class="id">Gestión institucional</span><span class="estado desarrollo">En desarrollo</span></div>
-            <h3 id="ini-12-t">Solicitudes de formación de usuarios</h3>
+            <h3 id="ini-11-t">Solicitudes de formación de usuarios</h3>
             <p class="que">Flujo para solicitar capacitaciones de la biblioteca.</p>
             <dl class="cifras"><div class="cero"><dd>0</dd><dt>formularios confirmados</dt></div></dl>
             
@@ -814,9 +805,9 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
       </div>
       <ul class="rejilla">
         <li>
-          <article class="tarjeta rv" id="ini-13" aria-labelledby="ini-13-t" data-estado="operacion">
+          <article class="tarjeta rv" id="ini-12" aria-labelledby="ini-12-t" data-estado="operacion">
             <div class="fila"><span class="id">Academia</span><span class="estado operacion">En operación</span></div>
-            <h3 id="ini-13-t">Colecciones con Sentido</h3>
+            <h3 id="ini-12-t">Colecciones con Sentido</h3>
             <p class="que">Informe consultable de colecciones, con filtros por título y por asignatura.</p>
             <dl class="cifras"><div class=""><dd>2</dd><dt>páginas</dt></div><div class=""><dd>2</dd><dt>filtros</dt></div><div class=""><dd>2</dd><dt>tablas</dt></div></dl>
             
@@ -837,9 +828,9 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
           </article>
         </li>
         <li>
-          <article class="tarjeta rv" id="ini-14" aria-labelledby="ini-14-t" data-estado="desarrollo">
+          <article class="tarjeta rv" id="ini-13" aria-labelledby="ini-13-t" data-estado="desarrollo">
             <div class="fila"><span class="id">Academia</span><span class="estado desarrollo">En desarrollo</span></div>
-            <h3 id="ini-14-t">CINAR</h3>
+            <h3 id="ini-13-t">CINAR</h3>
             <p class="que">Portal dentro de la biblioteca, especializado en acompañar a quien investiga: cómo publicar, medir el impacto y dar visibilidad a su trabajo, con acceso abierto, herramientas, métricas, un sistema institucional y asesores.</p>
             <dl class="cifras"><div class=""><dd>8</dd><dt>plataformas de acceso abierto listadas</dt></div><div class=""><dd>7</dd><dt>alternativas suscritas</dt></div><div class=""><dd>34</dd><dt>herramientas de investigación listadas</dt></div></dl>
             
@@ -863,7 +854,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     </section>
   </div>
   
-  <section class="mix" id="evidencia" aria-labelledby="mix-t"><h2 id="mix-t" class="mix-t">La evidencia de un vistazo</h2><p class="mix-s">Cada iniciativa se documenta en cuatro pasos (antes, lo que existe hoy, después, evidencia): 56 pasos en total. Cada barra muestra cuántos se vieron, se declaran o faltan por validar.</p><div class="mixr"><p class="mixn"><b>Las 14 iniciativas</b><span>19 vistos · 6 declarados · 31 por validar</span></p><div class="mixb" role="img" aria-label="Las 14 iniciativas: 19 vistos, 6 declarados, 31 por validar de 56 pasos"><span class="seg vs" style="--w:33.9%" title="19 visto"></span><span class="seg dc" style="--w:10.7%" title="6 declarado"></span><span class="seg pv" style="--w:55.4%" title="31 por validar"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p1" aria-hidden="true">1</span><span class="mixpt">Experiencia de usuario<small>La atención de siempre de una biblioteca —orientar, enseñar a buscar, acercar los recursos— ahora en digital y a cualquier hora.</small></span></b><span>7 vistos · 2 declarados · 7 por validar</span></p><div class="mixb" role="img" aria-label="1 · Experiencia de usuario: 7 vistos, 2 declarados, 7 por validar de 16 pasos"><span class="seg vs" style="--w:43.8%" title="7 visto"></span><span class="seg dc" style="--w:12.5%" title="2 declarado"></span><span class="seg pv" style="--w:43.8%" title="7 por validar"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p2" aria-hidden="true">2</span><span class="mixpt">Gestión institucional<small>Procesos y datos de la biblioteca resueltos con herramientas propias.</small></span></b><span>8 vistos · 4 declarados · 20 por validar</span></p><div class="mixb" role="img" aria-label="2 · Gestión institucional: 8 vistos, 4 declarados, 20 por validar de 32 pasos"><span class="seg vs" style="--w:25.0%" title="8 visto"></span><span class="seg dc" style="--w:12.5%" title="4 declarado"></span><span class="seg pv" style="--w:62.5%" title="20 por validar"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p3" aria-hidden="true">3</span><span class="mixpt">Academia<small>Apoyo a la investigación y a la construcción de colecciones con criterio.</small></span></b><span>4 vistos · 0 declarados · 4 por validar</span></p><div class="mixb" role="img" aria-label="3 · Academia: 4 vistos, 0 declarados, 4 por validar de 8 pasos"><span class="seg vs" style="--w:50.0%" title="4 visto"></span><span class="seg pv" style="--w:50.0%" title="4 por validar"></span></div></div><div class="mixl-w"><button type="button" class="mixl" data-l="vs"><span class="sw vs"></span>Visto</button><button type="button" class="mixl" data-l="dc"><span class="sw dc"></span>Declarado</button><button type="button" class="mixl" data-l="pv"><span class="sw pv"></span>Por validar</button></div></section>
+  <section class="mix" id="evidencia" aria-labelledby="mix-t"><h2 id="mix-t" class="mix-t">La evidencia de un vistazo</h2><p class="mix-s">Cada iniciativa se documenta en cuatro pasos (antes, lo que existe hoy, después, evidencia): 52 pasos en total. Cada barra muestra cuántos se vieron, se declaran o faltan por validar.</p><div class="mixr"><p class="mixn"><b>Las 13 iniciativas</b><span>19 vistos · 5 declarados · 28 por validar</span></p><div class="mixb" role="img" aria-label="Las 13 iniciativas: 19 vistos, 5 declarados, 28 por validar de 52 pasos"><span class="seg vs" style="--w:36.5%" title="19 visto"></span><span class="seg dc" style="--w:9.6%" title="5 declarado"></span><span class="seg pv" style="--w:53.8%" title="28 por validar"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p1" aria-hidden="true">1</span><span class="mixpt">Experiencia de usuario<small>La atención de siempre de una biblioteca —orientar, enseñar a buscar, acercar los recursos— ahora en digital y a cualquier hora.</small></span></b><span>7 vistos · 2 declarados · 7 por validar</span></p><div class="mixb" role="img" aria-label="1 · Experiencia de usuario: 7 vistos, 2 declarados, 7 por validar de 16 pasos"><span class="seg vs" style="--w:43.8%" title="7 visto"></span><span class="seg dc" style="--w:12.5%" title="2 declarado"></span><span class="seg pv" style="--w:43.8%" title="7 por validar"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p2" aria-hidden="true">2</span><span class="mixpt">Gestión institucional<small>Procesos y datos de la biblioteca resueltos con herramientas propias.</small></span></b><span>8 vistos · 3 declarados · 17 por validar</span></p><div class="mixb" role="img" aria-label="2 · Gestión institucional: 8 vistos, 3 declarados, 17 por validar de 28 pasos"><span class="seg vs" style="--w:25.0%" title="8 visto"></span><span class="seg dc" style="--w:12.5%" title="4 declarado"></span><span class="seg pv" style="--w:62.5%" title="20 por validar"></span></div></div><div class="mixr"><p class="mixn"><b class="mixp"><span class="pn pn-p3" aria-hidden="true">3</span><span class="mixpt">Academia<small>Apoyo a la investigación y a la construcción de colecciones con criterio.</small></span></b><span>4 vistos · 0 declarados · 4 por validar</span></p><div class="mixb" role="img" aria-label="3 · Academia: 4 vistos, 0 declarados, 4 por validar de 8 pasos"><span class="seg vs" style="--w:50.0%" title="4 visto"></span><span class="seg pv" style="--w:50.0%" title="4 por validar"></span></div></div><div class="mixl-w"><button type="button" class="mixl" data-l="vs"><span class="sw vs"></span>Visto</button><button type="button" class="mixl" data-l="dc"><span class="sw dc"></span>Declarado</button><button type="button" class="mixl" data-l="pv"><span class="sw pv"></span>Por validar</button></div></section>
   <div class="leer-b" id="como-leer">
     <p class="k leer">Cómo leer los datos de cada iniciativa</p>
     <ul class="pills" aria-label="Cómo leer los datos de cada iniciativa">
@@ -875,14 +866,14 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
       <div>
         <p class="k">Qué es BiblioNova</p>
         <h2>Una biblioteca que se adapta</h2>
-        <p>Catorce iniciativas digitales que responden a una necesidad de usuarios, de gestión o de academia.</p>
+        <p>Trece iniciativas digitales que responden a una necesidad de usuarios, de gestión o de academia.</p>
       </div>
       <div>
         <p class="k">Qué integra</p>
         <h2>Tres pilares</h2>
         <ul>
           <li><b>1</b> Experiencia de usuario: 4</li>
-          <li><b>2</b> Gestión institucional: 8</li>
+          <li><b>2</b> Gestión institucional: 7</li>
           <li><b>3</b> Academia: 2</li>
         </ul>
       </div>
@@ -981,7 +972,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
   aplicar();
 
   /* recorrido guiado: sin IA, con el texto de las propias fichas */
-  var NAR = [{"n":"01","t":"ApropIA","s":"Curso introductorio y práctico sobre el uso responsable de la inteligencia artificial en la vida universitaria. Redirige a la plataforma donde las personas pueden certificarse en los cursos disponibles allí.","u":"https://docs.google.com/document/d/1egnoI7szKt8KbmOVFNObDeFR37TUPmdOT44L5UvDkJA/preview","r":"https://biblionova283-boop.github.io/user-experience/apropia/demo/?lang=es&v=2"},{"n":"02","t":"BiblioClick","s":"Portada que organiza los recursos digitales de la biblioteca por facultad, programa y área de conocimiento.","u":"https://docs.google.com/document/d/13tOwSf59CVGVl88UiS_LogxeuUYG9vthbooi_v1ZEiY/preview","r":"https://biblionova283-boop.github.io/user-experience/biblioclick/demo/?lang=es&v=2"},{"n":"03","t":"Intellectus","s":"Suite de agentes de inteligencia artificial (Gems) entrenados con una metodología propia, para que buscar, citar e investigar con IA sea más amigable.","u":"https://docs.google.com/document/d/11q6WIjb3jRdUzZYRMaSPDasaTk4-uN3-a-B8XOlSmSc/preview","r":"https://biblionova283-boop.github.io/user-experience/intellectus/demo/?lang=es&v=2"},{"n":"04","t":"Librín","s":"Mascota y asistente virtual de la biblioteca digital. Conectado a Koha, podrá renovar préstamos, buscar un libro físico y dar información de la biblioteca desde el chat; además guía con botones el acceso, las reservas de espacios, el soporte y las bases de datos.","u":"https://docs.google.com/document/d/10f7DAwfGbnIZg0RLPc6vW-mZJm-iae2ym1nHu7Gylws/preview","r":"https://biblionova283-boop.github.io/user-experience/librin/demo/?lang=es&v=2"},{"n":"05","t":"Tablero SROI","s":"Tablero de costos por recurso y año, pensado para estimar el retorno social de la inversión.","u":"https://docs.google.com/document/d/1ermUmBkErbYgd1n7f4aAujtP0gOY0asQ87sz7IHNSQE/preview","r":"https://biblionova283-boop.github.io/institutional-management/tablero-sroi/demo/?lang=es&v=1"},{"n":"06","t":"Tablero estadístico","s":"Tablero de indicadores de gestión de la biblioteca, en desarrollo.","u":"https://docs.google.com/document/d/1dvLPDKAXFa2QtiAAPDDS8837NDslTGvQ8XGObuftu2A/preview","r":""},{"n":"07","t":"Tablero de adquisiciones","s":"Tablero para seguir el presupuesto de adquisición de recursos.","u":"https://docs.google.com/document/d/1NH1vdGtX4lfQQSlfgt01Pm9GXJX6znouk8jIXUfd4ns/preview","r":""},{"n":"08","t":"Catalog-IA","s":"Modelo de lenguaje que propone metadatos, materias y clasificación para los registros.","u":"https://docs.google.com/document/d/1jOiBM_-M4x-yRMoCif39PW-nD6UgbXWZrahCwdUzMbM/preview","r":""},{"n":"09","t":"Solicitudes de reserva de espacios","s":"Servicio para reservar salas, computadores y espacios colaborativos.","u":"https://docs.google.com/document/d/1BpwwrpxJ5zs6SWL4vWe6PnoVcTF6JSEwbBuv5oBxLHc/preview","r":""},{"n":"10","t":"Solicitudes de marketing","s":"Ruta para pedir apoyo de comunicación a la biblioteca.","u":"https://docs.google.com/document/d/163pED1b-Z2L_9D0OvsyjpyPyavo797WdOKhxMgdz2WA/preview","r":""},{"n":"11","t":"Solicitudes de acreditación","s":"Ruta para solicitar apoyo en procesos de acreditación.","u":"https://docs.google.com/document/d/1ry0JrrUaa2xpnrJ6Y8jwtuLI1XZn5LC4BjReIAGktFs/preview","r":""},{"n":"12","t":"Solicitudes de formación de usuarios","s":"Flujo para solicitar capacitaciones de la biblioteca.","u":"https://docs.google.com/document/d/1ZOh7Ngc3qid3lhdpbtpwbHTFiuegNk_XEcXCP9eDCTI/preview","r":""},{"n":"13","t":"Colecciones con Sentido","s":"Informe consultable de colecciones, con filtros por título y por asignatura.","u":"https://docs.google.com/document/d/1Vg6ZRHJYpOdvmFikcLXv-hi6vbOSxyaF2pPLeUyFhKc/preview","r":"https://biblionova283-boop.github.io/academia/colecciones-con-sentido/demo/?lang=es&v=1"},{"n":"14","t":"CINAR","s":"Portal dentro de la biblioteca, especializado en acompañar a quien investiga: cómo publicar, medir el impacto y dar visibilidad a su trabajo, con acceso abierto, herramientas, métricas, un sistema institucional y asesores.","u":"https://docs.google.com/document/d/127EIBuMiFjXG6zzuJB-gDZlZc9njJQE5twMpHKfrrqg/preview","r":""}];
+  var NAR = [{"n":"01","t":"ApropIA","s":"Curso introductorio y práctico sobre el uso responsable de la inteligencia artificial en la vida universitaria. Redirige a la plataforma donde las personas pueden certificarse en los cursos disponibles allí.","u":"https://docs.google.com/document/d/1egnoI7szKt8KbmOVFNObDeFR37TUPmdOT44L5UvDkJA/preview","r":"https://biblionova283-boop.github.io/user-experience/apropia/demo/?lang=es&v=2"},{"n":"02","t":"BiblioClick","s":"Portada que organiza los recursos digitales de la biblioteca por facultad, programa y área de conocimiento.","u":"https://docs.google.com/document/d/13tOwSf59CVGVl88UiS_LogxeuUYG9vthbooi_v1ZEiY/preview","r":"https://biblionova283-boop.github.io/user-experience/biblioclick/demo/?lang=es&v=2"},{"n":"03","t":"Intellectus","s":"Suite de agentes de inteligencia artificial (Gems) entrenados con una metodología propia, para que buscar, citar e investigar con IA sea más amigable.","u":"https://docs.google.com/document/d/11q6WIjb3jRdUzZYRMaSPDasaTk4-uN3-a-B8XOlSmSc/preview","r":"https://biblionova283-boop.github.io/user-experience/intellectus/demo/?lang=es&v=2"},{"n":"04","t":"Librín","s":"Mascota y asistente virtual de la biblioteca digital. Conectado a Koha, podrá renovar préstamos, buscar un libro físico y dar información de la biblioteca desde el chat; además guía con botones el acceso, las reservas de espacios, el soporte y las bases de datos.","u":"https://docs.google.com/document/d/10f7DAwfGbnIZg0RLPc6vW-mZJm-iae2ym1nHu7Gylws/preview","r":"https://biblionova283-boop.github.io/user-experience/librin/demo/?lang=es&v=2"},{"n":"05","t":"Tablero SROI","s":"Tablero de costos por recurso y año, pensado para estimar el retorno social de la inversión.","u":"https://docs.google.com/document/d/1ermUmBkErbYgd1n7f4aAujtP0gOY0asQ87sz7IHNSQE/preview","r":"https://biblionova283-boop.github.io/institutional-management/tablero-sroi/demo/?lang=es&v=1"},{"n":"06","t":"Tablero estadístico","s":"Tablero de indicadores de gestión de la biblioteca, en desarrollo.","u":"https://docs.google.com/document/d/1dvLPDKAXFa2QtiAAPDDS8837NDslTGvQ8XGObuftu2A/preview","r":""},{"n":"07","t":"Catalog-IA","s":"Modelo de lenguaje que propone metadatos, materias y clasificación para los registros.","u":"https://docs.google.com/document/d/1jOiBM_-M4x-yRMoCif39PW-nD6UgbXWZrahCwdUzMbM/preview","r":""},{"n":"08","t":"Solicitudes de reserva de espacios","s":"Servicio para reservar salas, computadores y espacios colaborativos.","u":"https://docs.google.com/document/d/1BpwwrpxJ5zs6SWL4vWe6PnoVcTF6JSEwbBuv5oBxLHc/preview","r":""},{"n":"09","t":"Solicitudes de marketing","s":"Ruta para pedir apoyo de comunicación a la biblioteca.","u":"https://docs.google.com/document/d/163pED1b-Z2L_9D0OvsyjpyPyavo797WdOKhxMgdz2WA/preview","r":""},{"n":"10","t":"Solicitudes de acreditación","s":"Ruta para solicitar apoyo en procesos de acreditación.","u":"https://docs.google.com/document/d/1ry0JrrUaa2xpnrJ6Y8jwtuLI1XZn5LC4BjReIAGktFs/preview","r":""},{"n":"11","t":"Solicitudes de formación de usuarios","s":"Flujo para solicitar capacitaciones de la biblioteca.","u":"https://docs.google.com/document/d/1ZOh7Ngc3qid3lhdpbtpwbHTFiuegNk_XEcXCP9eDCTI/preview","r":""},{"n":"12","t":"Colecciones con Sentido","s":"Informe consultable de colecciones, con filtros por título y por asignatura.","u":"https://docs.google.com/document/d/1Vg6ZRHJYpOdvmFikcLXv-hi6vbOSxyaF2pPLeUyFhKc/preview","r":"https://biblionova283-boop.github.io/academia/colecciones-con-sentido/demo/?lang=es&v=1"},{"n":"13","t":"CINAR","s":"Portal dentro de la biblioteca, especializado en acompañar a quien investiga: cómo publicar, medir el impacto y dar visibilidad a su trabajo, con acceso abierto, herramientas, métricas, un sistema institucional y asesores.","u":"https://docs.google.com/document/d/127EIBuMiFjXG6zzuJB-gDZlZc9njJQE5twMpHKfrrqg/preview","r":""}];
   var synth = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null;
   /* ---------- motor de voz: elige voz por idioma, parte en frases, vigila bloqueos ---------- */
   var BNV = (function () {
@@ -1023,8 +1014,8 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     };
   })();
     var pasos = [
-    { k: "Presentación", t: "Qué es BiblioNova", s: "Catorce iniciativas digitales con las que una biblioteca universitaria se adapta a las tecnologías emergentes, en tres pilares: Experiencia de usuario, Gestión institucional y Academia.", sel: "#inicio" },
-    { k: "Presentación", t: "Los tres pilares", s: "Experiencia de usuario (4), Gestión institucional (8) y Academia (2). Toca un pilar, o un libro de la animación, para ver sus iniciativas.", sel: "#resumen" },
+    { k: "Presentación", t: "Qué es BiblioNova", s: "Trece iniciativas digitales con las que una biblioteca universitaria se adapta a las tecnologías emergentes, en tres pilares: Experiencia de usuario, Gestión institucional y Academia.", sel: "#inicio" },
+    { k: "Presentación", t: "Los tres pilares", s: "Experiencia de usuario (4), Gestión institucional (7) y Academia (2). Toca un pilar, o un libro de la animación, para ver sus iniciativas.", sel: "#resumen" },
     { k: "Cómo leer", t: "Visto, declarado o por validar", s: "Visto: se leyó directamente. Declarado: lo dice un registro. Por validar: falta verlo.", sel: ".pills" }
   ];
   NAR.forEach(function (n, i) { pasos.push({ k: "Iniciativa " + n.n + " de " + NAR.length, t: n.t, s: n.s, card: i, u: n.u, r: n.r }); });
@@ -1035,15 +1026,15 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
   pasos.splice(2, 0, { k: "Pilar 1", t: "Experiencia de usuario: lo de siempre, ahora en digital", s: "En una biblioteca siempre se ha orientado a quien llega: enseñar a buscar y a citar, indicar el recurso adecuado y resolver dudas. Las cuatro iniciativas de este pilar toman esa tarea y la llevan a lo digital: las experiencias de aprendizaje complementan el servicio de alfabetización informacional y están disponibles a cualquier hora; BiblioClick organiza los recursos por facultad; Intellectus enseña a buscar con asistentes de IA; y Librín, en proyección, responderá sobre los servicios.", sel: "#aa" });
 
   /* narrativa tomada de las fichas tecnicas */
-  (function () { var N = ["Esta ruta ordena en un solo canal los pedidos de comunicación a la biblioteca y los deja registrados. Está en operación con 64 solicitudes reportadas por el equipo, sin periodo definido. El alcance y el flujo de entrada aún se documentan.","Esta ruta da un punto de entrada claro para pedir a la biblioteca apoyo en un proceso de acreditación. Está por documentar: no se demuestra que sea un flujo automatizado ni hay cifras de solicitudes atendidas.","Este flujo reúne en un solo lugar los pedidos de capacitación a la biblioteca para programarlos y contarlos con orden. Está en desarrollo, sin formulario confirmado ni cifras de solicitudes o de capacitaciones realizadas.","Colecciones con Sentido permite consultar la colección de la biblioteca por título y por asignatura desde un informe abierto. El informe está publicado, pero sus dos tablas se vieron vacías y no se probó una búsqueda; esa verificación es el primer paso.","CINAR reúne en una sola página cómo publicar, medir el impacto y dar visibilidad a la investigación, con herramientas, métricas, un sistema institucional y asesores. El hub está publicado y lista 34 herramientas, 8 plataformas de acceso abierto y 5 de métricas (conteos de lo listado, no de uso). Falta demostrar cuánto se usa y qué producción acompaña.","ApropIA reúne en un solo curso de cinco horas anunciadas una ruta de cinco lecciones, nueve misiones y una sección de ética, para aprender a elegir herramientas de IA y a declarar cómo se usan. Está en operación y suma 818 inscritos, que son inscripciones y no finalización. Falta demostrar cuántas personas lo terminan y qué aprenden; esa medición es el siguiente paso.","BiblioClick convierte la lista general de recursos suscritos en una portada con una entrada propia para cada facultad. Opera y registra 486.504 vistas de página en doce meses (vistas, no personas). Falta probar si las personas encuentran más rápido lo que necesitan; esa prueba de pertinencia es el siguiente paso.","Intellectus reúne ocho asistentes de IA con metodología propia para que buscar, citar e investigar con IA sea más amigable y más confiable. La suite está en operación con ocho agentes. No hay conversaciones, usuarios ni satisfacción medidos; falta demostrar cuánto se usan y qué tan bien responden.","Librín reúne en un solo chat la conversación libre y los trámites guiados, para resolver desde un único lugar las consultas y gestiones de la biblioteca. Está por documentar: el código existe y se revisó, pero no hay pruebas ejecutadas, despliegue público ni cifras de uso. Se presenta como una promesa de diseño con su camino de validación claro.","El Tablero SROI pone en un solo informe el costo y el uso de cada recurso, año por año, como base para valorar el retorno social de la inversión de la biblioteca. Está en operación con siete años de costos y uso. Un tablero de costos todavía no es un cálculo de retorno: ese cálculo no se ha visto ni documentado.","El Tablero estadístico busca reunir en un solo informe los indicadores de gestión de la biblioteca, por periodo, programa y tipo de usuario. Está en desarrollo y sin datos a la vista: se llegó al selector de cuentas y no se vieron cifras. La definición de usuario activo sigue pendiente.","El Tablero de adquisiciones busca mostrar, en un solo lugar, cuánto del presupuesto de recursos se ha ejecutado. Está en desarrollo, sin informe enlazado ni evidencia pública de cómo está construido. No hay cifras.","Catalog-IA propone la descripción, las materias y la clasificación de un registro para que la persona experta solo tenga que validarlas. Está en desarrollo y sin pruebas piloto registradas. Falta medir cuánto acierta y cuánto tiempo ahorra antes de confiar en ella.","Este servicio reemplaza el trámite por mostrador y correo con un formulario que se procesa en automático, para reservar un espacio en pocos pasos. Está en operación y suma 8.874 reservas reportadas por el equipo, sin periodo definido. Falta demostrar cuánto tiempo ahorra y qué tan satisfecha queda la comunidad."]; var ord = ["ApropIA","BiblioClick","Intellectus","Librín","Tablero SROI","Tablero estadístico","Tablero de adquisiciones","Catalog-IA","Solicitudes de reserva de espacios","Solicitudes de marketing","Solicitudes de acreditación","Solicitudes de formación de usuarios","Colecciones con Sentido","CINAR"];
+  (function () { var N = ["Esta ruta ordena en un solo canal los pedidos de comunicación a la biblioteca y los deja registrados. Está en operación con 64 solicitudes reportadas por el equipo, sin periodo definido. El alcance y el flujo de entrada aún se documentan.","Esta ruta da un punto de entrada claro para pedir a la biblioteca apoyo en un proceso de acreditación. Está por documentar: no se demuestra que sea un flujo automatizado ni hay cifras de solicitudes atendidas.","Este flujo reúne en un solo lugar los pedidos de capacitación a la biblioteca para programarlos y contarlos con orden. Está en desarrollo, sin formulario confirmado ni cifras de solicitudes o de capacitaciones realizadas.","Colecciones con Sentido permite consultar la colección de la biblioteca por título y por asignatura desde un informe abierto. El informe está publicado, pero sus dos tablas se vieron vacías y no se probó una búsqueda; esa verificación es el primer paso.","CINAR reúne en una sola página cómo publicar, medir el impacto y dar visibilidad a la investigación, con herramientas, métricas, un sistema institucional y asesores. El hub está publicado y lista 34 herramientas, 8 plataformas de acceso abierto y 5 de métricas (conteos de lo listado, no de uso). Falta demostrar cuánto se usa y qué producción acompaña.","ApropIA reúne en un solo curso de cinco horas anunciadas una ruta de cinco lecciones, nueve misiones y una sección de ética, para aprender a elegir herramientas de IA y a declarar cómo se usan. Está en operación y suma 818 inscritos, que son inscripciones y no finalización. Falta demostrar cuántas personas lo terminan y qué aprenden; esa medición es el siguiente paso.","BiblioClick convierte la lista general de recursos suscritos en una portada con una entrada propia para cada facultad. Opera y registra 486.504 vistas de página en doce meses (vistas, no personas). Falta probar si las personas encuentran más rápido lo que necesitan; esa prueba de pertinencia es el siguiente paso.","Intellectus reúne ocho asistentes de IA con metodología propia para que buscar, citar e investigar con IA sea más amigable y más confiable. La suite está en operación con ocho agentes. No hay conversaciones, usuarios ni satisfacción medidos; falta demostrar cuánto se usan y qué tan bien responden.","Librín reúne en un solo chat la conversación libre y los trámites guiados, para resolver desde un único lugar las consultas y gestiones de la biblioteca. Está por documentar: el código existe y se revisó, pero no hay pruebas ejecutadas, despliegue público ni cifras de uso. Se presenta como una promesa de diseño con su camino de validación claro.","El Tablero SROI pone en un solo informe el costo y el uso de cada recurso, año por año, como base para valorar el retorno social de la inversión de la biblioteca. Está en operación con siete años de costos y uso. Un tablero de costos todavía no es un cálculo de retorno: ese cálculo no se ha visto ni documentado.","El Tablero estadístico busca reunir en un solo informe los indicadores de gestión de la biblioteca, por periodo, programa y tipo de usuario. Está en desarrollo y sin datos a la vista: se llegó al selector de cuentas y no se vieron cifras. La definición de usuario activo sigue pendiente.","Catalog-IA propone la descripción, las materias y la clasificación de un registro para que la persona experta solo tenga que validarlas. Está en desarrollo y sin pruebas piloto registradas. Falta medir cuánto acierta y cuánto tiempo ahorra antes de confiar en ella.","Este servicio reemplaza el trámite por mostrador y correo con un formulario que se procesa en automático, para reservar un espacio en pocos pasos. Está en operación y suma 8.874 reservas reportadas por el equipo, sin periodo definido. Falta demostrar cuánto tiempo ahorra y qué tan satisfecha queda la comunidad."]; var ord = ["ApropIA","BiblioClick","Intellectus","Librín","Tablero SROI","Tablero estadístico","Catalog-IA","Solicitudes de reserva de espacios","Solicitudes de marketing","Solicitudes de acreditación","Solicitudes de formación de usuarios","Colecciones con Sentido","CINAR"];
     N = N.slice(5).concat(N.slice(0, 5));
     pasos.forEach(function (p) { var i = ord.indexOf(p.t); if (i > 1 && p.card != null) p.s = N[i]; else if (i === 1 || i === 2 || i === 3) p.s = N[i]; });
     function antes(t, nuevo) { var ix = -1; pasos.forEach(function (p, i) { if (p.t === t && p.card != null) ix = i; }); if (ix > 0) pasos.splice(ix, 0, nuevo); }
-    antes("Tablero SROI", { k: "Pilar 2", t: "Gestión institucional: decisiones con datos y trámites ordenados", s: "Procesos y datos de la biblioteca resueltos con herramientas propias: tres tableros (costos y uso, indicadores, presupuesto), un modelo que propone la catalogación y cuatro rutas de solicitud (reserva de espacios, marketing, acreditación y formación). Tres operan, cuatro están en desarrollo y una está por documentar; las cifras de cada una se declaran como reportadas por el equipo.", sel: "#p2" });
+    antes("Tablero SROI", { k: "Pilar 2", t: "Gestión institucional: decisiones con datos y trámites ordenados", s: "Procesos y datos de la biblioteca resueltos con herramientas propias: dos tableros (costos y uso, indicadores), un modelo que propone la catalogación y cuatro rutas de solicitud (reserva de espacios, marketing, acreditación y formación). Tres operan, tres están en desarrollo y una está por documentar; las cifras de cada una se declaran como reportadas por el equipo.", sel: "#p2" });
     antes("Colecciones con Sentido", { k: "Pilar 3", t: "Academia: apoyar a quien enseña y a quien investiga", s: "Dos iniciativas: Colecciones con Sentido, un informe abierto para consultar la colección por asignatura y construirla con criterio, y CINAR, la página que acompaña a la persona investigadora a publicar, medir y dar visibilidad. La primera está publicada con sus tablas por verificar; la segunda está en desarrollo, y ninguna tiene aún cifras de uso.", sel: "#p3" });
   })();
   pasos.forEach(function (p) { if (/^(Iniciativa|Initiative) /.test(p.k)) p.k = p.k.split(" ")[0]; });
-  var LB_GH = "Ver en GitHub", LB_REP = "Ver réplica (demostración)";
+  var LB = {"region":"Recorrido guiado","close":"Cerrar","prev":"Anterior","next":"Siguiente","fin":"Terminar","voice":"Narrar","sheet":"Ficha técnica","rep":"Réplica","gh":"GitHub"};
   var panel = null, paso = -1, voz = false, auto = false, tm = null, previo = null, marcado = null;
   function quitarMarca() {
     if (marcado) { marcado.classList.remove("guia-on"); marcado.classList.remove("guia-hl"); marcado = null; }
@@ -1065,12 +1056,15 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     panel.querySelector(".gk").textContent = "Paso " + (paso + 1) + " de " + pasos.length + " · " + p.k;
     panel.querySelector(".gt").textContent = p.t;
     panel.querySelector(".gx").textContent = p.s;
-    var glr = panel.querySelector(".gl");
-    if (p.u) { glr.hidden = false; glr.querySelector(".gh").href = p.u; var rp = glr.querySelector(".rep"); if (p.r) { rp.hidden = false; rp.href = p.r; } else { rp.hidden = true; } } else { glr.hidden = true; }
+    var cardEl = p.card != null ? tarjetas[p.card] : null;
+    [["a.fi", ".gf"], ["a.gh", ".gh"], ["a.rep", ".rep"]].forEach(function (q) {
+      var src = cardEl && cardEl.querySelector(".bts " + q[0]), dst = panel.querySelector(".gtools " + q[1]);
+      if (src && src.href) { dst.hidden = false; dst.href = src.href; } else { dst.hidden = true; }
+    });
     panel.querySelector(".gp i").style.width = ((paso + 1) / pasos.length * 100) + "%";
     panel.querySelector(".ga").disabled = paso === 0;
     var sg = panel.querySelector(".gn");
-    sg.textContent = paso === pasos.length - 1 ? "Terminar" : "Siguiente";
+    sg.textContent = paso === pasos.length - 1 ? LB.fin : LB.next;
     programar(p.s);
   }
   function siguiente() { if (paso >= pasos.length - 1) cerrar(); else ir(paso + 1); }
@@ -1108,44 +1102,35 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     if (previo && previo.focus) previo.focus();
   }
   function armar() {
-    panel = el("section", { "class": "guia", role: "region", "aria-label": "Recorrido guiado", hidden: "" });
+    panel = el("section", { "class": "guia", role: "region", "aria-label": LB.region, hidden: "" });
+    var xb = el("button", { type: "button", "class": "gs" }, LB.close);
+    xb.addEventListener("click", cerrar);
+    panel.appendChild(xb);
     var bar = el("div", { "class": "gp", "aria-hidden": "true" }); bar.appendChild(el("i"));
     panel.appendChild(bar);
     panel.appendChild(el("p", { "class": "gk" }));
     panel.appendChild(el("h2", { "class": "gt" }));
     panel.appendChild(el("p", { "class": "gx", "aria-live": "polite" }));
-    var glw = el("div", { "class": "gl", hidden: "" });
-    var ga1 = el("a", { "class": "gh", target: "_blank", rel: "noopener noreferrer" });
-    ga1.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
-    ga1.appendChild(doc.createTextNode(LB_GH));
-    var ga2 = el("a", { "class": "rep", target: "_blank", rel: "noopener noreferrer" }, LB_REP);
-    glw.appendChild(ga1); glw.appendChild(ga2);
-    panel.appendChild(glw);
-    var fila = el("div", { "class": "gb" });
-    var ant = el("button", { type: "button", "class": "ga" }, "Anterior");
-    var sig = el("button", { type: "button", "class": "gn pr" }, "Siguiente");
+    var nav = el("div", { "class": "gnav" });
+    var ant = el("button", { type: "button", "class": "ga" }, LB.prev);
+    var sig = el("button", { type: "button", "class": "gn pr" }, LB.next);
     ant.addEventListener("click", function () { ir(paso - 1); });
     sig.addEventListener("click", siguiente);
-    fila.appendChild(ant); fila.appendChild(sig);
-    var bA = el("button", { type: "button", "aria-pressed": "false" }, "Automático");
-    bA.addEventListener("click", function () {
-      auto = !auto; bA.setAttribute("aria-pressed", auto ? "true" : "false");
-      if (auto) ir(paso); else { clearTimeout(tm); }
-    });
-    fila.appendChild(bA);
+    nav.appendChild(ant); nav.appendChild(sig);
+    panel.appendChild(nav);
+    var tools = el("div", { "class": "gtools" });
     if (synth) {
-      var bV = el("button", { type: "button", "aria-pressed": "false" }, "Escuchar");
+      var bV = el("button", { type: "button", "class": "gv", "aria-pressed": "false" }, LB.voice);
       bV.addEventListener("click", function () {
-        voz = !voz; bV.setAttribute("aria-pressed", voz ? "true" : "false");
-        btnV = bV;
-        if (voz) { auto = true; bA.setAttribute("aria-pressed", "true"); ir(paso); } else { auto = false; bA.setAttribute("aria-pressed", "false"); parar(); }
+        voz = !voz; bV.setAttribute("aria-pressed", voz ? "true" : "false"); btnV = bV;
+        if (voz) { auto = true; ir(paso); } else { auto = false; clearTimeout(tm); parar(); }
       });
-      fila.appendChild(bV);
+      tools.appendChild(bV);
     }
-    var x = el("button", { type: "button", "class": "gs" }, "Cerrar");
-    x.addEventListener("click", cerrar);
-    fila.appendChild(x);
-    panel.appendChild(fila);
+    tools.appendChild(el("a", { "class": "gf", target: "_blank", rel: "noopener noreferrer", hidden: "" }, LB.sheet));
+    tools.appendChild(el("a", { "class": "rep", target: "_blank", rel: "noopener noreferrer", hidden: "" }, LB.rep));
+    tools.appendChild(el("a", { "class": "gh", target: "_blank", rel: "noopener noreferrer", hidden: "" }, LB.gh));
+    panel.appendChild(tools);
     doc.body.appendChild(panel);
     doc.addEventListener("keydown", function (e) {
       if (!panel || panel.hidden) return;
