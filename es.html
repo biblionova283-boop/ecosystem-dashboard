@@ -485,6 +485,8 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
 .guia .gtools>[aria-pressed=true]{background:rgba(255,255,255,.22);border-color:#fff}
 .guia .gtools>.rep{background:var(--verde,#7FB536);border-color:var(--verde,#7FB536);color:#1d2b0b;font-weight:600}
 @media (max-width:36rem){.guia .gnav button{min-height:46px;font-size:.9rem}.guia .gtools{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.guia .gtools>*{min-height:42px;padding:.3rem .4rem;font-size:.76rem}.guia .gtools{margin-top:.4rem}.guia .gnav{margin-top:.5rem}.guia .gx{font-size:.92rem;line-height:1.4}.guia .gk{padding-right:5rem}}
+.guia .gtools{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr))!important;gap:.45rem!important}
+.guia .gtools>.rep{order:2}
 </style>
 </head>
 <body>
@@ -1034,7 +1036,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     antes("Colecciones con Sentido", { k: "Pilar 3", t: "Academia: apoyar a quien enseña y a quien investiga", s: "Dos iniciativas: Colecciones con Sentido, un informe abierto para consultar la colección por asignatura y construirla con criterio, y CINAR, la página que acompaña a la persona investigadora a publicar, medir y dar visibilidad. La primera está publicada con sus tablas por verificar; la segunda está en desarrollo, y ninguna tiene aún cifras de uso.", sel: "#p3" });
   })();
   pasos.forEach(function (p) { if (/^(Iniciativa|Initiative) /.test(p.k)) p.k = p.k.split(" ")[0]; });
-  var LB = {"region":"Recorrido guiado","close":"Cerrar","prev":"Anterior","next":"Siguiente","fin":"Terminar","voice":"Narrar","sheet":"Ficha técnica","rep":"Réplica","gh":"GitHub"};
+  var LB = {"region":"Recorrido guiado","close":"Cerrar","prev":"Anterior","next":"Siguiente","fin":"Terminar","voice":"Narrar","sheet":"Ficha técnica","rep":"Mostrar demostración","gh":"GitHub"};
   var panel = null, paso = -1, voz = false, auto = false, tm = null, previo = null, marcado = null;
   function quitarMarca() {
     if (marcado) { marcado.classList.remove("guia-on"); marcado.classList.remove("guia-hl"); marcado = null; }
@@ -1057,7 +1059,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
     panel.querySelector(".gt").textContent = p.t;
     panel.querySelector(".gx").textContent = p.s;
     var cardEl = p.card != null ? tarjetas[p.card] : null;
-    [["a.fi", ".gf"], ["a.gh", ".gh"], ["a.rep", ".rep"]].forEach(function (q) {
+    [["a.rep", ".rep"]].forEach(function (q) {
       var src = cardEl && cardEl.querySelector(".bts " + q[0]), dst = panel.querySelector(".gtools " + q[1]);
       if (src && src.href) { dst.hidden = false; dst.href = src.href; } else { dst.hidden = true; }
     });
@@ -1127,9 +1129,7 @@ html.anim .portada::after{animation:mancha 26s ease-in-out infinite alternate}
       });
       tools.appendChild(bV);
     }
-    tools.appendChild(el("a", { "class": "gf", target: "_blank", rel: "noopener noreferrer", hidden: "" }, LB.sheet));
     tools.appendChild(el("a", { "class": "rep", target: "_blank", rel: "noopener noreferrer", hidden: "" }, LB.rep));
-    tools.appendChild(el("a", { "class": "gh", target: "_blank", rel: "noopener noreferrer", hidden: "" }, LB.gh));
     panel.appendChild(tools);
     doc.body.appendChild(panel);
     doc.addEventListener("keydown", function (e) {
